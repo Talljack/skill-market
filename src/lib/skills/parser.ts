@@ -137,14 +137,14 @@ export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 
 function inferCategoryFromSlug(slug: string): SkillCategory {
   if (
-    /postgres|sql|supabase-postgres|database|migration|analytics|conversion-tracking|attribution|instrument-feature|durable-objects/.test(
+    /postgres|sql|supabase|clickhouse|database|migration|analytics|conversion-tracking|attribution|instrument-feature|durable-objects/.test(
       slug,
     )
   ) {
     return "data";
   }
   if (
-    /ui-ux|react|remotion|og-viral|design-system|web-design|composition-patterns|web-perf|taste-skill|impeccable|happy-path|accessibility-audit|design-review|design-motion|vercel-optimize/.test(
+    /ui-ux|react|remotion|og-viral|design-system|web-design|composition-patterns|web-perf|taste-skill|taste-image|impeccable|happy-path|accessibility-audit|design-review|design-motion|vercel-optimize/.test(
       slug,
     )
   ) {
@@ -173,7 +173,7 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "architecture";
   }
   if (
-    /readme|analogy|indie-|seo|humanizer|taste-copywriting|ab-testing|churn|aso|copywriting|cro|content-strategy|cold-email|competitor|community-marketing|unslop/.test(
+    /readme|analogy|indie-|seo|humanizer|taste-copywriting|ab-testing|churn|aso|copywriting|cro|content-strategy|cold-email|competitor|community-marketing|unslop|md2wechat/.test(
       slug,
     )
   ) {
