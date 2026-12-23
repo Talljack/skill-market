@@ -138,19 +138,23 @@ export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 function inferCategoryFromSlug(slug: string): SkillCategory {
   if (/postgres|sql|supabase-postgres|database|migration/.test(slug)) return "data";
   if (
-    /ui-ux|react|remotion|og-viral|frontend|design-system|web-design|composition-patterns|web-perf/.test(
+    /ui-ux|react|remotion|og-viral|design-system|web-design|composition-patterns|web-perf|taste-skill|impeccable|happy-path/.test(
       slug,
     )
   ) {
     return "frontend-design";
   }
-  if (/debug|tdd|test-driven|verification|code-review|worktree|webapp-testing/.test(slug)) {
+  if (/debug|tdd|test-driven|verification|code-review|worktree|ci-audit/.test(slug)) {
     return "engineering";
   }
-  if (/security|secrets|keybox|agent-browser/.test(slug)) return "security";
-  if (/ai-|prompt|council|debate|verdict|mcp-builder|agents-sdk/.test(slug)) return "ai-agents";
-  if (/saas-|ios-|arch|vercel-cli|workers-best-practices/.test(slug)) return "architecture";
-  if (/readme|analogy|indie-|seo-|humanizer|^(docx|pdf|pptx|xlsx)$/.test(slug)) {
+  if (/security|secrets|keybox|agent-browser|gstack-careful/.test(slug)) return "security";
+  if (/ai-|prompt|council|debate|verdict|agents-sdk/.test(slug)) return "ai-agents";
+  if (
+    /saas-|ios-|arch|vercel-cli|workers-best-practices|domain-modeling|improve-codebase/.test(slug)
+  ) {
+    return "architecture";
+  }
+  if (/readme|analogy|indie-|seo|humanizer|taste-copywriting|ab-testing|churn/.test(slug)) {
     return "productivity";
   }
   return "workflow";
@@ -171,6 +175,18 @@ function inferAuthorFromSlug(slug: string): string {
   ) {
     return "obra/superpowers";
   }
+  if (["improve-codebase-architecture", "domain-modeling"].includes(slug)) {
+    return "mattpocock/skills";
+  }
+  if (["gstack-autoplan", "gstack-careful", "gstack-ci-audit"].includes(slug)) {
+    return "garrytan/gstack";
+  }
+  if (["taste-skill", "taste-copywriting"].includes(slug)) return "Leonxlnx/taste-skill";
+  if (slug === "impeccable") return "pbakaus/impeccable";
+  if (["seo-audit", "ai-seo", "ab-testing", "churn-prevention"].includes(slug)) {
+    return "coreyhaines31/marketingskills";
+  }
+  if (slug === "happy-path-audit") return "Trystan-SA";
   if (
     [
       "vercel-react-best-practices",
@@ -185,20 +201,7 @@ function inferAuthorFromSlug(slug: string): string {
   ) {
     return "vercel-labs";
   }
-  if (
-    [
-      "skill-creator",
-      "frontend-design",
-      "mcp-builder",
-      "webapp-testing",
-      "docx",
-      "pdf",
-      "pptx",
-      "xlsx",
-    ].includes(slug)
-  ) {
-    return "anthropics";
-  }
+  if (slug === "skill-creator") return "anthropics";
   if (slug === "supabase-postgres-best-practices") return "supabase";
   if (["workers-best-practices", "agents-sdk", "web-perf"].includes(slug)) return "cloudflare";
   if (slug === "ui-ux-pro-max") return "nextlevelbuilder";
