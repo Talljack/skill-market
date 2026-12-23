@@ -42,10 +42,10 @@ export const siteConfig = {
   brand: {
     name: "SkillMarket",
     slug: "skill-market",
-    domain: "https://skillmarket.talljack81.dev",
-    supportEmail: "hello@talljack81.dev",
-    twitterHandle: "@talljack81",
-    githubRepo: "https://github.com/talljack81/skill-market",
+    domain: "https://skill-market.vercel.app",
+    supportEmail: "hello@talljack.dev",
+    twitterHandle: "@Talljackcv",
+    githubRepo: "https://github.com/Talljack/skill-market",
     icon: {
       type: "letter" as "letter" | "image",
       letter: "S",
@@ -57,10 +57,10 @@ export const siteConfig = {
    * 1b. Personal Skill Market Registry Config (GitHub-backed + Local fallback)
    */
   skillMarket: {
-    githubRepo: "talljack81/skill-market",
+    githubRepo: "Talljack/skill-market",
     branch: "main",
     skillsPath: "skills",
-    ownerHandle: "talljack81",
+    ownerHandle: "Talljack",
   },
 
   /**

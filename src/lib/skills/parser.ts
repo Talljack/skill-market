@@ -64,7 +64,7 @@ export const publishSkillSchema = z.object({
   category: z.enum(SKILL_CATEGORIES).default("workflow"),
   tags: z.array(z.string().trim().min(1).max(32)).max(8).default([]),
   version: z.string().trim().min(1).max(24).default("1.0.0"),
-  author: z.string().trim().min(1).max(60).default("talljack81"),
+  author: z.string().trim().min(1).max(60).default("Talljack"),
   license: z.string().trim().min(1).max(32).default("MIT"),
   compatibility: z
     .array(z.string().trim().min(1).max(32))
@@ -76,12 +76,20 @@ export const publishSkillSchema = z.object({
 
 export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 
-function normalizeCategory(raw: string | undefined): SkillCategory {
+function inferCategoryFromSlug(slug: string): SkillCategory {
+  if (/security|secrets|keybox/.test(slug)) return "security";
+  if (/ai-|prompt|council|debate|verdict/.test(slug)) return "ai-agents";
+  if (/saas-|ios-|arch/.test(slug)) return "architecture";
+  if (/readme|analogy|indie-/.test(slug)) return "productivity";
+  return "workflow";
+}
+
+function normalizeCategory(raw: string | undefined, fallbackSlug = ""): SkillCategory {
   const val = (raw || "").trim().toLowerCase();
   if ((SKILL_CATEGORIES as readonly string[]).includes(val)) {
     return val as SkillCategory;
   }
-  return "workflow";
+  return fallbackSlug ? inferCategoryFromSlug(fallbackSlug) : "workflow";
 }
 
 function parseListValue(raw: string | undefined): string[] {
@@ -177,10 +185,10 @@ export function parseSkillMarkdown(raw: string, fallbackSlug: string): ParsedSki
       ?.trim()
       .slice(0, 180) ||
     `Agent skill: ${name}`;
-  const category = normalizeCategory(meta.category);
+  const category = normalizeCategory(meta.category, fallbackSlug);
   const tags = parseListValue(meta.tags);
   const version = meta.version || "1.0.0";
-  const author = meta.author || "talljack81";
+  const author = meta.author || "Talljack";
   const license = meta.license || "MIT";
   const compatibility = parseListValue(meta.compatibility);
   const effectiveCompat =

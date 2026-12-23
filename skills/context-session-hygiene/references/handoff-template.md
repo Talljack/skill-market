@@ -13,7 +13,7 @@
 - **Updated**: YYYY-MM-DD HH:MM
 - **Repo / Branch**: `<repo>` / `<branch-name>`
 - **Base / HEAD Commit**: `<base-sha>` → `<head-sha>` (dirty: yes/no)
-- **Related MR / Issue**: <URL 或无>
+- **Related PR / Issue**: <URL 或无>
 
 ## 1. Current Objective & Scope
 
@@ -23,7 +23,7 @@
 ## 2. Verified State（仅写已验证的客观事实）
 
 - **已完成**：
-  - [x] `<改动简述>`（见 `path/to/file.go:L42-L88`）
+  - [x] `<改动简述>`（见 `path/to/file.ts:L42-L88`）
 - **未完成**：
   - [ ] `<待完成事项>`
 - **关键改动文件**：
@@ -43,7 +43,7 @@
 
 - ✅ PASS: `<精确测试/lint 命令>`（例如 `go test ./pkg/foo -run TestBar` — 6/6 pass）
 - ❌ FAIL / NOT RUN: `<精确命令>`（当前报错：`<1~2 行核心错误>`）
-- **环境/依赖状态**：<例如：本地泳道已部署 / dev server 未启动 / 需先执行 make gen>
+- **环境/依赖状态**：<例如：测试环境已部署 / dev server 未启动 / 需先执行 make gen>
 
 ## 5. Next Immediate Action（下一步原子动作）
 
@@ -72,7 +72,7 @@
 
 在关掉旧对话之前，快速扫 4 眼：
 
-1. **有没有把“推测”写成“已验证”？**（尤其关注测试是否真的跑过、线上/泳道是否真的验证过）
+1. **有没有把“推测”写成“已验证”？**（尤其关注测试是否真的跑过、测试/线上环境是否真的验证过）
 2. **有没有漏掉“为什么放弃方案 A”？**（漏了这条，新会话大概率会把你刚踩过的坑再踩一遍）
 3. **文件路径和 Commit SHA 是否准确？**
 4. **是不是写成流水账了？**（如果超过 100 行，砍掉历史过程，只保留当前真相）

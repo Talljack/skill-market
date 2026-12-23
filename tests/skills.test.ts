@@ -73,30 +73,30 @@ test("buildSkillMarkdown round-trips cleanly through publishSkillSchema and pars
 
 test("buildInstallCommands generates curl, npx, raw, and git sparse commands", () => {
   const cmds = buildInstallCommands({
-    slug: "code-review-checklist",
-    githubRepo: "talljack81/skill-market",
+    slug: "context-session-hygiene",
+    githubRepo: "Talljack/skill-market",
     branch: "main",
     skillsPath: "skills",
-    appUrl: "https://skillmarket.talljack81.dev",
+    appUrl: "https://skill-market.vercel.app",
   });
 
-  assert.ok(cmds.curlLocal.includes("~/.agents/skills/code-review-checklist/SKILL.md"));
+  assert.ok(cmds.curlLocal.includes("~/.agents/skills/context-session-hygiene/SKILL.md"));
   assert.equal(
     cmds.npxSkills,
-    "npx skills add talljack81/skill-market --skill code-review-checklist",
+    "npx skills add Talljack/skill-market --skill context-session-hygiene",
   );
   assert.equal(
     cmds.rawUrl,
-    "https://skillmarket.talljack81.dev/api/skills/code-review-checklist/raw",
+    "https://skill-market.vercel.app/api/skills/context-session-hygiene/raw",
   );
 });
 
 test("listSkills and getSkillBySlug load seeded skills cleanly", async () => {
   const res = await listSkills({ refresh: true });
-  assert.ok(res.skills.length >= 6);
+  assert.ok(res.skills.length >= 20);
 
-  const detail = await getSkillBySlug("code-review-checklist");
+  const detail = await getSkillBySlug("context-session-hygiene");
   assert.ok(detail !== null);
-  assert.equal(detail.slug, "code-review-checklist");
-  assert.ok(detail.rawMarkdown.includes("Code Review Checklist"));
+  assert.equal(detail.slug, "context-session-hygiene");
+  assert.ok(detail.rawMarkdown.includes("Context & Session Hygiene"));
 });
