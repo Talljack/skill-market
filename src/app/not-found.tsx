@@ -7,7 +7,7 @@ export default function NotFound() {
         Page not found
       </h1>
       <p className="mt-3 text-base text-[var(--text-secondary)]">
-        The page you requested does not exist or has moved.
+        The page you requested does not exist or has been removed.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
@@ -17,16 +17,16 @@ export default function NotFound() {
           Return home
         </Link>
         <Link
-          href="/app"
+          href="/skills"
           className="inline-flex h-10 items-center rounded-xl border border-[var(--border-strong)] px-4 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
         >
-          Open AI Studio
+          Browse Skills
         </Link>
         <Link
-          href="/pricing"
+          href="/publish"
           className="inline-flex h-10 items-center rounded-xl border border-[var(--border-strong)] px-4 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
         >
-          View pricing
+          Submit Skill
         </Link>
       </div>
     </div>

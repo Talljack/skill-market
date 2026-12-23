@@ -18,39 +18,42 @@ export default function TermsPage() {
 
       <div className="mt-8 space-y-6 text-base leading-relaxed text-[var(--text-secondary)]">
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-[var(--text-primary)]">1. Service usage</h2>
+          <h2 className="text-lg font-semibold text-[var(--text-primary)]">1. Open-source usage</h2>
           <p>
-            You may use {siteConfig.brand.name} for lawful personal and commercial projects. You are
-            responsible for the inputs you submit and for complying with applicable laws and AI
-            provider usage policies.
+            Skills listed on {siteConfig.brand.name} are provided for personal and commercial
+            developer workflows under their stated open-source licenses (MIT unless noted
+            otherwise). Always review shell commands and instructions before running a skill in your
+            environment.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-            2. Credits and subscriptions
+            2. Community submissions & review
           </h2>
           <p>
-            Recurring subscriptions renew automatically until canceled through the Stripe Customer
-            Billing Portal. One-time credit packs and Lifetime plans grant credits as listed at
-            checkout. Failed AI generations automatically refund deducted credits.
+            By submitting a Skill via the Publish page, you confirm that you have the right to share
+            the content under an open-source license and that it contains no malicious commands,
+            secret exfiltration, or private credentials. Maintainers review and may edit or decline
+            any Pull Request.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-            3. Fair use and availability
+            3. Fair use & availability
           </h2>
           <p>
-            Daily generation caps protect service stability for all users. Automated abuse,
-            credential sharing, or attempts to bypass rate limits may result in suspension.
+            Automated spam, SSRF probing, or attempts to bypass submission rate limits are
+            prohibited. {siteConfig.brand.name} is provided &ldquo;as is&rdquo; without warranty of
+            any kind.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">4. Contact</h2>
           <p>
-            Support inquiries:{" "}
+            Support or takedown inquiries:{" "}
             <a
               href={`mailto:${siteConfig.brand.supportEmail}`}
               className="text-[var(--accent)] hover:underline"

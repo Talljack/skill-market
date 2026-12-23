@@ -1,7 +1,58 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { siteConfig } from "@/config/site";
+
+function isDisabledRoute(pathname: string): boolean {
+  if (!siteConfig.features.aiStudio && (pathname === "/app" || pathname.startsWith("/app/"))) {
+    return true;
+  }
+  if (
+    !siteConfig.features.agentSearch &&
+    (pathname === "/search" || pathname.startsWith("/search/"))
+  ) {
+    return true;
+  }
+  if (
+    !siteConfig.billing.enabled &&
+    (pathname === "/pricing" ||
+      pathname.startsWith("/pricing/") ||
+      pathname === "/refund" ||
+      pathname.startsWith("/refund/"))
+  ) {
+    return true;
+  }
+  if (
+    !siteConfig.auth.enabled &&
+    (pathname === "/login" ||
+      pathname.startsWith("/login/") ||
+      pathname === "/dashboard" ||
+      pathname.startsWith("/dashboard/"))
+  ) {
+    return true;
+  }
+  if (
+    !siteConfig.features.adminConsole &&
+    (pathname === "/admin" || pathname.startsWith("/admin/"))
+  ) {
+    return true;
+  }
+  if (!siteConfig.features.blog && (pathname === "/blog" || pathname.startsWith("/blog/"))) {
+    return true;
+  }
+  if (
+    !siteConfig.features.changelog &&
+    (pathname === "/changelog" || pathname.startsWith("/changelog/"))
+  ) {
+    return true;
+  }
+  return false;
+}
 
 export async function proxy(request: NextRequest) {
+  if (isDisabledRoute(request.nextUrl.pathname)) {
+    return NextResponse.rewrite(new URL("/__disabled__", request.url), { status: 404 });
+  }
+
   const response = NextResponse.next({
     request: {
       headers: request.headers,

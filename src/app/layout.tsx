@@ -77,7 +77,7 @@ export default async function RootLayout({
       url: appUrl,
       offers: {
         "@type": "Offer",
-        price: String(siteConfig.skus.monthly.priceCents / 100),
+        price: siteConfig.billing.enabled ? String(siteConfig.skus.monthly.priceCents / 100) : "0",
         priceCurrency: "USD",
       },
     },
