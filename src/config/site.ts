@@ -84,7 +84,7 @@ export const siteConfig = {
    * Toggle any login method on/off; AuthModal & /login adapt automatically.
    */
   auth: {
-    enabled: true,
+    enabled: false,
     providers: {
       google: true,
       github: true,
@@ -98,7 +98,7 @@ export const siteConfig = {
    * 4. Billing & Payments Config
    */
   billing: {
-    enabled: true,
+    enabled: false,
     provider: "stripe" as PaymentProvider,
     currency: "usd" as const,
     refundGuaranteeDays: 7,
@@ -126,18 +126,18 @@ export const siteConfig = {
    * 6. Modular Feature Flags — turn any SaaS subsystem on/off in 1 boolean
    */
   features: {
-    aiStudio: true,
+    aiStudio: false,
     agentSearch: false,
     floatingAgentChat: false,
-    apiKeys: true,
+    apiKeys: false,
     storageUploads: false,
-    adminConsole: true,
-    newsletter: true,
+    adminConsole: false,
+    newsletter: false,
     roiCalculator: false,
     testimonials: false,
-    blog: true,
-    changelog: true,
-    cookieConsent: true,
+    blog: false,
+    changelog: false,
+    cookieConsent: false,
   },
 
   /**

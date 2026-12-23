@@ -32,26 +32,45 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
               <li>
-                <Link href="/app" className="hover:text-[var(--text-primary)] transition-colors">
-                  {dict.nav.studio}
+                <Link href="/skills" className="hover:text-[var(--text-primary)] transition-colors">
+                  {locale === "zh" ? "Skill 市场" : "Browse Skills"}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/pricing"
+                  href="/publish"
                   className="hover:text-[var(--text-primary)] transition-colors"
                 >
-                  {dict.nav.pricing}
+                  {locale === "zh" ? "提交 / 发布 Skill" : "Submit / Publish Skill"}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/dashboard"
-                  className="hover:text-[var(--text-primary)] transition-colors"
-                >
-                  {dict.nav.dashboard}
-                </Link>
-              </li>
+              {siteConfig.features.aiStudio && (
+                <li>
+                  <Link href="/app" className="hover:text-[var(--text-primary)] transition-colors">
+                    {dict.nav.studio}
+                  </Link>
+                </li>
+              )}
+              {siteConfig.billing.enabled && (
+                <li>
+                  <Link
+                    href="/pricing"
+                    className="hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {dict.nav.pricing}
+                  </Link>
+                </li>
+              )}
+              {siteConfig.auth.enabled && (
+                <li>
+                  <Link
+                    href="/dashboard"
+                    className="hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {dict.nav.dashboard}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -64,6 +83,26 @@ export function Footer() {
                 <Link href="/#faq" className="hover:text-[var(--text-primary)] transition-colors">
                   {dict.nav.faq}
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.brand.githubRepo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--text-primary)] transition-colors"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/api/skills"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--text-primary)] transition-colors"
+                >
+                  {locale === "zh" ? "Skills JSON API" : "Skills JSON API"}
+                </a>
               </li>
               {siteConfig.features.blog && (
                 <li>
@@ -82,11 +121,16 @@ export function Footer() {
                   </Link>
                 </li>
               )}
-              <li>
-                <Link href="/login" className="hover:text-[var(--text-primary)] transition-colors">
-                  {dict.nav.signIn}
-                </Link>
-              </li>
+              {siteConfig.auth.enabled && (
+                <li>
+                  <Link
+                    href="/login"
+                    className="hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {dict.nav.signIn}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -108,11 +152,16 @@ export function Footer() {
                   {dict.footer.terms}
                 </Link>
               </li>
-              <li>
-                <Link href="/refund" className="hover:text-[var(--text-primary)] transition-colors">
-                  {dict.footer.refund}
-                </Link>
-              </li>
+              {siteConfig.billing.enabled && (
+                <li>
+                  <Link
+                    href="/refund"
+                    className="hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {dict.footer.refund}
+                  </Link>
+                </li>
+              )}
               <li>
                 <a
                   href={`mailto:${siteConfig.brand.supportEmail}`}

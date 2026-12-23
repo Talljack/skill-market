@@ -50,6 +50,20 @@ export default function CommandPalette() {
 
   const items = useMemo(
     () => [
+      {
+        id: "skills",
+        group: dict.command.groupPages,
+        label: isZh ? "浏览全部 Skills" : "Browse All Skills",
+        icon: ArrowRight,
+        run: () => router.push("/skills"),
+      },
+      {
+        id: "publish",
+        group: dict.command.groupPages,
+        label: isZh ? "提交 / 发布新 Skill" : "Submit / Publish Skill",
+        icon: ArrowRight,
+        run: () => router.push("/publish"),
+      },
       ...(siteConfig.features.aiStudio
         ? [
             {
