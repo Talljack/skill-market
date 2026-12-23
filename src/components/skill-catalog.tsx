@@ -21,14 +21,18 @@ import { cn } from "@/lib/utils";
 
 export const CATEGORY_LABELS: Record<SkillCategory | "all", { zh: string; en: string }> = {
   all: { zh: "全部", en: "All" },
-  "frontend-design": { zh: "前端与设计", en: "Frontend & Design" },
-  "ai-agents": { zh: "AI Agents", en: "AI Agents" },
-  engineering: { zh: "工程与测试", en: "Engineering & QA" },
-  architecture: { zh: "架构与手册", en: "Architecture" },
+  "design-ui": { zh: "设计美学与 UI", en: "Design & UI/UX" },
+  "frontend-web": { zh: "前端性能与动效", en: "Frontend & Motion" },
+  "ai-agents": { zh: "AI Agents 与评审", en: "AI Agents" },
+  "testing-qa": { zh: "调试与测试 QA", en: "Debugging & QA" },
+  "code-review": { zh: "代码审查与重构", en: "Code Review" },
+  architecture: { zh: "系统架构与全栈", en: "Architecture" },
+  "cloud-devops": { zh: "云原生与部署", en: "Cloud & DevOps" },
+  data: { zh: "数据库与分析", en: "Data & Analytics" },
+  security: { zh: "安全与自动化", en: "Security" },
+  "growth-seo": { zh: "增长与 SEO", en: "Growth & SEO" },
+  "writing-content": { zh: "写作与内容传播", en: "Writing & Content" },
   workflow: { zh: "规划与工作流", en: "Workflow" },
-  productivity: { zh: "写作与增长", en: "Writing & SEO" },
-  security: { zh: "安全与自动化", en: "Security & Browser" },
-  data: { zh: "数据工程", en: "Data" },
 };
 
 type ViewMode = "all" | "hot" | "recommended";
