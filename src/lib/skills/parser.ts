@@ -136,12 +136,23 @@ export const publishSkillSchema = z
 export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 
 function inferCategoryFromSlug(slug: string): SkillCategory {
-  if (/ui-ux|react|remotion|og-viral|frontend|design-system/.test(slug)) return "frontend-design";
-  if (/debug|tdd|test-driven|verification|code-review|worktree/.test(slug)) return "engineering";
+  if (/postgres|sql|supabase-postgres|database|migration/.test(slug)) return "data";
+  if (
+    /ui-ux|react|remotion|og-viral|frontend|design-system|web-design|composition-patterns|web-perf/.test(
+      slug,
+    )
+  ) {
+    return "frontend-design";
+  }
+  if (/debug|tdd|test-driven|verification|code-review|worktree|webapp-testing/.test(slug)) {
+    return "engineering";
+  }
   if (/security|secrets|keybox|agent-browser/.test(slug)) return "security";
-  if (/ai-|prompt|council|debate|verdict/.test(slug)) return "ai-agents";
-  if (/saas-|ios-|arch|vercel-cli/.test(slug)) return "architecture";
-  if (/readme|analogy|indie-|seo-|humanizer/.test(slug)) return "productivity";
+  if (/ai-|prompt|council|debate|verdict|mcp-builder|agents-sdk/.test(slug)) return "ai-agents";
+  if (/saas-|ios-|arch|vercel-cli|workers-best-practices/.test(slug)) return "architecture";
+  if (/readme|analogy|indie-|seo-|humanizer|^(docx|pdf|pptx|xlsx)$/.test(slug)) {
+    return "productivity";
+  }
   return "workflow";
 }
 
@@ -167,11 +178,29 @@ function inferAuthorFromSlug(slug: string): string {
       "ai-sdk",
       "agent-browser",
       "find-skills",
+      "web-design-guidelines",
+      "composition-patterns",
+      "react-native-skills",
     ].includes(slug)
   ) {
     return "vercel-labs";
   }
-  if (slug === "skill-creator") return "anthropics";
+  if (
+    [
+      "skill-creator",
+      "frontend-design",
+      "mcp-builder",
+      "webapp-testing",
+      "docx",
+      "pdf",
+      "pptx",
+      "xlsx",
+    ].includes(slug)
+  ) {
+    return "anthropics";
+  }
+  if (slug === "supabase-postgres-best-practices") return "supabase";
+  if (["workers-best-practices", "agents-sdk", "web-perf"].includes(slug)) return "cloudflare";
   if (slug === "ui-ux-pro-max") return "nextlevelbuilder";
   if (slug === "remotion-best-practices") return "remotion-dev";
   if (slug === "seo-audit") return "coreyhaines31";
