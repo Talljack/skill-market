@@ -72,8 +72,8 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
                 <span>{isZh ? "站长推荐" : "Recommended"}</span>
               </span>
             )}
-            <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
-              <Flame className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-md bg-red-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-red-600 dark:text-red-400">
+              <Flame className="h-3 w-3 fill-red-500/20 text-red-500" />
               <span>{skill.hotScore}</span>
             </span>
             <span className="font-mono text-xs text-[var(--text-secondary)]">v{skill.version}</span>
