@@ -5,11 +5,12 @@ import {
   buildInstallCommands,
   buildSkillMarkdown,
   buildSubmissionPrPayload,
+  computeSkillHotScore,
   parseSkillMarkdown,
   publishSkillSchema,
   resolveSkillImportUrl,
 } from "../src/lib/skills/parser.ts";
-import { getSkillBySlug, listSkills } from "../src/lib/skills/registry.ts";
+import { getSkillBySlug, listSkills, recordSkillEngagement } from "../src/lib/skills/registry.ts";
 
 test("parseSkillMarkdown extracts frontmatter, tags, headings, and word count", () => {
   const raw = [
@@ -169,4 +170,32 @@ test("resolveSkillImportUrl normalizes GitHub URLs and blocks private/non-HTTPS 
   assert.equal(resolveSkillImportUrl("http://github.com/Talljack/my-skills"), null);
   assert.equal(resolveSkillImportUrl("https://127.0.0.1/SKILL.md"), null);
   assert.equal(resolveSkillImportUrl("https://169.254.169.254/latest/meta-data"), null);
+});
+
+test("computeSkillHotScore and listSkills return hot ranking and featured picks", async () => {
+  const base = computeSkillHotScore({
+    wordCount: 400,
+    fileCount: 1,
+    featured: false,
+    installCopies: 0,
+    upvotes: 0,
+  });
+  const boosted = computeSkillHotScore({
+    wordCount: 400,
+    fileCount: 3,
+    featured: true,
+    installCopies: 2,
+    upvotes: 1,
+  });
+  assert.ok(boosted > base);
+
+  const res = await listSkills({ refresh: true });
+  assert.ok(res.hotRanking.length === 6);
+  assert.ok(res.featuredSkills.length >= 5);
+  assert.ok(res.hotRanking[0].hotScore >= res.hotRanking[res.hotRanking.length - 1].hotScore);
+
+  const before = (await getSkillBySlug("context-session-hygiene"))?.hotScore ?? 0;
+  recordSkillEngagement("context-session-hygiene", "upvote");
+  const after = (await getSkillBySlug("context-session-hygiene"))?.hotScore ?? 0;
+  assert.equal(after, before + 5);
 });

@@ -4,20 +4,22 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Flame,
   GitBranch,
   Layers,
   RefreshCw,
   Search,
+  Star,
   Terminal,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n/provider";
 import type { SkillCategory, SkillSummary } from "@/lib/skills/parser";
 import type { ListSkillsResult } from "@/lib/skills/registry";
 import { cn } from "@/lib/utils";
 
-const CATEGORY_LABELS: Record<SkillCategory | "all", { zh: string; en: string }> = {
+export const CATEGORY_LABELS: Record<SkillCategory | "all", { zh: string; en: string }> = {
   all: { zh: "全部", en: "All" },
   engineering: { zh: "工程开发", en: "Engineering" },
   architecture: { zh: "系统架构", en: "Architecture" },
@@ -28,32 +30,77 @@ const CATEGORY_LABELS: Record<SkillCategory | "all", { zh: string; en: string }>
   productivity: { zh: "效率工具", en: "Productivity" },
 };
 
+type ViewMode = "all" | "hot" | "recommended";
+type SortMode = "hot" | "recommended" | "name";
+
+const UPVOTED_STORAGE_KEY = "skill-market_upvoted_slugs";
+
 export function SkillCatalog({
   initialData,
   compact = false,
+  initialCategory = "all",
+  initialView = "all",
 }: {
   initialData: ListSkillsResult;
   compact?: boolean;
+  initialCategory?: string;
+  initialView?: ViewMode;
 }) {
   const { locale } = useI18n();
   const isZh = locale === "zh";
 
   const [data, setData] = useState<ListSkillsResult>(initialData);
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string>("all");
+  const [category, setCategory] = useState<string>(initialCategory || "all");
+  const [viewMode, setViewMode] = useState<ViewMode>(initialView);
+  const [sortMode, setSortMode] = useState<SortMode>(
+    initialView === "recommended" ? "recommended" : "hot",
+  );
   const [syncing, setSyncing] = useState(false);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const [upvotedSlugs, setUpvotedSlugs] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(UPVOTED_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed)) {
+          setUpvotedSlugs(parsed.filter((item): item is string => typeof item === "string"));
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return data.skills.filter((skill) => {
+    const list = data.skills.filter((skill) => {
+      if (viewMode === "recommended" && !skill.featured) return false;
       if (category !== "all" && skill.category !== category) return false;
       if (!q) return true;
       const hay =
         `${skill.slug} ${skill.name} ${skill.description} ${skill.tags.join(" ")} ${skill.category}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [data.skills, query, category]);
+
+    const sorted = [...list].sort((a, b) => {
+      if (viewMode === "hot" || sortMode === "hot") {
+        return b.hotScore - a.hotScore || a.name.localeCompare(b.name);
+      }
+      if (sortMode === "recommended") {
+        if (a.featured !== b.featured) return a.featured ? -1 : 1;
+        return b.hotScore - a.hotScore || a.name.localeCompare(b.name);
+      }
+      return a.name.localeCompare(b.name);
+    });
+
+    if (viewMode === "hot") {
+      return sorted.slice(0, 10);
+    }
+    return sorted;
+  }, [data.skills, query, category, viewMode, sortMode]);
 
   const visibleSkills = compact ? filtered.slice(0, 6) : filtered;
 
@@ -70,19 +117,66 @@ export function SkillCatalog({
     }
   };
 
+  const trackEngagement = async (slug: string, action: "copy" | "upvote") => {
+    try {
+      const res = await fetch(`/api/skills/${encodeURIComponent(slug)}/track`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as {
+        ok?: boolean;
+        installCopies?: number;
+        upvotes?: number;
+        hotScore?: number;
+      };
+      if (json.ok && typeof json.hotScore === "number") {
+        setData((prev) => ({
+          ...prev,
+          skills: prev.skills.map((item) =>
+            item.slug === slug
+              ? {
+                  ...item,
+                  installCopies: json.installCopies ?? item.installCopies,
+                  upvotes: json.upvotes ?? item.upvotes,
+                  hotScore: json.hotScore ?? item.hotScore,
+                }
+              : item,
+          ),
+        }));
+      }
+    } catch {
+      // ignore tracking errors
+    }
+  };
+
   const handleCopyInstall = async (skill: SkillSummary) => {
-    const cmd = `mkdir -p ~/.agents/skills/${skill.slug} && curl -fsSL "https://raw.githubusercontent.com/${data.repo}/main/skills/${skill.slug}/SKILL.md" -o ~/.agents/skills/${skill.slug}/SKILL.md`;
+    const cmd = `npx skills add ${data.repo} --skill ${skill.slug}`;
     try {
       await navigator.clipboard.writeText(cmd);
       setCopiedSlug(skill.slug);
       setTimeout(() => setCopiedSlug(null), 1800);
+      void trackEngagement(skill.slug, "copy");
     } catch {
       // ignore clipboard errors
     }
   };
 
+  const handleUpvote = (slug: string) => {
+    if (upvotedSlugs.includes(slug)) return;
+    const next = [...upvotedSlugs, slug];
+    setUpvotedSlugs(next);
+    try {
+      localStorage.setItem(UPVOTED_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+    void trackEngagement(slug, "upvote");
+  };
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Top Toolbar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
@@ -102,6 +196,19 @@ export function SkillCatalog({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {!compact && (
+            <select
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as SortMode)}
+              aria-label={isZh ? "排序方式" : "Sort skills"}
+              className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            >
+              <option value="hot">{isZh ? "按热度排序" : "Sort: Hot"}</option>
+              <option value="recommended">{isZh ? "推荐优先" : "Sort: Recommended"}</option>
+              <option value="name">{isZh ? "按名称 A-Z" : "Sort: Name A-Z"}</option>
+            </select>
+          )}
+
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
             <span
               className={cn(
@@ -113,8 +220,8 @@ export function SkillCatalog({
             <span>
               {data.source === "github"
                 ? isZh
-                  ? `GitHub 实时同步 (${data.repo})`
-                  : `GitHub Live (${data.repo})`
+                  ? `GitHub 实时同步 (${data.total})`
+                  : `GitHub Live (${data.total})`
                 : isZh
                   ? `本地仓库模式 (${data.total})`
                   : `Local Registry (${data.total})`}
@@ -128,9 +235,61 @@ export function SkillCatalog({
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] disabled:opacity-60 transition-colors duration-150"
           >
             <RefreshCw className={cn("h-3.5 w-3.5", syncing && "animate-spin")} />
-            <span>{isZh ? "同步仓库" : "Sync"}</span>
+            <span>{isZh ? "同步" : "Sync"}</span>
           </button>
         </div>
+      </div>
+
+      {/* Quick View Switcher: All / Hot Top 10 / Recommended */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setViewMode("all")}
+          className={cn(
+            "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors duration-150",
+            viewMode === "all"
+              ? "bg-[var(--bg-subtle)] text-[var(--text-primary)] ring-1 ring-[var(--border-strong)]"
+              : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
+          )}
+        >
+          <span>{isZh ? "全部 Skills" : "All Skills"}</span>
+          <span className="tabular-nums opacity-70">{data.total}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setViewMode("hot");
+            setSortMode("hot");
+          }}
+          className={cn(
+            "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors duration-150",
+            viewMode === "hot"
+              ? "bg-amber-500/15 text-amber-600 ring-1 ring-amber-500/40 dark:text-amber-400"
+              : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
+          )}
+        >
+          <Flame className="h-3.5 w-3.5 text-amber-500" />
+          <span>{isZh ? "Hot 热度榜" : "Hot Ranking"}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setViewMode("recommended");
+            setSortMode("recommended");
+          }}
+          className={cn(
+            "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors duration-150",
+            viewMode === "recommended"
+              ? "bg-emerald-500/15 text-emerald-600 ring-1 ring-emerald-500/40 dark:text-emerald-400"
+              : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
+          )}
+        >
+          <Star className="h-3.5 w-3.5 text-emerald-500" />
+          <span>{isZh ? "站长推荐" : "Recommended"}</span>
+          <span className="tabular-nums opacity-75">{data.featuredSkills.length}</span>
+        </button>
       </div>
 
       {/* Category Filter Pills (single-row horizontal scroll on mobile, wrap on sm+) */}
@@ -179,14 +338,15 @@ export function SkillCatalog({
           </p>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
             {isZh
-              ? "试试更换关键词，或者前往发布页创建你的新 Skill。"
-              : "Try another keyword or publish a new skill to your registry."}
+              ? "试试更换关键词，或者前往发布页提交你的新 Skill。"
+              : "Try another keyword or submit a new skill to the registry."}
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {visibleSkills.map((skill) => {
+          {visibleSkills.map((skill, idx) => {
             const isCopied = copiedSlug === skill.slug;
+            const isUpvoted = upvotedSlugs.includes(skill.slug);
             return (
               <article
                 key={skill.slug}
@@ -194,12 +354,39 @@ export function SkillCatalog({
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex items-center rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
-                      {CATEGORY_LABELS[skill.category]?.[locale] || skill.category}
-                    </span>
-                    <span className="font-mono text-xs text-[var(--text-secondary)]">
-                      v{skill.version}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {viewMode === "hot" && (
+                        <span className="inline-flex items-center rounded-md bg-amber-500/15 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                          #{idx + 1}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
+                        {CATEGORY_LABELS[skill.category]?.[locale] || skill.category}
+                      </span>
+                      {skill.featured && (
+                        <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                          <Star className="h-3 w-3 fill-current" />
+                          <span>{isZh ? "推荐" : "Pick"}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleUpvote(skill.slug)}
+                      disabled={isUpvoted}
+                      title={isZh ? "热度点赞" : "Upvote skill"}
+                      aria-label={isZh ? `为 ${skill.name} 点赞` : `Upvote ${skill.name}`}
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-xs tabular-nums transition-colors duration-150",
+                        isUpvoted
+                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-amber-500",
+                      )}
+                    >
+                      <Flame className="h-3.5 w-3.5" />
+                      <span>{skill.hotScore}</span>
+                    </button>
                   </div>
 
                   <Link href={`/skills/${skill.slug}`} className="mt-3 block">
@@ -236,12 +423,12 @@ export function SkillCatalog({
                     {isCopied ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-emerald-500" />
-                        <span>{isZh ? "已复制安装命令" : "Copied"}</span>
+                        <span>{isZh ? "已复制 npx 命令" : "Copied npx cmd"}</span>
                       </>
                     ) : (
                       <>
                         <Terminal className="h-3.5 w-3.5" />
-                        <span>{isZh ? "复制安装" : "Copy install"}</span>
+                        <span>{isZh ? "一键安装" : "Copy install"}</span>
                         <Copy className="h-3 w-3 opacity-60" />
                       </>
                     )}

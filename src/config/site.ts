@@ -61,6 +61,14 @@ export const siteConfig = {
     branch: "main",
     skillsPath: "skills",
     ownerHandle: "Talljack",
+    featuredSlugs: [
+      "ios-indie-app-workflow",
+      "saas-indie-growth-playbook",
+      "context-session-hygiene",
+      "product-readme-writer",
+      "saas-security-audit",
+      "product-adversarial-council",
+    ] as readonly string[],
   },
 
   /**
