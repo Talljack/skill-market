@@ -2,17 +2,17 @@ import type { Dictionary } from "./en";
 
 export const zh: Dictionary = {
   meta: {
-    title: "SkillMarket | 生产级 AI SaaS 建站模板",
+    title: "SkillMarket | 个人 Agent Skill 市场",
     description:
-      "基于 Next.js、Vercel AI SDK、Supabase 与 Stripe 的高复用 AI SaaS 模板，内置流式多模型接入、原子积分账本、支付闭环与双语主题。",
+      "基于 GitHub 仓库实时同步的个人 Agent Skill 市场：支持检索、在线发布、Raw 直链与 Claude Code / Codex / Antigravity 一键安装。",
   },
   nav: {
-    studio: "工作台",
+    studio: "AI 工作台",
     pricing: "定价",
     faq: "常见问题",
     dashboard: "控制台",
     signIn: "登录",
-    startFree: "免费开始",
+    startFree: "登录",
     searchHint: "搜索或跳转",
     toggleTheme: "切换明暗主题",
     toggleLang: "切换语言",
@@ -20,11 +20,11 @@ export const zh: Dictionary = {
     closeMenu: "关闭导航菜单",
   },
   hero: {
-    headline: "第一天上线，支付、积分账本与流式 AI 就已就绪。",
+    headline: "你的个人 Agent Skill 市场，直接与 GitHub 仓库实时同步。",
     subtitle:
-      "一套高复用 Next.js 架构，开箱集成多模型流式输出、原子积分扣费与经过验证的 Stripe 支付闭环。",
+      "用单个 GitHub 仓库统一管理你的 Claude Code、Codex 与 Antigravity Skill，内置全文检索、Raw SKILL.md 接口、一键安装命令与 AI Skill 编写工作台。",
     primaryCta: "打开 AI 工作台",
-    workbenchTitle: "实时 AI 工作台",
+    workbenchTitle: "AI Skill 工作台",
     workbenchDemoNote: "当前为本地演示流模式（在 .env.local 配置任意模型 Key 即可切换真实推理）",
     workbenchLiveNote: "已连接真实 AI 模型服务",
     runPrompt: "开始生成",

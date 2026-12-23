@@ -51,11 +51,12 @@ export function Navbar() {
   }, [pathname]);
 
   const navItems = [
+    { href: "/skills", label: locale === "zh" ? "Skill 市场" : "Skills" },
+    { href: "/publish", label: locale === "zh" ? "发布 Skill" : "Publish" },
     ...(siteConfig.features.aiStudio ? [{ href: "/app", label: dict.nav.studio }] : []),
     ...(siteConfig.features.agentSearch
       ? [{ href: "/search", label: locale === "zh" ? "Agent 搜索" : "Search" }]
       : []),
-    ...(siteConfig.billing.enabled ? [{ href: "/pricing", label: dict.nav.pricing }] : []),
     { href: "/#faq", label: dict.nav.faq },
   ];
 

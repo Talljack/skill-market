@@ -1,0 +1,378 @@
+import fs from "node:fs";
+import path from "node:path";
+import { siteConfig } from "../../config/site.ts";
+import {
+  buildInstallCommands,
+  buildSkillMarkdown,
+  type PublishSkillInput,
+  parseSkillMarkdown,
+  SKILL_SLUG_REGEX,
+  type SkillCategory,
+  type SkillDetail,
+  type SkillSummary,
+} from "./parser.ts";
+
+interface GitHubContentItem {
+  name: string;
+  path: string;
+  sha: string;
+  type: "file" | "dir";
+  download_url?: string | null;
+  content?: string;
+  encoding?: string;
+}
+
+interface CacheEntry {
+  skills: SkillDetail[];
+  source: "github" | "local";
+  syncedAt: string;
+  expiresAt: number;
+}
+
+const CACHE_TTL_MS = 60_000;
+let registryCache: CacheEntry | null = null;
+
+export function getSkillMarketConfig() {
+  const githubRepo =
+    process.env.SKILL_MARKET_GITHUB_REPO?.trim() || siteConfig.skillMarket.githubRepo;
+  const branch = process.env.SKILL_MARKET_GITHUB_BRANCH?.trim() || siteConfig.skillMarket.branch;
+  const skillsPath =
+    process.env.SKILL_MARKET_SKILLS_PATH?.trim() || siteConfig.skillMarket.skillsPath;
+  const githubToken =
+    process.env.GITHUB_TOKEN?.trim() || process.env.skill_gh_token?.trim() || undefined;
+  const appUrl =
+    process.env.NEXT_PUBLIC_APP_URL?.trim() || siteConfig.brand.domain || "http://localhost:3000";
+
+  return {
+    githubRepo,
+    branch,
+    skillsPath,
+    githubToken,
+    appUrl,
+  };
+}
+
+export function invalidateSkillRegistryCache() {
+  registryCache = null;
+}
+
+function getLocalSkillsRoot(): string {
+  return path.join(process.cwd(), "skills");
+}
+
+function loadLocalSkills(): SkillDetail[] {
+  const root = getLocalSkillsRoot();
+  if (!fs.existsSync(root)) return [];
+
+  const cfg = getSkillMarketConfig();
+  const entries = fs.readdirSync(root, { withFileTypes: true });
+  const results: SkillDetail[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const slug = entry.name;
+    if (!SKILL_SLUG_REGEX.test(slug)) continue;
+
+    const skillDir = path.join(root, slug);
+    const skillMdPath = path.join(skillDir, "SKILL.md");
+    if (!fs.existsSync(skillMdPath)) continue;
+
+    const rawMarkdown = fs.readFileSync(skillMdPath, "utf8");
+    const stat = fs.statSync(skillMdPath);
+    const parsed = parseSkillMarkdown(rawMarkdown, slug);
+    const files = fs
+      .readdirSync(skillDir)
+      .filter((f) => !f.startsWith("."))
+      .sort();
+
+    results.push({
+      slug,
+      name: parsed.name,
+      description: parsed.description,
+      category: parsed.category,
+      tags: parsed.tags,
+      version: parsed.version,
+      author: parsed.author,
+      license: parsed.license,
+      compatibility: parsed.compatibility,
+      wordCount: parsed.wordCount,
+      source: "local",
+      githubUrl: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${slug}`,
+      rawPath: `/api/skills/${slug}/raw`,
+      updatedAt: stat.mtime.toISOString(),
+      rawMarkdown,
+      body: parsed.body,
+      headings: parsed.headings,
+      files,
+      install: buildInstallCommands({
+        slug,
+        githubRepo: cfg.githubRepo,
+        branch: cfg.branch,
+        skillsPath: cfg.skillsPath,
+        appUrl: cfg.appUrl,
+      }),
+    });
+  }
+
+  return results.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function fetchGitHubJson<T>(url: string, token: string): Promise<T | null> {
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "SkillMarket-Registry",
+    },
+    cache: "no-store",
+  });
+  if (!res.ok) return null;
+  return (await res.json()) as T;
+}
+
+async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
+  const cfg = getSkillMarketConfig();
+  const token = cfg.githubToken;
+  if (!token || !cfg.githubRepo.includes("/")) {
+    return null;
+  }
+
+  const listUrl = `https://api.github.com/repos/${cfg.githubRepo}/contents/${cfg.skillsPath}?ref=${encodeURIComponent(cfg.branch)}`;
+  const items = await fetchGitHubJson<GitHubContentItem[]>(listUrl, token);
+  if (!Array.isArray(items)) return null;
+
+  const dirs = items.filter((item) => item.type === "dir" && SKILL_SLUG_REGEX.test(item.name));
+  const nowIso = new Date().toISOString();
+
+  const fetched = await Promise.all(
+    dirs.map(async (dir): Promise<SkillDetail | null> => {
+      const slug = dir.name;
+      const skillFileUrl = `https://api.github.com/repos/${cfg.githubRepo}/contents/${cfg.skillsPath}/${slug}/SKILL.md?ref=${encodeURIComponent(cfg.branch)}`;
+      const fileObj = await fetchGitHubJson<GitHubContentItem>(skillFileUrl, token);
+      if (!fileObj?.content) return null;
+
+      const rawMarkdown = Buffer.from(fileObj.content, "base64").toString("utf8");
+      const parsed = parseSkillMarkdown(rawMarkdown, slug);
+
+      const dirListUrl = `https://api.github.com/repos/${cfg.githubRepo}/contents/${cfg.skillsPath}/${slug}?ref=${encodeURIComponent(cfg.branch)}`;
+      const dirFiles = await fetchGitHubJson<GitHubContentItem[]>(dirListUrl, token);
+      const files = Array.isArray(dirFiles)
+        ? dirFiles
+            .map((f) => f.name)
+            .filter((name) => !name.startsWith("."))
+            .sort()
+        : ["SKILL.md"];
+
+      return {
+        slug,
+        name: parsed.name,
+        description: parsed.description,
+        category: parsed.category,
+        tags: parsed.tags,
+        version: parsed.version,
+        author: parsed.author,
+        license: parsed.license,
+        compatibility: parsed.compatibility,
+        wordCount: parsed.wordCount,
+        source: "github",
+        githubUrl: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${slug}`,
+        rawPath: `/api/skills/${slug}/raw`,
+        updatedAt: nowIso,
+        rawMarkdown,
+        body: parsed.body,
+        headings: parsed.headings,
+        files,
+        install: buildInstallCommands({
+          slug,
+          githubRepo: cfg.githubRepo,
+          branch: cfg.branch,
+          skillsPath: cfg.skillsPath,
+          appUrl: cfg.appUrl,
+        }),
+      };
+    }),
+  );
+
+  const valid = fetched.filter((item): item is SkillDetail => item !== null);
+  if (valid.length === 0) return null;
+  return valid.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function getAllSkillsInternal(refresh = false): Promise<CacheEntry> {
+  if (!refresh && registryCache && Date.now() < registryCache.expiresAt) {
+    return registryCache;
+  }
+
+  try {
+    const remote = await loadGitHubSkills();
+    if (remote && remote.length > 0) {
+      registryCache = {
+        skills: remote,
+        source: "github",
+        syncedAt: new Date().toISOString(),
+        expiresAt: Date.now() + CACHE_TTL_MS,
+      };
+      return registryCache;
+    }
+  } catch {
+    // Fall back cleanly to local bundled skills
+  }
+
+  const local = loadLocalSkills();
+  registryCache = {
+    skills: local,
+    source: "local",
+    syncedAt: new Date().toISOString(),
+    expiresAt: Date.now() + CACHE_TTL_MS,
+  };
+  return registryCache;
+}
+
+export interface ListSkillsOptions {
+  q?: string;
+  category?: string;
+  tag?: string;
+  refresh?: boolean;
+}
+
+export interface ListSkillsResult {
+  skills: SkillSummary[];
+  total: number;
+  categories: { id: SkillCategory; count: number }[];
+  tags: string[];
+  source: "github" | "local";
+  repo: string;
+  syncedAt: string;
+}
+
+export async function listSkills(options: ListSkillsOptions = {}): Promise<ListSkillsResult> {
+  const entry = await getAllSkillsInternal(Boolean(options.refresh));
+  const cfg = getSkillMarketConfig();
+
+  const categoryCounts = new Map<SkillCategory, number>();
+  const tagSet = new Set<string>();
+  for (const s of entry.skills) {
+    categoryCounts.set(s.category, (categoryCounts.get(s.category) ?? 0) + 1);
+    for (const t of s.tags) tagSet.add(t);
+  }
+
+  const q = options.q?.trim().toLowerCase() || "";
+  const category = options.category?.trim().toLowerCase() || "";
+  const tag = options.tag?.trim().toLowerCase() || "";
+
+  const filtered = entry.skills.filter((skill) => {
+    if (category && category !== "all" && skill.category !== category) return false;
+    if (tag && !skill.tags.some((t) => t.toLowerCase() === tag)) return false;
+    if (q) {
+      const hay =
+        `${skill.slug} ${skill.name} ${skill.description} ${skill.tags.join(" ")} ${skill.category}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const summaries: SkillSummary[] = filtered.map(
+    ({ rawMarkdown: _r, body: _b, headings: _h, files: _f, install: _i, ...summary }) => summary,
+  );
+
+  return {
+    skills: summaries,
+    total: entry.skills.length,
+    categories: Array.from(categoryCounts.entries())
+      .map(([id, count]) => ({ id, count }))
+      .sort((a, b) => b.count - a.count),
+    tags: Array.from(tagSet).sort(),
+    source: entry.source,
+    repo: cfg.githubRepo,
+    syncedAt: entry.syncedAt,
+  };
+}
+
+export async function getSkillBySlug(slug: string, refresh = false): Promise<SkillDetail | null> {
+  if (!SKILL_SLUG_REGEX.test(slug)) return null;
+  const entry = await getAllSkillsInternal(refresh);
+  return entry.skills.find((s) => s.slug === slug) ?? null;
+}
+
+export interface PublishSkillResult {
+  ok: boolean;
+  slug: string;
+  mode: "github" | "local";
+  url: string;
+  commitSha?: string;
+  error?: string;
+}
+
+export async function publishSkill(input: PublishSkillInput): Promise<PublishSkillResult> {
+  const cfg = getSkillMarketConfig();
+  const markdown = buildSkillMarkdown(input);
+  const filePath = `${cfg.skillsPath}/${input.slug}/SKILL.md`;
+  const commitMessage =
+    input.commitMessage?.trim() || `feat(skills): publish ${input.slug} v${input.version}`;
+
+  if (cfg.githubToken && cfg.githubRepo.includes("/")) {
+    const apiUrl = `https://api.github.com/repos/${cfg.githubRepo}/contents/${filePath}`;
+    let existingSha: string | undefined;
+
+    const existing = await fetchGitHubJson<GitHubContentItem>(
+      `${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`,
+      cfg.githubToken,
+    );
+    if (existing?.sha) {
+      existingSha = existing.sha;
+    }
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${cfg.githubToken}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "SkillMarket-Registry",
+      },
+      body: JSON.stringify({
+        message: commitMessage,
+        content: Buffer.from(markdown, "utf8").toString("base64"),
+        branch: cfg.branch,
+        ...(existingSha ? { sha: existingSha } : {}),
+      }),
+    });
+
+    if (!putRes.ok) {
+      const errText = await putRes.text();
+      return {
+        ok: false,
+        slug: input.slug,
+        mode: "github",
+        url: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${input.slug}`,
+        error: `GitHub API error (${putRes.status}): ${errText.slice(0, 240)}`,
+      };
+    }
+
+    const putJson = (await putRes.json()) as { commit?: { sha?: string } };
+    invalidateSkillRegistryCache();
+
+    return {
+      ok: true,
+      slug: input.slug,
+      mode: "github",
+      url: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${input.slug}`,
+      commitSha: putJson.commit?.sha,
+    };
+  }
+
+  // Local fallback (dev / zero-key mode)
+  const localDir = path.join(getLocalSkillsRoot(), input.slug);
+  fs.mkdirSync(localDir, { recursive: true });
+  fs.writeFileSync(path.join(localDir, "SKILL.md"), markdown, "utf8");
+  invalidateSkillRegistryCache();
+
+  return {
+    ok: true,
+    slug: input.slug,
+    mode: "local",
+    url: `/skills/${input.slug}`,
+  };
+}

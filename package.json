@@ -22,6 +22,7 @@
     "test:smoke": "node scripts/smoke-test.mjs",
     "env:check": "node scripts/check-env.mjs",
     "bootstrap": "node scripts/bootstrap.mjs",
+    "skills:sync": "node scripts/sync-skills.mjs",
     "stripe:portal": "node scripts/setup-stripe-portal.mjs",
     "db:start": "supabase start",
     "db:stop": "supabase stop",

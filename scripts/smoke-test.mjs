@@ -11,6 +11,9 @@ const baseUrl = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(
 
 const pageChecks = [
   "/",
+  "/skills",
+  "/skills/code-review-checklist",
+  "/publish",
   "/app",
   "/pricing",
   "/dashboard",
@@ -36,6 +39,25 @@ async function run() {
   const healthJson = await health.json();
   assert.equal(healthJson.status, "ok");
   console.log(`  PASS  GET /api/health (status=${healthJson.status})`);
+
+  // Skill Market registry API
+  const skillsRes = await fetch(`${baseUrl}/api/skills`);
+  assert.equal(skillsRes.status, 200, `GET /api/skills expected 200, got ${skillsRes.status}`);
+  const skillsJson = await skillsRes.json();
+  assert.ok(Array.isArray(skillsJson.skills) && skillsJson.skills.length >= 1);
+  console.log(
+    `  PASS  GET /api/skills (count=${skillsJson.skills.length}, source=${skillsJson.source})`,
+  );
+
+  const rawSkill = await fetch(`${baseUrl}/api/skills/code-review-checklist/raw`);
+  assert.equal(
+    rawSkill.status,
+    200,
+    `GET /api/skills/.../raw expected 200, got ${rawSkill.status}`,
+  );
+  const rawText = await rawSkill.text();
+  assert.ok(rawText.includes("Code Review Checklist"));
+  console.log("  PASS  GET /api/skills/code-review-checklist/raw (200)");
 
   // Unauthenticated checkout must fail closed (401)
   const checkout = await fetch(`${baseUrl}/api/checkout`, {

@@ -44,13 +44,23 @@ export const siteConfig = {
     slug: "skill-market",
     domain: "https://skillmarket.talljack81.dev",
     supportEmail: "hello@talljack81.dev",
-    twitterHandle: "@skillmarket",
-    githubRepo: "https://github.com/Talljack/shipzero",
+    twitterHandle: "@talljack81",
+    githubRepo: "https://github.com/talljack81/skill-market",
     icon: {
       type: "letter" as "letter" | "image",
       letter: "S",
       imageUrl: "/images/logo.png",
     },
+  },
+
+  /**
+   * 1b. Personal Skill Market Registry Config (GitHub-backed + Local fallback)
+   */
+  skillMarket: {
+    githubRepo: "talljack81/skill-market",
+    branch: "main",
+    skillsPath: "skills",
+    ownerHandle: "talljack81",
   },
 
   /**
@@ -65,7 +75,7 @@ export const siteConfig = {
   },
   i18n: {
     enabled: true,
-    defaultLocale: "en" as "en" | "zh",
+    defaultLocale: "zh" as "en" | "zh",
     locales: ["en", "zh"] as const,
   },
 
@@ -202,70 +212,70 @@ export const siteConfig = {
   } satisfies Record<SkuId, SkuDefinition>,
 
   /**
-   * 9. Built-in AI Workflow Presets
+   * 9. Built-in AI Workflow Presets (Tailored for Personal Skill Engineering)
    */
   presets: [
     {
-      id: "saas-copy",
+      id: "skill-author",
       creditCost: 1,
-      maxTokens: 900,
-      temperature: 0.7,
+      maxTokens: 1200,
+      temperature: 0.45,
       systemPrompt:
-        "You are a sharp B2B & indie SaaS positioning strategist. Produce crisp, direct, benefit-led landing page copy (headline, 1-sentence subtitle, 3 concrete value bullets, and 1 CTA) with zero fluff or generic buzzwords. Respond in the same language as the user's input.",
-      name: { en: "Positioning & Copy", zh: "定位与文案" },
+        "You are an expert Agent Skill designer for Claude Code, Codex, and Antigravity. Given a workflow idea, output a clean, ready-to-publish SKILL.md with YAML frontmatter (name, description, category, version, tags) and concise, actionable SOP instructions with trigger conditions, step-by-step commands, and guardrails. Respond in the user's language.",
+      name: { en: "Skill Author", zh: "Skill 生成器" },
       description: {
-        en: "Turn a raw product idea into sharp headline, subhead, and conversion bullets.",
-        zh: "将粗糙的产品想法提炼为高转化标题、副标题与核心卖点。",
+        en: "Draft a production-ready SKILL.md with frontmatter, triggers, and SOP steps.",
+        zh: "根据工作流需求一键生成规范的 SKILL.md（含 Frontmatter、触发条件与执行步骤）。",
       },
       placeholder: {
-        en: "Describe your product, audience, and the main problem it solves...",
-        zh: "描述你的产品、目标用户以及它解决的核心痛点……",
+        en: "Describe the agent workflow or domain SOP you want to package as a Skill...",
+        zh: "描述你想封装成 Agent Skill 的高频工作流、工具链或排查步骤……",
       },
       samplePrompt: {
-        en: "An AI invoice reconciler for freelance designers that matches Stripe payouts to PDF receipts in 10 seconds.",
-        zh: "一款面向独立设计师的 AI 发票对账工具，10 秒内自动匹配 Stripe 收款与 PDF 凭证。",
+        en: "Create a Skill for reviewing Next.js App Router pull requests, checking Server/Client boundaries, RLS policies, and Biome lint rules.",
+        zh: "生成一个用于审查 Next.js App Router PR 的 Skill，重点检查 Server/Client 边界、Supabase RLS 权限与零警告 Biome 规范。",
       },
     },
     {
-      id: "sql-architect",
+      id: "skill-reviewer",
       creditCost: 2,
       maxTokens: 1100,
       temperature: 0.2,
       systemPrompt:
-        "You are a senior PostgreSQL and Supabase architect. Output clean, production-safe SQL tables with primary keys, foreign keys, useful indexes, and Row-Level Security (RLS) policies. Keep explanations concise and respond in the user's language.",
-      name: { en: "Postgres Schema", zh: "数据库建模" },
+        "You are a principal Agent Skill reviewer. Audit the given SKILL.md for trigger ambiguity, prompt bloat, missing edge-case guardrails, and unsafe shell/secret handling. Return findings ranked by P0/P1/P2 with concrete diff-style fixes. Respond in the user's language.",
+      name: { en: "Skill Auditor", zh: "Skill 质量审计" },
       description: {
-        en: "Generate normalized Supabase tables, indexes, and RLS policies from plain text.",
-        zh: "用自然语言生成规范的 Supabase 表结构、索引与 RLS 权限策略。",
+        en: "Audit trigger clarity, token bloat, safety guardrails, and deterministic steps.",
+        zh: "检查 Skill 触发词是否模糊、指令是否冗余，以及是否存在越权或密钥泄露风险。",
       },
       placeholder: {
-        en: "Describe the entities, relationships, and access rules you need...",
-        zh: "描述你需要的业务实体、表关系和权限隔离要求……",
+        en: "Paste a SKILL.md draft to audit for clarity, safety, and token efficiency...",
+        zh: "粘贴一段 SKILL.md 草稿，检查清晰度、安全边界与上下文开销……",
       },
       samplePrompt: {
-        en: "Multi-workspace webhook delivery log with retry attempts, payload hash, and owner-only RLS.",
-        zh: "一个支持重试记录、请求体哈希校验和仅所有者可读 RLS 的 Webhook 投递日志表。",
+        en: "Audit a deployment Skill whose description is just 'deploy app' and runs raw git push --force without running tests first.",
+        zh: "审计一个部署 Skill：它的 description 只写了 'deploy app'，且未运行测试就直接执行 git push --force。",
       },
     },
     {
-      id: "code-audit",
-      creditCost: 2,
+      id: "skill-migrator",
+      creditCost: 1,
       maxTokens: 1100,
-      temperature: 0.25,
+      temperature: 0.3,
       systemPrompt:
-        "You are a principal full-stack security and performance reviewer. Identify concrete security risks, race conditions, or architectural bottlenecks, ranked by severity (P0, P1, P2), with minimal fixed code snippets. Respond in the user's language.",
-      name: { en: "Security & Code Audit", zh: "代码安全审计" },
+        "You are an Agent Skill architect. Convert raw READMEs, runbooks, or ad-hoc prompts into a modular, cross-client SKILL.md compatible with Claude Code, Codex, and Antigravity. Keep instructions concise and deterministic. Respond in the user's language.",
+      name: { en: "Runbook to Skill", zh: "文档转 Skill" },
       description: {
-        en: "Spot auth leaks, billing race conditions, and N+1 queries before production.",
-        zh: "上线前排查鉴权漏洞、支付并发竞态与性能瓶颈。",
+        en: "Convert existing runbooks, scripts, or prompts into standard SKILL.md format.",
+        zh: "将现有运维手册、README 或零散 Prompt 转换为三端通用的标准 SKILL.md。",
       },
       placeholder: {
-        en: "Paste an API route, SQL query, or webhook handler to audit...",
-        zh: "粘贴一段 API 路由、SQL 查询或 Webhook 处理逻辑进行审计……",
+        en: "Paste an existing README, SOP, or prompt you want to convert into SKILL.md...",
+        zh: "粘贴已有的 README、操作手册或 Prompt，转换为标准 SKILL.md……",
       },
       samplePrompt: {
-        en: "Audit a Stripe webhook handler that updates user plan = 'pro' on checkout.session.completed without checking order status.",
-        zh: "审计一个 Stripe Webhook：收到 checkout.session.completed 后直接把用户设为 pro，但没有校验订单幂等状态。",
+        en: "Convert our database backup runbook (pg_dump -> gzip -> verify checksum -> upload) into a reusable Agent Skill.",
+        zh: "把我们的数据库备份手册（pg_dump -> gzip -> 校验 sha256 -> 上传归档）转换为可复用的 Agent Skill。",
       },
     },
   ] satisfies AiPreset[],
@@ -275,40 +285,22 @@ export const siteConfig = {
    */
   changelog: [
     {
-      version: "v1.3.0",
-      date: "2026-12-22",
+      version: "v1.0.0",
+      date: "2026-12-23",
       title: {
-        en: "Config-Driven Architecture, Observability & Floating Agent",
-        zh: "全量配置化架构、监控容错与右下角悬浮 Agent",
+        en: "Personal Skill Market Launch (GitHub Registry + AI Studio)",
+        zh: "个人 Skill Market 正式上线（GitHub 同步仓库 + AI 编写工作台）",
       },
       highlights: {
         en: [
-          "Centralized toggles for brand icons, theme, i18n, auth providers, billing, monitoring, and AI modules in site.ts",
-          "Added global floating Agent Chat widget with multi-turn streaming and live search toggle",
-          "Added branded Error Boundaries, structured logger, Plausible/GA analytics hook, Feedback API, and Cookie banner",
+          "GitHub-backed Skill Registry reading skills/<slug>/SKILL.md via GITHUB_TOKEN with instant local fallback",
+          "One-click install commands for ~/.agents/skills (curl), npx skills add, and raw Markdown API",
+          "Online Skill Publisher (/publish) and AI Skill Author/Auditor workbench (/app)",
         ],
         zh: [
-          "在 site.ts 集中管理品牌图标、主题、多语言、登录方式、支付、监控与所有功能模块开关",
-          "新增全局右下角悬浮 Agent Chat，支持多轮流式对话与一键联网检索",
-          "补齐全局 Error Boundary、结构化日志、Plausible/GA 统计、用户反馈接口与 Cookie 合规条",
-        ],
-      },
-    },
-    {
-      version: "v1.2.0",
-      date: "2026-12-22",
-      title: {
-        en: "Optional Agent Search & Full-Stack Supabase Suite",
-        zh: "可选 Agent 联网搜索与完整 Supabase 全栈套件",
-      },
-      highlights: {
-        en: [
-          "Multi-step Agent Search (/search) with query decomposition, Tavily retrieval, inline citations, and follow-ups",
-          "Versioned Supabase migrations, Realtime credit sync, Storage uploads, personal API keys (/api/v1/generate), and Admin Console",
-        ],
-        zh: [
-          "新增多步 Agent 联网搜索 (/search)，支持拆解检索、Tavily 接入、内联引用与继续追问",
-          "补齐 Supabase 版本化迁移、Realtime 实时积分同步、Storage 文件上传、个人 API 密钥与 Admin 后台",
+          "基于 GitHub Contents API 的个人 Skill 仓库同步（支持 GITHUB_TOKEN 实时读写与本地零配置兜底）",
+          "支持 ~/.agents/skills 一键 curl 安装、npx skills add 与 Raw SKILL.md 直链",
+          "内置在线 Skill 发布页 (/publish) 与 AI Skill 编写/审计工作台 (/app)",
         ],
       },
     },

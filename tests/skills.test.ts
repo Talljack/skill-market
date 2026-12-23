@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  buildInstallCommands,
+  buildSkillMarkdown,
+  parseSkillMarkdown,
+  publishSkillSchema,
+} from "../src/lib/skills/parser.ts";
+import { getSkillBySlug, listSkills } from "../src/lib/skills/registry.ts";
+
+test("parseSkillMarkdown extracts frontmatter, tags, headings, and word count", () => {
+  const raw = [
+    "---",
+    'name: "Demo Skill"',
+    'description: "Verify parser behavior with frontmatter and headings."',
+    'category: "engineering"',
+    'version: "1.2.0"',
+    'tags: ["ts", "testing"]',
+    "---",
+    "",
+    "# Demo Skill",
+    "",
+    "## When to Use",
+    "- Run during unit tests.",
+    "",
+    "### Guardrails",
+    "- Keep it clean.",
+  ].join("\n");
+
+  const parsed = parseSkillMarkdown(raw, "demo-skill");
+  assert.equal(parsed.name, "Demo Skill");
+  assert.equal(parsed.category, "engineering");
+  assert.equal(parsed.version, "1.2.0");
+  assert.deepEqual(parsed.tags, ["ts", "testing"]);
+  assert.equal(parsed.headings.length, 2);
+  assert.equal(parsed.headings[0].id, "when-to-use");
+  assert.ok(parsed.wordCount >= 10);
+});
+
+test("buildSkillMarkdown round-trips cleanly through publishSkillSchema and parseSkillMarkdown", () => {
+  const input = publishSkillSchema.parse({
+    slug: "roundtrip-skill",
+    name: "Roundtrip Skill",
+    description: "Validates round-trip serialization of SKILL.md frontmatter.",
+    category: "workflow",
+    tags: ["workflow", "ci"],
+    body: "## Steps\n1. Run lint.\n2. Run tests.",
+  });
+
+  const md = buildSkillMarkdown(input);
+  const parsed = parseSkillMarkdown(md, input.slug);
+  assert.equal(parsed.name, "Roundtrip Skill");
+  assert.equal(parsed.category, "workflow");
+  assert.deepEqual(parsed.tags, ["workflow", "ci"]);
+});
+
+test("buildInstallCommands generates curl, npx, raw, and git sparse commands", () => {
+  const cmds = buildInstallCommands({
+    slug: "code-review-checklist",
+    githubRepo: "talljack81/skill-market",
+    branch: "main",
+    skillsPath: "skills",
+    appUrl: "https://skillmarket.talljack81.dev",
+  });
+
+  assert.ok(cmds.curlLocal.includes("~/.agents/skills/code-review-checklist/SKILL.md"));
+  assert.equal(
+    cmds.npxSkills,
+    "npx skills add talljack81/skill-market --skill code-review-checklist",
+  );
+  assert.equal(
+    cmds.rawUrl,
+    "https://skillmarket.talljack81.dev/api/skills/code-review-checklist/raw",
+  );
+});
+
+test("listSkills and getSkillBySlug load seeded skills cleanly", async () => {
+  const res = await listSkills({ refresh: true });
+  assert.ok(res.skills.length >= 6);
+
+  const detail = await getSkillBySlug("code-review-checklist");
+  assert.ok(detail !== null);
+  assert.equal(detail.slug, "code-review-checklist");
+  assert.ok(detail.rawMarkdown.includes("Code Review Checklist"));
+});

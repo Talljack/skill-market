@@ -40,6 +40,12 @@ const serverEnvSchema = z.object({
   CRON_SECRET: optionalStr,
   ADMIN_EMAILS: optionalStr,
   SENTRY_DSN: optionalStr,
+
+  GITHUB_TOKEN: optionalStr,
+  SKILL_MARKET_GITHUB_REPO: optionalStr,
+  SKILL_MARKET_GITHUB_BRANCH: optionalStr,
+  SKILL_MARKET_SKILLS_PATH: optionalStr,
+  SKILL_MARKET_ADMIN_TOKEN: optionalStr,
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

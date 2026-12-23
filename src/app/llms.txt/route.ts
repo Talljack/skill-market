@@ -1,22 +1,27 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
 import { getAllBlogPosts } from "@/lib/blog/posts";
+import { listSkills } from "@/lib/skills/registry";
 import { formatUsd, getAppUrl } from "@/lib/utils";
 
-export function GET() {
+export async function GET() {
   const base = getAppUrl();
   const posts = siteConfig.features.blog ? getAllBlogPosts() : [];
+  const { skills } = await listSkills();
 
   const lines: string[] = [
     `# ${siteConfig.brand.name}`,
     ``,
-    `> Production-grade AI SaaS built with Next.js App Router, Vercel AI SDK, Supabase (Auth, Postgres RLS, Realtime, Storage), and Stripe / Creem billing.`,
+    `> Personal Agent Skill Market backed by GitHub (${siteConfig.skillMarket.githubRepo}), built with ShipZero (Next.js 16 App Router, AI SDK 7).`,
     ``,
     `## Core Pages`,
-    `- [Home](${base}/): Interactive AI workflow workbench, Agent Search, architecture overview, and pricing.`,
+    `- [Home](${base}/): Personal Skill Market showcase, instant search, and AI Skill Workbench.`,
+    `- [Skills Directory](${base}/skills): Browse, filter, and copy one-line install commands for all Agent Skills.`,
+    `- [Publish Skill](${base}/publish): Author and publish SKILL.md directly to GitHub.`,
+    `- [Skills Registry API](${base}/api/skills): JSON listing of all skills; raw Markdown at ${base}/api/skills/<slug>/raw.`,
     ...(siteConfig.features.aiStudio
       ? [
-          `- [AI Studio](${base}/app): Multi-provider streaming AI workspace with credit metering and Markdown export.`,
+          `- [AI Skill Studio](${base}/app): Multi-provider streaming workspace for drafting and auditing SKILL.md files.`,
         ]
       : []),
     ...(siteConfig.features.agentSearch
@@ -34,6 +39,16 @@ export function GET() {
       : []),
     ``,
   ];
+
+  if (skills.length > 0) {
+    lines.push(`## Published Skills`);
+    for (const skill of skills) {
+      lines.push(
+        `- [${skill.name}](${base}/skills/${skill.slug}) ([raw](${base}/api/skills/${skill.slug}/raw)): ${skill.description}`,
+      );
+    }
+    lines.push(``);
+  }
 
   if (posts.length > 0) {
     lines.push(`## Blog & Technical Guides`);

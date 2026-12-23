@@ -1,0 +1,86 @@
+"use client";
+
+import { Check, Copy, Terminal } from "lucide-react";
+import { useState } from "react";
+import { useI18n } from "@/lib/i18n/provider";
+import type { SkillInstallCommands } from "@/lib/skills/parser";
+import { cn } from "@/lib/utils";
+
+type InstallTab = "curl" | "npx" | "raw" | "git";
+
+export function SkillInstallBox({ install }: { install: SkillInstallCommands }) {
+  const { locale } = useI18n();
+  const isZh = locale === "zh";
+  const [tab, setTab] = useState<InstallTab>("curl");
+  const [copied, setCopied] = useState(false);
+
+  const tabs: { id: InstallTab; label: string; command: string }[] = [
+    {
+      id: "curl",
+      label: isZh ? "一键安装 (~/.agents/skills)" : "curl (~/.agents/skills)",
+      command: install.curlLocal,
+    },
+    { id: "npx", label: "npx skills", command: install.npxSkills },
+    { id: "raw", label: "Raw URL", command: install.rawUrl },
+    { id: "git", label: "Git Sparse", command: install.gitSparse },
+  ];
+
+  const activeTab = tabs.find((t) => t.id === tab) ?? tabs[0];
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(activeTab.command);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore
+    }
+  };
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Terminal className="mr-1 h-4 w-4 text-[var(--accent)]" />
+          {tabs.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              className={cn(
+                "rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors duration-150",
+                tab === item.id
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-150"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
+              <span>{isZh ? "已复制" : "Copied"}</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" />
+              <span>{isZh ? "复制" : "Copy"}</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+        <code>{activeTab.command}</code>
+      </pre>
+    </div>
+  );
+}

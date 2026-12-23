@@ -1,11 +1,18 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { getAllBlogPosts } from "@/lib/blog/posts";
+import { listSkills } from "@/lib/skills/registry";
 import { getAppUrl } from "@/lib/utils";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getAppUrl();
   const now = new Date();
+  const skillEntries = (await listSkills()).skills.map((skill) => ({
+    url: `${base}/skills/${skill.slug}`,
+    lastModified: new Date(skill.updatedAt),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
   const blogEntries = siteConfig.features.blog
     ? [
         {
@@ -26,6 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Only real public routes; private /dashboard, /admin and /login are excluded
   return [
     { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/skills`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/publish`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    ...skillEntries,
     { url: `${base}/app`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...(siteConfig.features.agentSearch
       ? [

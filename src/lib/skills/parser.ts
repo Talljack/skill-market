@@ -1,0 +1,244 @@
+import { z } from "zod";
+
+export const SKILL_SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const SKILL_CATEGORIES = [
+  "engineering",
+  "architecture",
+  "workflow",
+  "security",
+  "data",
+  "ai-agents",
+  "productivity",
+] as const;
+
+export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
+
+export interface SkillHeading {
+  id: string;
+  text: string;
+  level: number;
+}
+
+export interface SkillInstallCommands {
+  curlLocal: string;
+  npxSkills: string;
+  rawUrl: string;
+  gitSparse: string;
+}
+
+export interface SkillSummary {
+  slug: string;
+  name: string;
+  description: string;
+  category: SkillCategory;
+  tags: string[];
+  version: string;
+  author: string;
+  license: string;
+  compatibility: string[];
+  wordCount: number;
+  source: "github" | "local";
+  githubUrl: string;
+  rawPath: string;
+  updatedAt: string;
+}
+
+export interface SkillDetail extends SkillSummary {
+  rawMarkdown: string;
+  body: string;
+  headings: SkillHeading[];
+  files: string[];
+  install: SkillInstallCommands;
+}
+
+export const publishSkillSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Slug must be at least 2 characters")
+    .max(64, "Slug must be at most 64 characters")
+    .regex(SKILL_SLUG_REGEX, "Slug must be lowercase kebab-case (e.g. code-review-checklist)"),
+  name: z.string().trim().min(2).max(80),
+  description: z.string().trim().min(10).max(500),
+  category: z.enum(SKILL_CATEGORIES).default("workflow"),
+  tags: z.array(z.string().trim().min(1).max(32)).max(8).default([]),
+  version: z.string().trim().min(1).max(24).default("1.0.0"),
+  author: z.string().trim().min(1).max(60).default("talljack81"),
+  license: z.string().trim().min(1).max(32).default("MIT"),
+  compatibility: z
+    .array(z.string().trim().min(1).max(32))
+    .max(8)
+    .default(["Claude Code", "Codex", "Antigravity", "Cursor"]),
+  body: z.string().trim().min(20, "Skill body must be at least 20 characters").max(40000),
+  commitMessage: z.string().trim().max(120).optional(),
+});
+
+export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
+
+function normalizeCategory(raw: string | undefined): SkillCategory {
+  const val = (raw || "").trim().toLowerCase();
+  if ((SKILL_CATEGORIES as readonly string[]).includes(val)) {
+    return val as SkillCategory;
+  }
+  return "workflow";
+}
+
+function parseListValue(raw: string | undefined): string[] {
+  if (!raw) return [];
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+    return trimmed
+      .slice(1, -1)
+      .split(",")
+      .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+      .filter(Boolean);
+  }
+  return trimmed
+    .split(",")
+    .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+    .filter(Boolean);
+}
+
+export function extractMarkdownHeadings(body: string): SkillHeading[] {
+  const headings: SkillHeading[] = [];
+  let inCodeBlock = false;
+  for (const line of body.replace(/\r\n/g, "\n").split("\n")) {
+    if (line.trim().startsWith("```")) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (inCodeBlock) continue;
+    const match = line.match(/^(#{2,3})\s+(.+)$/);
+    if (!match) continue;
+    const text = match[2].trim();
+    const id = text
+      .toLowerCase()
+      .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
+      .replace(/^-|-$/g, "");
+    if (id) {
+      headings.push({ id, text, level: match[1].length });
+    }
+  }
+  return headings;
+}
+
+export interface ParsedSkillMarkdown {
+  name: string;
+  description: string;
+  category: SkillCategory;
+  tags: string[];
+  version: string;
+  author: string;
+  license: string;
+  compatibility: string[];
+  body: string;
+  headings: SkillHeading[];
+  wordCount: number;
+}
+
+export function parseSkillMarkdown(raw: string, fallbackSlug: string): ParsedSkillMarkdown {
+  const normalized = raw.replace(/\r\n/g, "\n");
+  const fmMatch = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+
+  const meta: Record<string, string> = {};
+  let body = normalized.trim();
+
+  if (fmMatch) {
+    const fmBlock = fmMatch[1];
+    body = fmMatch[2].trim();
+    let currentKey = "";
+    for (const line of fmBlock.split("\n")) {
+      const kv = line.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)$/);
+      if (kv) {
+        currentKey = kv[1].trim().toLowerCase();
+        meta[currentKey] = kv[2].trim().replace(/^["']|["']$/g, "");
+      } else if (currentKey && /^\s+-\s+(.+)$/.test(line)) {
+        const item = line
+          .replace(/^\s+-\s+/, "")
+          .trim()
+          .replace(/^["']|["']$/g, "");
+        meta[currentKey] = meta[currentKey] ? `${meta[currentKey]},${item}` : item;
+      } else if (currentKey && /^\s+\S/.test(line)) {
+        meta[currentKey] = `${meta[currentKey]} ${line.trim()}`.trim();
+      }
+    }
+  }
+
+  const name = meta.name || fallbackSlug;
+  const description =
+    meta.description ||
+    body
+      .split("\n")
+      .find((l) => l.trim() && !l.trim().startsWith("#"))
+      ?.trim()
+      .slice(0, 180) ||
+    `Agent skill: ${name}`;
+  const category = normalizeCategory(meta.category);
+  const tags = parseListValue(meta.tags);
+  const version = meta.version || "1.0.0";
+  const author = meta.author || "talljack81";
+  const license = meta.license || "MIT";
+  const compatibility = parseListValue(meta.compatibility);
+  const effectiveCompat =
+    compatibility.length > 0 ? compatibility : ["Claude Code", "Codex", "Antigravity"];
+
+  const headings = extractMarkdownHeadings(body);
+  const wordCount = body.split(/\s+/).filter(Boolean).length;
+
+  return {
+    name,
+    description,
+    category,
+    tags: tags.length > 0 ? tags : [category],
+    version,
+    author,
+    license,
+    compatibility: effectiveCompat,
+    body,
+    headings,
+    wordCount,
+  };
+}
+
+export function buildSkillMarkdown(input: PublishSkillInput): string {
+  const escapeYaml = (v: string) => v.replace(/"/g, '\\"').replace(/\n+/g, " ").trim();
+  const tagsList = input.tags.map((t) => `"${escapeYaml(t)}"`).join(", ");
+  const compatList = input.compatibility.map((c) => `"${escapeYaml(c)}"`).join(", ");
+
+  return [
+    "---",
+    `name: "${escapeYaml(input.name)}"`,
+    `description: "${escapeYaml(input.description)}"`,
+    `category: "${input.category}"`,
+    `version: "${escapeYaml(input.version)}"`,
+    `author: "${escapeYaml(input.author)}"`,
+    `license: "${escapeYaml(input.license)}"`,
+    `tags: [${tagsList}]`,
+    `compatibility: [${compatList}]`,
+    "---",
+    "",
+    input.body.trim(),
+    "",
+  ].join("\n");
+}
+
+export function buildInstallCommands(params: {
+  slug: string;
+  githubRepo: string;
+  branch: string;
+  skillsPath: string;
+  appUrl: string;
+}): SkillInstallCommands {
+  const { slug, githubRepo, branch, skillsPath, appUrl } = params;
+  const cleanAppUrl = appUrl.replace(/\/+$/, "");
+  const rawUrl = `${cleanAppUrl}/api/skills/${slug}/raw`;
+  const githubRawUrl = `https://raw.githubusercontent.com/${githubRepo}/${branch}/${skillsPath}/${slug}/SKILL.md`;
+
+  return {
+    curlLocal: `mkdir -p ~/.agents/skills/${slug} && curl -fsSL "${githubRawUrl}" -o ~/.agents/skills/${slug}/SKILL.md`,
+    npxSkills: `npx skills add ${githubRepo} --skill ${slug}`,
+    rawUrl,
+    gitSparse: `git clone --depth 1 --filter=blob:none --sparse https://github.com/${githubRepo}.git /tmp/skill-market && cd /tmp/skill-market && git sparse-checkout set ${skillsPath}/${slug}`,
+  };
+}

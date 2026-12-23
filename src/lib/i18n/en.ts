@@ -1,16 +1,16 @@
 export const en = {
   meta: {
-    title: "SkillMarket | Production AI SaaS Starter",
+    title: "SkillMarket | Personal Agent Skill Market",
     description:
-      "Ship a revenue-ready AI SaaS in days with streaming multi-provider AI, atomic credit ledger, Stripe billing loop, Supabase auth, and bilingual i18n.",
+      "Personal Agent Skill Market synced with GitHub: browse, search, author, and one-click install SKILL.md across Claude Code, Codex, and Antigravity.",
   },
   nav: {
-    studio: "Studio",
+    studio: "AI Studio",
     pricing: "Pricing",
     faq: "FAQ",
     dashboard: "Dashboard",
     signIn: "Sign in",
-    startFree: "Start free",
+    startFree: "Sign in",
     searchHint: "Search or jump",
     toggleTheme: "Toggle color theme",
     toggleLang: "Switch language",
@@ -18,11 +18,11 @@ export const en = {
     closeMenu: "Close navigation menu",
   },
   hero: {
-    headline: "Ship your AI SaaS with billing, credits, and streaming ready on day one.",
+    headline: "Your Personal Agent Skill Market, synced directly with GitHub.",
     subtitle:
-      "A reusable Next.js architecture combining multi-provider AI streaming, an atomic credit ledger, and a verified Stripe loop.",
+      "Host your personal Claude Code, Codex, and Antigravity skills in one GitHub repository — with instant search, raw SKILL.md endpoints, one-line curl install, and an AI Skill Workbench.",
     primaryCta: "Open AI Studio",
-    workbenchTitle: "Live AI Workbench",
+    workbenchTitle: "AI Skill Workbench",
     workbenchDemoNote: "Demo streaming active (add any LLM key in .env.local for live models)",
     workbenchLiveNote: "Connected to live AI provider",
     runPrompt: "Generate",
