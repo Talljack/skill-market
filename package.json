@@ -1,0 +1,70 @@
+{
+  "name": "skill-market",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.1",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "description": "SkillMarket — AI SaaS built with Next.js 16, Vercel AI SDK 7, Supabase & Stripe.",
+  "scripts": {
+    "preinstall": "node -e \"if(!/pnpm/.test(process.env.npm_execpath||'')){console.error('\\nError: This repository uses pnpm exclusively. Run: pnpm install\\n');process.exit(1)}\"",
+    "prepare": "husky",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check --error-on-warnings .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings --experimental-strip-types --test tests/*.test.ts",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "env:check": "node scripts/check-env.mjs",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "stripe:portal": "node scripts/setup-stripe-portal.mjs",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push",
+    "verify": "node scripts/verify.mjs"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs,cjs,json,css}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.127",
+    "@ai-sdk/google": "^4.0.148",
+    "@ai-sdk/openai": "^4.0.143",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "ai": "^7.1.17",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.95.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.50.1",
+    "stripe": "^23.4.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "domutils": ">=4.1.0"
+    }
+  }
+}

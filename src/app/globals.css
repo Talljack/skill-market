@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans:
+    "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #fafafa;
+  --bg-subtle: #f4f4f5;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --border-hairline: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.2);
+  --cta-bg: #09090b;
+  --cta-hover: #27272a;
+  --cta-text: #ffffff;
+  --accent: #09090b;
+  --accent-hover: #27272a;
+  --accent-soft: rgba(9, 9, 11, 0.06);
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --spotlight-color: rgba(9, 9, 11, 0.06);
+  --specular-top: rgba(255, 255, 255, 0.8);
+  --hero-glow: rgba(9, 9, 11, 0.055);
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0c;
+  --bg-subtle: #141417;
+  --bg-glass: rgba(10, 10, 12, 0.78);
+  --text-primary: #fafafa;
+  --text-secondary: #8a8f98;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --cta-bg: #fafafa;
+  --cta-hover: #e4e4e7;
+  --cta-text: #09090b;
+  --accent: #fafafa;
+  --accent-hover: #d4d4d8;
+  --accent-soft: rgba(255, 255, 255, 0.07);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --spotlight-color: rgba(255, 255, 255, 0.08);
+  --specular-top: rgba(255, 255, 255, 0.09);
+  --hero-glow: rgba(255, 255, 255, 0.11);
+}
+
+/* Preset 2: Claude / Warm Editorial Paper & Terracotta */
+:root[data-theme-preset="claude"] {
+  --bg-canvas: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2ede6;
+  --bg-glass: rgba(250, 248, 245, 0.86);
+  --text-primary: #1a1816;
+  --text-secondary: #635c55;
+  --border-hairline: rgba(26, 24, 22, 0.09);
+  --border-strong: rgba(26, 24, 22, 0.2);
+  --cta-bg: #c96442;
+  --cta-hover: #b45333;
+  --cta-text: #ffffff;
+  --accent: #c96442;
+  --accent-hover: #b45333;
+  --accent-soft: rgba(201, 100, 66, 0.1);
+  --grid-line: rgba(26, 24, 22, 0.04);
+  --spotlight-color: rgba(201, 100, 66, 0.1);
+  --hero-glow: rgba(201, 100, 66, 0.11);
+}
+
+.dark[data-theme-preset="claude"] {
+  --bg-canvas: #141210;
+  --bg-surface: #1c1916;
+  --bg-subtle: #26221e;
+  --bg-glass: rgba(20, 18, 16, 0.84);
+  --text-primary: #f6f2eb;
+  --text-secondary: #a89f96;
+  --border-hairline: rgba(246, 242, 235, 0.1);
+  --border-strong: rgba(246, 242, 235, 0.22);
+  --cta-bg: #d97757;
+  --cta-hover: #e48668;
+  --cta-text: #141210;
+  --accent: #d97757;
+  --accent-hover: #e48668;
+  --accent-soft: rgba(217, 119, 87, 0.14);
+  --grid-line: rgba(246, 242, 235, 0.045);
+  --spotlight-color: rgba(217, 119, 87, 0.14);
+  --hero-glow: rgba(217, 119, 87, 0.18);
+}
+
+/* Preset 3: Linear / Raycast Glacial Indigo */
+:root[data-theme-preset="linear"] {
+  --bg-canvas: #f8f9fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef1f8;
+  --bg-glass: rgba(248, 249, 252, 0.86);
+  --text-primary: #0f1222;
+  --text-secondary: #555c78;
+  --border-hairline: rgba(15, 18, 34, 0.09);
+  --border-strong: rgba(99, 102, 241, 0.3);
+  --cta-bg: #4f46e5;
+  --cta-hover: #4338ca;
+  --cta-text: #ffffff;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --grid-line: rgba(79, 70, 229, 0.05);
+  --spotlight-color: rgba(99, 102, 241, 0.11);
+  --hero-glow: rgba(99, 102, 241, 0.14);
+}
+
+.dark[data-theme-preset="linear"] {
+  --bg-canvas: #07080f;
+  --bg-surface: #0e101c;
+  --bg-subtle: #16192b;
+  --bg-glass: rgba(7, 8, 15, 0.82);
+  --text-primary: #f4f6ff;
+  --text-secondary: #8c93b0;
+  --border-hairline: rgba(165, 180, 252, 0.11);
+  --border-strong: rgba(129, 140, 248, 0.32);
+  --cta-bg: #6366f1;
+  --cta-hover: #818cf8;
+  --cta-text: #ffffff;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.15);
+  --grid-line: rgba(129, 140, 248, 0.06);
+  --spotlight-color: rgba(129, 140, 248, 0.15);
+  --hero-glow: rgba(99, 102, 241, 0.24);
+}
+
+/* Preset 4: Supabase / Terminal Emerald */
+:root[data-theme-preset="emerald"] {
+  --bg-canvas: #f7fbf9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaf4ef;
+  --bg-glass: rgba(247, 251, 249, 0.86);
+  --text-primary: #0b1611;
+  --text-secondary: #4b6156;
+  --border-hairline: rgba(11, 22, 17, 0.09);
+  --border-strong: rgba(16, 185, 129, 0.32);
+  --cta-bg: #059669;
+  --cta-hover: #047857;
+  --cta-text: #ffffff;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --grid-line: rgba(5, 150, 105, 0.055);
+  --spotlight-color: rgba(16, 185, 129, 0.1);
+  --hero-glow: rgba(16, 185, 129, 0.13);
+}
+
+.dark[data-theme-preset="emerald"] {
+  --bg-canvas: #070b09;
+  --bg-surface: #0e1512;
+  --bg-subtle: #15211c;
+  --bg-glass: rgba(7, 11, 9, 0.82);
+  --text-primary: #f1faf5;
+  --text-secondary: #86a093;
+  --border-hairline: rgba(52, 211, 153, 0.11);
+  --border-strong: rgba(52, 211, 153, 0.3);
+  --cta-bg: #10b981;
+  --cta-hover: #34d399;
+  --cta-text: #04130c;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --grid-line: rgba(52, 211, 153, 0.055);
+  --spotlight-color: rgba(52, 211, 153, 0.14);
+  --hero-glow: rgba(16, 185, 129, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vercel / Linear Precision Grid + Top Silver Spotlight */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 10%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 10%, #000 30%, transparent 100%);
+}
+
+.chrome-spotlight {
+  background: radial-gradient(ellipse 60% 48% at 50% 0%, var(--hero-glow) 0%, transparent 74%);
+}
+
+/* Signature Theme-Aware Headline Gradient */
+.headline-gradient {
+  background-image: linear-gradient(180deg, #09090b 0%, #52525b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .headline-gradient {
+  background-image: linear-gradient(180deg, #ffffff 18%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme-preset="claude"] .headline-gradient {
+  background-image: linear-gradient(135deg, #c96442 0%, #8f3d23 100%);
+}
+.dark[data-theme-preset="claude"] .headline-gradient {
+  background-image: linear-gradient(135deg, #f3a688 0%, #d97757 100%);
+}
+
+:root[data-theme-preset="linear"] .headline-gradient {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+.dark[data-theme-preset="linear"] .headline-gradient {
+  background-image: linear-gradient(135deg, #c7d2fe 0%, #818cf8 100%);
+}
+
+:root[data-theme-preset="emerald"] .headline-gradient {
+  background-image: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+}
+.dark[data-theme-preset="emerald"] .headline-gradient {
+  background-image: linear-gradient(135deg, #a7f3d0 0%, #34d399 100%);
+}
+
+/* Specular Surface Card (Vercel / Cursor top-edge highlight) */
+.surface-specular {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 0 var(--specular-top);
+}
+
+/* Luminous Monochrome Workbench Frame */
+.workbench-glow {
+  box-shadow:
+    0 0 0 1px var(--border-hairline),
+    0 24px 64px -24px rgba(0, 0, 0, 0.14);
+}
+
+.dark .workbench-glow {
+  box-shadow:
+    0 0 0 1px var(--border-strong),
+    0 32px 90px -24px rgba(0, 0, 0, 0.92),
+    0 0 84px -26px var(--hero-glow);
+}
+
+/* Interactive Monochrome Spotlight Card */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 0 var(--specular-top);
+  transition:
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  transition: opacity 220ms ease-out;
+}
+
+.spotlight-card:hover {
+  border-color: var(--border-strong);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Infinite Smooth Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite reverse;
+}
+
+.marquee-track:hover,
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Crisp Silver Specular Rotating Border Beam */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beamRotate {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam-wrap {
+  position: relative;
+  border-radius: 1.05rem;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(9, 9, 11, 0.1) 0deg,
+    rgba(9, 9, 11, 0.1) 250deg,
+    rgba(9, 9, 11, 0.65) 315deg,
+    rgba(9, 9, 11, 0.1) 360deg
+  );
+  animation: beamRotate 7s linear infinite;
+}
+
+.dark .border-beam-wrap {
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.08) 0deg,
+    rgba(255, 255, 255, 0.08) 245deg,
+    rgba(255, 255, 255, 0.78) 310deg,
+    rgba(255, 255, 255, 0.25) 340deg,
+    rgba(255, 255, 255, 0.08) 360deg
+  );
+}
+
+/* Monochrome SVG Beam Pulse */
+@keyframes svgBeamFlow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-beam-path {
+  stroke-dasharray: 48 192;
+  animation: svgBeamFlow 2.8s linear infinite;
+}
+
+.svg-beam-path-delayed {
+  stroke-dasharray: 44 196;
+  animation: svgBeamFlow 3.3s linear infinite;
+  animation-delay: -1.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .marquee-track-reverse,
+  .border-beam-wrap,
+  .svg-beam-path,
+  .svg-beam-path-delayed {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

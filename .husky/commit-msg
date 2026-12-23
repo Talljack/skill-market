@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE")
+
+# Allow merge / revert / fixup commits automatically
+case "$FIRST_LINE" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+
+PATTERN='^(feat|fix|refactor|perf|test|docs|style|chore|ci|build|revert)(\([a-z0-9._/-]+\))?!?: .{3,}'
+
+if ! printf '%s\n' "$FIRST_LINE" | grep -Eq "$PATTERN"; then
+  echo ""
+  echo "Invalid commit message: $FIRST_LINE"
+  echo "Expected Conventional Commits format:"
+  echo "  <type>(<optional-scope>): <description>"
+  echo "  Types: feat | fix | refactor | perf | test | docs | style | chore | ci | build | revert"
+  echo "  Example: feat(billing): add Creem renewal webhook support"
+  echo ""
+  exit 1
+fi

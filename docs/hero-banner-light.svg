@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="960" height="176" role="img" aria-label="ShipZero — Production-Grade AI SaaS Starter">
+  <defs>
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#f7f7f9" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <linearGradient id="strokeLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0.06" />
+      <stop offset="50%" stop-color="#09090b" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.06" />
+    </linearGradient>
+    <pattern id="gridLight" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#09090b" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="958" height="174" rx="20" fill="url(#bgLight)" stroke="url(#strokeLight)" stroke-width="1.2" />
+  <rect x="2" y="2" width="956" height="172" rx="19" fill="url(#gridLight)" />
+  <g transform="translate(328, 44)">
+    <rect x="0" y="2" width="52" height="52" rx="14" fill="#09090b" />
+    <text x="26" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#fafafa">S</text>
+    <text x="68" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#09090b">ShipZero</text>
+  </g>
+  <text x="480" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#52525b">
+    Zero-config Demo Mode · Next.js 16 · AI SDK 7 · Supabase RLS · Stripe + Creem · AI-Native Skills
+  </text>
+</svg>
