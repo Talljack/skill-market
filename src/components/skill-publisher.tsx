@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, ExternalLink, Send, Sparkles } from "lucide-react";
+import { Check, Download, ExternalLink, GitPullRequest, Send, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { MarkdownView } from "@/components/markdown-view";
@@ -32,16 +32,20 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
   );
   const [category, setCategory] = useState<SkillCategory>("workflow");
   const [version, setVersion] = useState("1.0.0");
+  const [author, setAuthor] = useState("");
   const [tagsText, setTagsText] = useState("agent, sop, automation");
   const [body, setBody] = useState(DEFAULT_BODY);
   const [adminToken, setAdminToken] = useState("");
+  const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
     slug: string;
-    mode: "github" | "local";
+    mode: "github" | "local" | "pr";
     url: string;
     commitSha?: string;
+    prNumber?: number;
+    branch?: string;
   } | null>(null);
 
   const handlePublish = async (e: React.FormEvent) => {
@@ -72,17 +76,21 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           description: description.trim(),
           category,
           version: version.trim() || "1.0.0",
+          ...(author.trim() ? { author: author.trim() } : {}),
           tags,
           body,
+          website,
         }),
       });
 
       const json = (await res.json()) as {
         ok?: boolean;
         slug?: string;
-        mode?: "github" | "local";
+        mode?: "github" | "local" | "pr";
         url?: string;
         commitSha?: string;
+        prNumber?: number;
+        branch?: string;
         error?: string;
       };
 
@@ -93,9 +101,11 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
 
       setResult({
         slug: json.slug || slug,
-        mode: json.mode || "local",
+        mode: json.mode || "pr",
         url: json.url || `/skills/${slug}`,
         commitSha: json.commitSha,
+        prNumber: json.prNumber,
+        branch: json.branch,
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error");
@@ -151,6 +161,23 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
             <span>{isZh ? "用 AI 辅助生成" : "Draft with AI"}</span>
           </Link>
         </div>
+
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+          {isZh
+            ? `无需登录：普通用户直接提交会自动向 ${githubRepo} 创建一条审核 Pull Request，维护者合并后自动上线。`
+            : `No login required: submissions automatically open a review Pull Request on ${githubRepo} and go live once merged.`}
+        </div>
+
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -236,6 +263,19 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+            {isZh ? "作者署名 / GitHub Handle（可选）" : "Author / GitHub Handle (optional)"}
+          </label>
+          <input
+            type="text"
+            value={author}
+            onChange={(e) => setAuthor(e.target.value)}
+            placeholder={isZh ? "例如 @your-handle（留空默认 community）" : "e.g. @your-handle"}
+            className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
             {isZh ? "SKILL.md 正文 (Markdown)" : "SKILL.md Body (Markdown)"}
           </label>
           <textarea
@@ -247,20 +287,25 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           />
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+        <details className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3">
+          <summary className="cursor-pointer text-xs font-semibold text-[var(--text-secondary)]">
             {isZh
-              ? "发布密钥（仅在配置了 SKILL_MARKET_ADMIN_TOKEN 时需要）"
-              : "Admin Token (only required if SKILL_MARKET_ADMIN_TOKEN is set)"}
-          </label>
-          <input
-            type="password"
-            value={adminToken}
-            onChange={(e) => setAdminToken(e.target.value)}
-            placeholder="Optional bearer token"
-            className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
-          />
-        </div>
+              ? "维护者直发选项（跳过 PR 审核，普通用户无需填写）"
+              : "Maintainer Direct Publish (skip PR review — leave blank for community submissions)"}
+          </summary>
+          <div className="mt-3">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+              SKILL_MARKET_ADMIN_TOKEN
+            </label>
+            <input
+              type="password"
+              value={adminToken}
+              onChange={(e) => setAdminToken(e.target.value)}
+              placeholder="Optional maintainer bearer token"
+              className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            />
+          </div>
+        </details>
 
         {error && (
           <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-500">
@@ -273,27 +318,39 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
             <div className="flex items-center gap-2 font-semibold">
               <Check className="h-4 w-4" />
               <span>
-                {result.mode === "github"
+                {result.mode === "pr"
                   ? isZh
-                    ? `已直接提交到 GitHub (${githubRepo})`
-                    : `Committed directly to GitHub (${githubRepo})`
-                  : isZh
-                    ? "已保存到本地 skills/ 目录"
-                    : "Saved to local skills/ directory"}
+                    ? `投稿已提交审核！已创建 Pull Request${result.prNumber ? ` #${result.prNumber}` : ""}，维护者合并后自动上线。`
+                    : `Submission received! Opened Pull Request${result.prNumber ? ` #${result.prNumber}` : ""} for maintainer review.`
+                  : result.mode === "github"
+                    ? isZh
+                      ? `已直接提交到 GitHub (${githubRepo})`
+                      : `Committed directly to GitHub (${githubRepo})`
+                    : isZh
+                      ? "已保存到本地 skills/ 目录"
+                      : "Saved to local skills/ directory"}
               </span>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <Link href={`/skills/${result.slug}`} className="underline font-medium">
-                {isZh ? "查看 Skill 详情页" : "View Skill Page"}
-              </Link>
-              {result.mode === "github" && (
+              {result.mode !== "pr" && (
+                <Link href={`/skills/${result.slug}`} className="underline font-medium">
+                  {isZh ? "查看 Skill 详情页" : "View Skill Page"}
+                </Link>
+              )}
+              {(result.mode === "github" || result.mode === "pr") && (
                 <a
                   href={result.url}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 underline font-medium"
                 >
-                  <span>GitHub</span>
+                  <span>
+                    {result.mode === "pr"
+                      ? isZh
+                        ? "查看 GitHub Pull Request"
+                        : "View GitHub Pull Request"
+                      : "GitHub"}
+                  </span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               )}
@@ -307,15 +364,23 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
             disabled={submitting}
             className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--cta-bg)] px-5 text-sm font-semibold text-[var(--cta-text)] hover:bg-[var(--cta-hover)] disabled:opacity-60 transition-colors duration-150"
           >
-            <Send className="h-4 w-4" />
+            {adminToken.trim() ? (
+              <Send className="h-4 w-4" />
+            ) : (
+              <GitPullRequest className="h-4 w-4" />
+            )}
             <span>
               {submitting
                 ? isZh
-                  ? "发布中…"
-                  : "Publishing..."
-                : isZh
-                  ? "发布到个人仓库"
-                  : "Publish to Registry"}
+                  ? "提交中…"
+                  : "Submitting..."
+                : adminToken.trim()
+                  ? isZh
+                    ? "管理员直接发布"
+                    : "Publish Directly (Admin)"
+                  : isZh
+                    ? "提交投稿（创建 GitHub PR）"
+                    : "Submit Skill (Open GitHub PR)"}
             </span>
           </button>
 

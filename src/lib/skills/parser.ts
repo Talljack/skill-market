@@ -253,3 +253,37 @@ export function buildInstallCommands(params: {
     gitSparse: `git clone --depth 1 --filter=blob:none --sparse https://github.com/${githubRepo}.git /tmp/skill-market && cd /tmp/skill-market && git sparse-checkout set ${skillsPath}/${slug}`,
   };
 }
+
+export function buildCommunityBranchName(slug: string, now = Date.now()): string {
+  const stamp = Math.floor(now / 1000).toString(36);
+  return `community/${slug}-${stamp}`;
+}
+
+export function buildSubmissionPrPayload(
+  input: PublishSkillInput,
+  filePath: string,
+): { title: string; body: string } {
+  const tagsLine = input.tags.length > 0 ? input.tags.map((t) => `\`${t}\``).join(", ") : "none";
+  const title = `feat(skills): submit ${input.slug} (${input.name})`;
+  const body = [
+    "## Community Skill Submission",
+    "",
+    `- **Slug**: \`${input.slug}\``,
+    `- **Name**: ${input.name}`,
+    `- **Author**: ${input.author}`,
+    `- **Category**: \`${input.category}\``,
+    `- **Version**: \`${input.version}\``,
+    `- **Tags**: ${tagsLine}`,
+    `- **File**: \`${filePath}\``,
+    "",
+    "### Description",
+    input.description,
+    "",
+    "### Maintainer Review Checklist",
+    "- [ ] Verify `SKILL.md` frontmatter and instructions are clear and accurate",
+    "- [ ] Confirm no secrets, private paths, or malicious commands are included",
+    "- [ ] Merge to automatically publish to SkillMarket",
+  ].join("\n");
+
+  return { title, body };
+}

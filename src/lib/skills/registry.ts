@@ -2,8 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { siteConfig } from "../../config/site.ts";
 import {
+  buildCommunityBranchName,
   buildInstallCommands,
   buildSkillMarkdown,
+  buildSubmissionPrPayload,
   type PublishSkillInput,
   parseSkillMarkdown,
   SKILL_SLUG_REGEX,
@@ -298,9 +300,11 @@ export async function getSkillBySlug(slug: string, refresh = false): Promise<Ski
 export interface PublishSkillResult {
   ok: boolean;
   slug: string;
-  mode: "github" | "local";
+  mode: "github" | "local" | "pr";
   url: string;
   commitSha?: string;
+  prNumber?: number;
+  branch?: string;
   error?: string;
 }
 
@@ -374,5 +378,134 @@ export async function publishSkill(input: PublishSkillInput): Promise<PublishSki
     slug: input.slug,
     mode: "local",
     url: `/skills/${input.slug}`,
+  };
+}
+
+export async function submitSkillPullRequest(
+  input: PublishSkillInput,
+): Promise<PublishSkillResult> {
+  const cfg = getSkillMarketConfig();
+  if (!cfg.githubToken || !cfg.githubRepo.includes("/")) {
+    return {
+      ok: false,
+      slug: input.slug,
+      mode: "pr",
+      url: `https://github.com/${cfg.githubRepo}/pulls`,
+      error: "Community PR submission is not configured yet (missing GITHUB_TOKEN).",
+    };
+  }
+
+  const ghHeaders = {
+    Authorization: `Bearer ${cfg.githubToken}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "Content-Type": "application/json",
+    "User-Agent": "SkillMarket-Registry",
+  };
+
+  // 1. Resolve base branch HEAD SHA
+  const refUrl = `https://api.github.com/repos/${cfg.githubRepo}/git/ref/heads/${encodeURIComponent(cfg.branch)}`;
+  const baseRef = await fetchGitHubJson<{ object?: { sha?: string } }>(refUrl, cfg.githubToken);
+  const baseSha = baseRef?.object?.sha;
+  if (!baseSha) {
+    return {
+      ok: false,
+      slug: input.slug,
+      mode: "pr",
+      url: `https://github.com/${cfg.githubRepo}`,
+      error: `Failed to resolve base branch "${cfg.branch}" on GitHub.`,
+    };
+  }
+
+  // 2. Create isolated community submission branch
+  const headBranch = buildCommunityBranchName(input.slug);
+  const createRefRes = await fetch(`https://api.github.com/repos/${cfg.githubRepo}/git/refs`, {
+    method: "POST",
+    headers: ghHeaders,
+    body: JSON.stringify({
+      ref: `refs/heads/${headBranch}`,
+      sha: baseSha,
+    }),
+  });
+  if (!createRefRes.ok) {
+    const errText = await createRefRes.text();
+    return {
+      ok: false,
+      slug: input.slug,
+      mode: "pr",
+      url: `https://github.com/${cfg.githubRepo}`,
+      error: `Failed to create submission branch (${createRefRes.status}): ${errText.slice(0, 200)}`,
+    };
+  }
+
+  // 3. Commit SKILL.md onto the submission branch
+  const filePath = `${cfg.skillsPath}/${input.slug}/SKILL.md`;
+  const apiUrl = `https://api.github.com/repos/${cfg.githubRepo}/contents/${filePath}`;
+  const existing = await fetchGitHubJson<GitHubContentItem>(
+    `${apiUrl}?ref=${encodeURIComponent(headBranch)}`,
+    cfg.githubToken,
+  );
+  const markdown = buildSkillMarkdown(input);
+  const commitMessage =
+    input.commitMessage?.trim() || `feat(skills): submit ${input.slug} v${input.version}`;
+
+  const putRes = await fetch(apiUrl, {
+    method: "PUT",
+    headers: ghHeaders,
+    body: JSON.stringify({
+      message: commitMessage,
+      content: Buffer.from(markdown, "utf8").toString("base64"),
+      branch: headBranch,
+      ...(existing?.sha ? { sha: existing.sha } : {}),
+    }),
+  });
+  if (!putRes.ok) {
+    const errText = await putRes.text();
+    return {
+      ok: false,
+      slug: input.slug,
+      mode: "pr",
+      url: `https://github.com/${cfg.githubRepo}`,
+      error: `Failed to commit SKILL.md (${putRes.status}): ${errText.slice(0, 200)}`,
+    };
+  }
+
+  const putJson = (await putRes.json()) as { commit?: { sha?: string } };
+
+  // 4. Open Pull Request targeting main for maintainer review
+  const prPayload = buildSubmissionPrPayload(input, filePath);
+  const prRes = await fetch(`https://api.github.com/repos/${cfg.githubRepo}/pulls`, {
+    method: "POST",
+    headers: ghHeaders,
+    body: JSON.stringify({
+      title: prPayload.title,
+      body: prPayload.body,
+      head: headBranch,
+      base: cfg.branch,
+    }),
+  });
+  if (!prRes.ok) {
+    const errText = await prRes.text();
+    return {
+      ok: false,
+      slug: input.slug,
+      mode: "pr",
+      url: `https://github.com/${cfg.githubRepo}/pulls`,
+      branch: headBranch,
+      commitSha: putJson.commit?.sha,
+      error: `Failed to open Pull Request (${prRes.status}): ${errText.slice(0, 200)}`,
+    };
+  }
+
+  const prJson = (await prRes.json()) as { html_url?: string; number?: number };
+
+  return {
+    ok: true,
+    slug: input.slug,
+    mode: "pr",
+    url: prJson.html_url || `https://github.com/${cfg.githubRepo}/pulls`,
+    prNumber: prJson.number,
+    branch: headBranch,
+    commitSha: putJson.commit?.sha,
   };
 }

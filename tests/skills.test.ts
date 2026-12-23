@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  buildCommunityBranchName,
   buildInstallCommands,
   buildSkillMarkdown,
+  buildSubmissionPrPayload,
   parseSkillMarkdown,
   publishSkillSchema,
 } from "../src/lib/skills/parser.ts";
@@ -99,4 +101,25 @@ test("listSkills and getSkillBySlug load seeded skills cleanly", async () => {
   assert.ok(detail !== null);
   assert.equal(detail.slug, "context-session-hygiene");
   assert.ok(detail.rawMarkdown.includes("Context & Session Hygiene"));
+});
+
+test("buildCommunityBranchName and buildSubmissionPrPayload format reviewable PR metadata", () => {
+  const branch = buildCommunityBranchName("my-new-skill", 1_760_000_000_000);
+  assert.ok(branch.startsWith("community/my-new-skill-"));
+
+  const input = publishSkillSchema.parse({
+    slug: "my-new-skill",
+    name: "My New Skill",
+    description: "Helps engineers audit Postgres indexes before deployment.",
+    category: "data",
+    author: "@alice",
+    tags: ["postgres", "sql"],
+    body: "## Steps\n1. Check missing indexes.\n2. Run EXPLAIN ANALYZE.",
+  });
+
+  const pr = buildSubmissionPrPayload(input, "skills/my-new-skill/SKILL.md");
+  assert.equal(pr.title, "feat(skills): submit my-new-skill (My New Skill)");
+  assert.ok(pr.body.includes("@alice"));
+  assert.ok(pr.body.includes("skills/my-new-skill/SKILL.md"));
+  assert.ok(pr.body.includes("Maintainer Review Checklist"));
 });

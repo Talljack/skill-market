@@ -110,13 +110,13 @@ flowchart LR
 
 ## API 接口说明
 
-| 接口路径                 | 方法   | 说明                                                         |
-| :----------------------- | :----- | :----------------------------------------------------------- |
-| `/api/skills`            | `GET`  | 获取全部技能列表、分类、标签与安装命令                       |
-| `/api/skills/[slug]`     | `GET`  | 获取单个技能的解析内容、目录大纲与附带文件列表               |
-| `/api/skills/[slug]/raw` | `GET`  | 下载原始 `text/markdown` 格式的 `SKILL.md`                   |
-| `/api/skills/publish`    | `POST` | 在线发布或更新 `SKILL.md` 到 GitHub（需配置 `GITHUB_TOKEN`） |
-| `/api/health`            | `GET`  | 服务健康检查                                                 |
+| 接口路径                 | 方法   | 说明                                                                           |
+| :----------------------- | :----- | :----------------------------------------------------------------------------- |
+| `/api/skills`            | `GET`  | 获取全部技能列表、分类、标签与安装命令                                         |
+| `/api/skills/[slug]`     | `GET`  | 获取单个技能的解析内容、目录大纲与附带文件列表                                 |
+| `/api/skills/[slug]/raw` | `GET`  | 下载原始 `text/markdown` 格式的 `SKILL.md`                                     |
+| `/api/skills/publish`    | `POST` | 普通用户投稿自动创建审核 PR，或维护者凭 `SKILL_MARKET_ADMIN_TOKEN` 直发 `main` |
+| `/api/health`            | `GET`  | 服务健康检查                                                                   |
 
 <details>
 <summary><strong>站点配置、环境变量与本地校验</strong></summary>
@@ -127,13 +127,13 @@ flowchart LR
 
 ### 可选环境变量
 
-| 变量名                       | 是否必填 | 用途说明                                                |
-| :--------------------------- | :------: | :------------------------------------------------------ |
-| `NEXT_PUBLIC_APP_URL`        |   可选   | 用于生成安装命令和 OG 元数据的正式域名                  |
-| `SKILL_MARKET_GITHUB_REPO`   |   可选   | 覆盖默认的 `Talljack/skill-market` 仓库（`owner/repo`） |
-| `SKILL_MARKET_GITHUB_BRANCH` |   可选   | 目标 Git 分支（默认 `main`）                            |
-| `GITHUB_TOKEN`               |   可选   | 开启 GitHub API 在线同步及 `/publish` 页面提交          |
-| `SKILL_PUBLISH_SECRET`       |   可选   | 为 `/api/skills/publish` 增加发布口令保护               |
+| 变量名                       | 是否必填 | 用途说明                                                       |
+| :--------------------------- | :------: | :------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`        |   可选   | 用于生成安装命令和 OG 元数据的正式域名                         |
+| `SKILL_MARKET_GITHUB_REPO`   |   可选   | 覆盖默认的 `Talljack/skill-market` 仓库（`owner/repo`）        |
+| `SKILL_MARKET_GITHUB_BRANCH` |   可选   | 目标 Git 分支（默认 `main`）                                   |
+| `GITHUB_TOKEN`               |   可选   | 开启 GitHub API 同步、普通用户投稿自动建 PR 及 `/publish` 直发 |
+| `SKILL_MARKET_ADMIN_TOKEN`   |   可选   | 维护者直发口令（填写后可跳过 PR 审核直接写入 `main`）          |
 
 ### 全量校验命令
 
