@@ -12,12 +12,12 @@
 
 **English** · [简体中文](./README_zh.md)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](https://skill-market-ten.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](https://skills.indiehackers.cv)
 [![Skills](https://img.shields.io/badge/Skills-22-orange?style=flat-square)](./skills)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-[**Live Marketplace →**](https://skill-market-ten.vercel.app) · [**Browse 22 Skills →**](https://skill-market-ten.vercel.app/skills) · [**Deploy with Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
+[**Live Marketplace →**](https://skills.indiehackers.cv) · [**Browse 22 Skills →**](https://skills.indiehackers.cv/skills) · [**Deploy with Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
 
 </div>
 
@@ -61,7 +61,7 @@ npx skills add Talljack/skill-market --skill context-session-hygiene
 
 # Or pull raw SKILL.md via curl
 mkdir -p ~/.agents/skills/context-session-hygiene
-curl -fsSL "https://skill-market-ten.vercel.app/api/skills/context-session-hygiene/raw" -o ~/.agents/skills/context-session-hygiene/SKILL.md
+curl -fsSL "https://skills.indiehackers.cv/api/skills/context-session-hygiene/raw" -o ~/.agents/skills/context-session-hygiene/SKILL.md
 ```
 
 ### 2. Run SkillMarket locally (zero API keys needed)

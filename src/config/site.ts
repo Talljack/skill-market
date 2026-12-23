@@ -42,7 +42,7 @@ export const siteConfig = {
   brand: {
     name: "SkillMarket",
     slug: "skill-market",
-    domain: "https://skill-market-ten.vercel.app",
+    domain: "https://skills.indiehackers.cv",
     supportEmail: "hello@talljack.dev",
     twitterHandle: "@Talljackcv",
     githubRepo: "https://github.com/Talljack/skill-market",
