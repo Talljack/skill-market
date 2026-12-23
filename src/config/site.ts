@@ -64,12 +64,16 @@ export const siteConfig = {
     featuredSlugs: [
       "taste-skill",
       "impeccable",
+      "archify",
+      "api-and-interface-design",
+      "security-audit",
+      "docker-compose-patterns",
       "gstack-autoplan",
       "improve-codebase-architecture",
-      "ai-seo",
-      "ui-ux-pro-max",
       "vercel-react-best-practices",
       "supabase-postgres-best-practices",
+      "ui-ux-pro-max",
+      "ai-seo",
     ] as readonly string[],
   },
 
