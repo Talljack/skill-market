@@ -3,14 +3,18 @@ import { z } from "zod";
 export const SKILL_SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const SKILL_CATEGORIES = [
-  "frontend-design",
+  "design-ui",
+  "frontend-web",
   "ai-agents",
-  "engineering",
+  "testing-qa",
+  "code-review",
   "architecture",
-  "workflow",
-  "productivity",
-  "security",
+  "cloud-devops",
   "data",
+  "security",
+  "growth-seo",
+  "writing-content",
+  "workflow",
 ] as const;
 
 export const COMPATIBLE_AGENTS = [
@@ -135,49 +139,77 @@ export const publishSkillSchema = z
 
 export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 
+const LEGACY_CATEGORY_MAP: Record<string, SkillCategory> = {
+  "frontend-design": "design-ui",
+  engineering: "code-review",
+  productivity: "writing-content",
+};
+
 function inferCategoryFromSlug(slug: string): SkillCategory {
   if (
-    /postgres|sql|supabase|clickhouse|database|migration|analytics|conversion-tracking|attribution|instrument-feature|durable-objects/.test(
+    /postgres|sql|supabase|clickhouse|database|migration|analytics|conversion-tracking|attribution|instrument-feature/.test(
       slug,
     )
   ) {
     return "data";
   }
   if (
-    /ui-ux|react|remotion|og-viral|design-system|web-design|composition-patterns|web-perf|taste-skill|taste-image|impeccable|happy-path|accessibility-audit|design-review|design-motion|vercel-optimize/.test(
+    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor/.test(
       slug,
     )
   ) {
-    return "frontend-design";
+    return "cloud-devops";
   }
   if (
-    /debug|tdd|test-driven|verification|code-review|worktree|ci-audit|diagnosing-bugs|flow-test|unhappy-paths|code-improver|pr-improver|build-check|benchmark|canary|complexity-killer|workers-profiling|karpathy/.test(
+    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral/.test(
       slug,
     )
   ) {
-    return "engineering";
+    return "design-ui";
+  }
+  if (/react|remotion|composition-patterns|web-perf|vercel-optimize/.test(slug)) {
+    return "frontend-web";
   }
   if (
-    /security|secrets|keybox|agent-browser|gstack-careful|actions-auditor|audit-context|code-maturity|secure-workflow/.test(
+    /debug|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling/.test(
+      slug,
+    )
+  ) {
+    return "testing-qa";
+  }
+  if (
+    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy/.test(
+      slug,
+    )
+  ) {
+    return "code-review";
+  }
+  if (
+    /security|secrets|keybox|agent-browser|gstack-careful|audit-context|code-maturity|secure-workflow/.test(
       slug,
     )
   ) {
     return "security";
   }
-  if (/ai-|prompt|council|debate|verdict|agents-sdk|skill-improver/.test(slug)) return "ai-agents";
-  if (
-    /saas-|ios-|arch|vercel-cli|workers-best-practices|domain-modeling|improve-codebase|codebase-design|nextjs-on-cloudflare/.test(
-      slug,
-    )
-  ) {
+  if (/ai-|prompt|council|debate|verdict|agents-sdk|skill-creator|skill-improver/.test(slug)) {
+    return "ai-agents";
+  }
+  if (/saas-|ios-|arch|domain-modeling|improve-codebase|codebase-design/.test(slug)) {
     return "architecture";
   }
   if (
-    /readme|analogy|indie-|seo|humanizer|taste-copywriting|ab-testing|churn|aso|copywriting|cro|content-strategy|cold-email|competitor|community-marketing|unslop|md2wechat/.test(
+    /seo|aso|ab-testing|cro|churn|cold-email|competitor|community-marketing|launch-review/.test(
       slug,
     )
   ) {
-    return "productivity";
+    return "growth-seo";
+  }
+  if (
+    /readme|analogy|indie-|humanizer|taste-copywriting|copywriting|content-strategy|unslop|md2wechat/.test(
+      slug,
+    )
+  ) {
+    return "writing-content";
   }
   return "workflow";
 }
@@ -237,6 +269,9 @@ function normalizeCategory(raw: string | undefined, fallbackSlug = ""): SkillCat
   const val = (raw || "").trim().toLowerCase();
   if ((SKILL_CATEGORIES as readonly string[]).includes(val)) {
     return val as SkillCategory;
+  }
+  if (val in LEGACY_CATEGORY_MAP) {
+    return LEGACY_CATEGORY_MAP[val];
   }
   return fallbackSlug ? inferCategoryFromSlug(fallbackSlug) : "workflow";
 }

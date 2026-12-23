@@ -11,37 +11,53 @@ import type { SkillCategory } from "@/lib/skills/parser";
 import type { ListSkillsResult } from "@/lib/skills/registry";
 
 const CATEGORY_DESCRIPTIONS: Record<SkillCategory, { zh: string; en: string }> = {
-  "frontend-design": {
-    zh: "UI/UX 设计系统、React/Next.js 性能优化与动效视频",
-    en: "UI/UX design craft, React/Next.js performance, and motion video",
+  "design-ui": {
+    zh: "高审美反 AI 味设计、设计系统提取、可访问性与主路径审校",
+    en: "Anti-slop taste design, design systems, UX audits, and accessibility",
+  },
+  "frontend-web": {
+    zh: "React / Next.js 性能优化、组合模式、View Transitions 与 Remotion",
+    en: "React/Next.js performance, composition patterns, motion, and Remotion",
   },
   "ai-agents": {
-    zh: "AI SDK、Prompt 迭代、多角色对抗评审与 Agent 评测",
-    en: "AI SDK, prompt ratchets, adversarial councils, and agent evals",
+    zh: "AI SDK、Skill 创作迭代、多角色对抗评审与 Agent 评测",
+    en: "AI SDK, skill authoring, adversarial councils, and agent evals",
   },
-  engineering: {
-    zh: "系统化排障、TDD 测试驱动、代码审查与 Git Worktree",
-    en: "Systematic debugging, TDD, code review, and Git worktrees",
+  "testing-qa": {
+    zh: "系统化排障、TDD 测试驱动、关键流验证与金丝雀压测",
+    en: "Systematic debugging, TDD, flow tests, benchmarks, and canary checks",
+  },
+  "code-review": {
+    zh: "代码审查、PR 打磨、复杂度消减、CI 审计与 Worktree 隔离",
+    en: "Code review, PR quality, complexity reduction, CI audits, and worktrees",
   },
   architecture: {
-    zh: "iOS / Web SaaS 全栈手册、Stripe 支付与 Vercel 部署",
-    en: "iOS & Web SaaS playbooks, Stripe billing, and Vercel CLI",
+    zh: "领域建模、代码库架构重构、iOS 与 Web SaaS 端到端蓝图",
+    en: "Domain modeling, architecture refactoring, and iOS/SaaS playbooks",
   },
-  workflow: {
-    zh: "需求头脑风暴、计划编写、上下文治理与 Skill 创作",
-    en: "Brainstorming, planning, context hygiene, and skill authoring",
-  },
-  productivity: {
-    zh: "SEO 审计、去 AI 味润色、高转化 README 与内容分发",
-    en: "SEO audits, humanizer writing, READMEs, and content curation",
-  },
-  security: {
-    zh: "上线前安全红线体检、零明文密钥与无头浏览器自动化",
-    en: "Security audits, zero-plaintext secrets, and browser automation",
+  "cloud-devops": {
+    zh: "Vercel CLI、Cloudflare Workers、Durable Objects 与 CI/CD 安全",
+    en: "Vercel CLI, Cloudflare Workers, Durable Objects, and CI/CD pipelines",
   },
   data: {
-    zh: "数据库迁移安全、RLS 权限与数据工程最佳实践",
-    en: "Zero-downtime SQL migrations, RLS policies, and data safety",
+    zh: "Supabase Postgres、ClickHouse 最佳实践与增长数据埋点归因",
+    en: "Supabase Postgres, ClickHouse, analytics tracking, and attribution",
+  },
+  security: {
+    zh: "Trail of Bits 安全审计、破坏性命令防护、零明文密钥与浏览器自动化",
+    en: "Security audits, destructive command guards, zero-plaintext secrets",
+  },
+  "growth-seo": {
+    zh: "AI SEO / GEO、ASO、A/B 实验、CRO 转化与防流失增长策略",
+    en: "AI SEO/GEO, ASO, A/B testing, CRO, churn prevention, and launch",
+  },
+  "writing-content": {
+    zh: "去 AI 味润色、高转化营销文案、公众号排版、README 与科普",
+    en: "Humanizer writing, copywriting, WeChat formatting, and product READMEs",
+  },
+  workflow: {
+    zh: "头脑风暴、方案规划、上下文防腐烂接力与多模型协同编排",
+    en: "Brainstorming, planning, context hygiene, and multi-model delegation",
   },
 };
 

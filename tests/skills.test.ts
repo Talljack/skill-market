@@ -33,7 +33,7 @@ test("parseSkillMarkdown extracts frontmatter, tags, headings, and word count", 
 
   const parsed = parseSkillMarkdown(raw, "demo-skill");
   assert.equal(parsed.name, "Demo Skill");
-  assert.equal(parsed.category, "engineering");
+  assert.equal(parsed.category, "code-review");
   assert.equal(parsed.version, "1.2.0");
   assert.deepEqual(parsed.tags, ["ts", "testing"]);
   assert.equal(parsed.headings.length, 2);
