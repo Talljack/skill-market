@@ -110,13 +110,13 @@ Synced from [`Talljack/my-skills`](https://github.com/Talljack/my-skills) across
 
 ## API Endpoints
 
-| Endpoint                 | Method | Description                                                                 |
-| :----------------------- | :----- | :-------------------------------------------------------------------------- |
-| `/api/skills`            | `GET`  | List all skills with metadata, tags, categories, and install commands       |
-| `/api/skills/[slug]`     | `GET`  | Fetch full parsed `SKILL.md`, headings TOC, and bundled files               |
-| `/api/skills/[slug]/raw` | `GET`  | Download raw `text/markdown` content of `SKILL.md`                          |
-| `/api/skills/publish`    | `POST` | Publish or update a `SKILL.md` directly to GitHub (requires `GITHUB_TOKEN`) |
-| `/api/health`            | `GET`  | Service health check                                                        |
+| Endpoint                 | Method | Description                                                                                        |
+| :----------------------- | :----- | :------------------------------------------------------------------------------------------------- |
+| `/api/skills`            | `GET`  | List all skills with metadata, tags, categories, and install commands                              |
+| `/api/skills/[slug]`     | `GET`  | Fetch full parsed `SKILL.md`, headings TOC, and bundled files                                      |
+| `/api/skills/[slug]/raw` | `GET`  | Download raw `text/markdown` content of `SKILL.md`                                                 |
+| `/api/skills/publish`    | `POST` | Community submission (opens review PR) or direct publish to `main` with `SKILL_MARKET_ADMIN_TOKEN` |
+| `/api/health`            | `GET`  | Service health check                                                                               |
 
 <details>
 <summary><strong>Configuration, Environment Variables & Verification</strong></summary>
@@ -127,13 +127,13 @@ Customize brand identity, domain, theme preset (`obsidian`, `claude`, `linear`, 
 
 ### Optional environment variables
 
-| Variable                     | Required | Purpose                                                            |
-| :--------------------------- | :------: | :----------------------------------------------------------------- |
-| `NEXT_PUBLIC_APP_URL`        | Optional | Canonical URL used in install commands and OG metadata             |
-| `SKILL_MARKET_GITHUB_REPO`   | Optional | Override default `Talljack/skill-market` repository (`owner/repo`) |
-| `SKILL_MARKET_GITHUB_BRANCH` | Optional | Target Git branch (default: `main`)                                |
-| `GITHUB_TOKEN`               | Optional | Enable live GitHub API sync and `/publish` commits                 |
-| `SKILL_PUBLISH_SECRET`       | Optional | Protect `/api/skills/publish` with a shared publish passphrase     |
+| Variable                     | Required | Purpose                                                                              |
+| :--------------------------- | :------: | :----------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`        | Optional | Canonical URL used in install commands and OG metadata                               |
+| `SKILL_MARKET_GITHUB_REPO`   | Optional | Override default `Talljack/skill-market` repository (`owner/repo`)                   |
+| `SKILL_MARKET_GITHUB_BRANCH` | Optional | Target Git branch (default: `main`)                                                  |
+| `GITHUB_TOKEN`               | Optional | Enable live GitHub API sync, community PR submissions, and direct `/publish` commits |
+| `SKILL_MARKET_ADMIN_TOKEN`   | Optional | Maintainer bearer token to commit directly to `main` (skipping PR review)            |
 
 ### Verification suite
 
