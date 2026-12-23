@@ -36,7 +36,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/skills`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${base}/publish`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...skillEntries,
-    { url: `${base}/app`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    ...(siteConfig.features.aiStudio
+      ? [
+          {
+            url: `${base}/app`,
+            lastModified: now,
+            changeFrequency: "weekly" as const,
+            priority: 0.9,
+          },
+        ]
+      : []),
     ...(siteConfig.features.agentSearch
       ? [
           {
@@ -70,6 +79,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
-    { url: `${base}/refund`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    ...(siteConfig.billing.enabled
+      ? [
+          {
+            url: `${base}/refund`,
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.3,
+          },
+        ]
+      : []),
   ];
 }
