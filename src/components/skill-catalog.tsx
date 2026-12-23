@@ -7,7 +7,6 @@ import {
   Flame,
   GitBranch,
   Layers,
-  RefreshCw,
   Search,
   Star,
   Terminal,
@@ -61,7 +60,6 @@ export function SkillCatalog({
   const [sortMode, setSortMode] = useState<SortMode>(
     initialView === "recommended" ? "recommended" : "hot",
   );
-  const [syncing, setSyncing] = useState(false);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [upvotedSlugs, setUpvotedSlugs] = useState<string[]>([]);
 
@@ -108,19 +106,6 @@ export function SkillCatalog({
   }, [data.skills, query, category, viewMode, sortMode]);
 
   const visibleSkills = compact ? filtered.slice(0, 6) : filtered;
-
-  const handleRefresh = async () => {
-    setSyncing(true);
-    try {
-      const res = await fetch("/api/skills?refresh=1", { cache: "no-store" });
-      if (res.ok) {
-        const next = (await res.json()) as ListSkillsResult;
-        setData(next);
-      }
-    } finally {
-      setSyncing(false);
-    }
-  };
 
   const trackEngagement = async (slug: string, action: "copy" | "upvote") => {
     try {
@@ -215,33 +200,10 @@ export function SkillCatalog({
           )}
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
-            <span
-              className={cn(
-                "h-2 w-2 rounded-full",
-                data.source === "github" ? "bg-emerald-500" : "bg-amber-500",
-              )}
-            />
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <GitBranch className="h-3.5 w-3.5" />
-            <span>
-              {data.source === "github"
-                ? isZh
-                  ? `GitHub 实时同步 (${data.total})`
-                  : `GitHub Live (${data.total})`
-                : isZh
-                  ? `本地仓库模式 (${data.total})`
-                  : `Local Registry (${data.total})`}
-            </span>
+            <span>{isZh ? `共收录 ${data.total} 个 Skills` : `${data.total} Curated Skills`}</span>
           </span>
-
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={syncing}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] disabled:opacity-60 transition-colors duration-150"
-          >
-            <RefreshCw className={cn("h-3.5 w-3.5", syncing && "animate-spin")} />
-            <span>{isZh ? "同步" : "Sync"}</span>
-          </button>
         </div>
       </div>
 

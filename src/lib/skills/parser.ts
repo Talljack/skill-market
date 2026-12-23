@@ -147,49 +147,49 @@ const LEGACY_CATEGORY_MAP: Record<string, SkillCategory> = {
 
 function inferCategoryFromSlug(slug: string): SkillCategory {
   if (
-    /postgres|sql|supabase|clickhouse|database|schema-migration|analytics|conversion-tracking|attribution|instrument-feature|data-intensive|data-fetching/.test(
+    /postgres|sql|supabase|clickhouse|database|schema-migration|analytics|conversion-tracking|attribution|instrument-feature|data-intensive|data-fetching|prisma|neon-postgres|neon-realtime/.test(
       slug,
     )
   ) {
     return "data";
   }
   if (
-    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor|docker|ci-cd|observability|eas-workflows/.test(
+    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor|docker|ci-cd|observability|eas-workflows|k8s-manifest|helm-chart|gitops|github-actions|terraform(?!-test)/.test(
       slug,
     )
   ) {
     return "cloud-devops";
   }
   if (
-    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral|expo-native-ui/.test(
+    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral|expo-native-ui|tailwind/.test(
       slug,
     )
   ) {
     return "design-ui";
   }
   if (
-    /react|remotion|composition-patterns|web-perf|vercel-optimize|vite(?!st)|nuxt|vue(?!-testing)|pinia|unocss|expo-router|performance-optimization/.test(
+    /react|remotion|composition-patterns|web-perf|vercel-optimize|vite(?!st)|nuxt|vue(?!-testing)|pinia|unocss|expo-router|performance-optimization|nextjs-app-router|svelte|typescript-advanced|modern-javascript/.test(
       slug,
     )
   ) {
     return "frontend-web";
   }
   if (
-    /debug(?!ging-and-error)|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling|vitest|browser-testing|vue-testing/.test(
+    /debug(?!ging-and-error)|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling|vitest|browser-testing|vue-testing|testing-patterns|terraform-test|find-bugs/.test(
       slug,
     )
   ) {
     return "testing-qa";
   }
   if (
-    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy|code-simplification|debugging-and-error|clean-code|legacy-code|archify-pr/.test(
+    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy|code-simplification|debugging-and-error|clean-code|legacy-code|archify-pr|django-perf|python-type-safety/.test(
       slug,
     )
   ) {
     return "code-review";
   }
   if (
-    /security|secrets|keybox|agent-browser|gstack-careful|audit-context|code-maturity|secure-workflow|better-auth/.test(
+    /security|secrets|keybox|agent-browser|gstack-careful|audit-context|code-maturity|secure-workflow|better-auth|neon-auth|skill-scanner/.test(
       slug,
     )
   ) {
@@ -203,7 +203,7 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "ai-agents";
   }
   if (
-    /saas-|ios-|arch|domain-modeling|domain-driven|improve-codebase|codebase-design|api-and-interface|deprecation-and-migration/.test(
+    /saas-|ios-|arch|domain-modeling|domain-driven|improve-codebase|codebase-design|api-and-interface|deprecation-and-migration|api-design|microservices|openapi|nodejs-backend|fastapi|async-python|go-concurrency|rust-async|stripe-/.test(
       slug,
     )
   ) {
@@ -300,6 +300,53 @@ function inferAuthorFromSlug(slug: string): string {
     ["context-optimization", "memory-systems", "multi-agent-patterns", "tool-design"].includes(slug)
   ) {
     return "muratcankoylan/context-engineering";
+  }
+  if (slug.startsWith("prisma-")) return "prisma/skills";
+  if (slug.startsWith("neon-")) return "neondatabase/agent-skills";
+  if (slug.startsWith("terraform-")) return "hashicorp/agent-skills";
+  if (slug.startsWith("svelte-")) return "sveltejs/ai-tools";
+  if (slug.startsWith("stripe-")) return "stripe/ai";
+  if (
+    [
+      "find-bugs",
+      "django-perf-review",
+      "gha-security-review",
+      "security-review",
+      "skill-scanner",
+    ].includes(slug)
+  ) {
+    return "getsentry/skills";
+  }
+  if (
+    [
+      "nextjs-app-router-patterns",
+      "tailwind-design-system",
+      "typescript-advanced-types",
+      "nodejs-backend-patterns",
+      "modern-javascript-patterns",
+      "javascript-testing-patterns",
+      "async-python-patterns",
+      "fastapi-templates",
+      "python-testing-patterns",
+      "python-performance-optimization",
+      "python-type-safety",
+      "uv-package-manager",
+      "go-concurrency-patterns",
+      "rust-async-patterns",
+      "k8s-manifest-generator",
+      "k8s-security-policies",
+      "helm-chart-scaffolding",
+      "gitops-workflow",
+      "github-actions-templates",
+      "api-design-principles",
+      "microservices-patterns",
+      "openapi-spec-generation",
+      "postgresql-table-design",
+      "sql-optimization-patterns",
+      "git-advanced-workflows",
+    ].includes(slug)
+  ) {
+    return "wshobson/agents";
   }
   if (["improve-codebase-architecture", "domain-modeling"].includes(slug)) {
     return "mattpocock/skills";
