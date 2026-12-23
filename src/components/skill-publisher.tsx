@@ -5,6 +5,7 @@ import {
   Download,
   ExternalLink,
   GitPullRequest,
+  Link2,
   RotateCcw,
   Send,
   Sparkles,
@@ -55,6 +56,10 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
     "Antigravity",
   ]);
   const [body, setBody] = useState(DEFAULT_BODY);
+  const [importUrl, setImportUrl] = useState("");
+  const [importing, setImporting] = useState(false);
+  const [importNotice, setImportNotice] = useState<string | null>(null);
+  const [sourceUrl, setSourceUrl] = useState("");
   const [adminToken, setAdminToken] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -74,6 +79,98 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
     setCompatibility((prev) =>
       prev.includes(agent) ? prev.filter((item) => item !== agent) : [...prev, agent],
     );
+  };
+
+  const handleImportFromUrl = async () => {
+    const trimmed = importUrl.trim();
+    if (!trimmed) {
+      setError(
+        isZh
+          ? "请先粘贴 GitHub 或 Raw SKILL.md 链接。"
+          : "Please paste a GitHub or raw SKILL.md URL first.",
+      );
+      return;
+    }
+    setImporting(true);
+    setError(null);
+    setImportNotice(null);
+
+    try {
+      const res = await fetch("/api/skills/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: trimmed }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        sourceUrl?: string;
+        missingSections?: string[];
+        error?: string;
+        skill?: {
+          slug: string;
+          name: string;
+          description: string;
+          category: SkillCategory;
+          version: string;
+          author: string;
+          tags: string[];
+          compatibility: string[];
+          body: string;
+        };
+      };
+
+      if (!res.ok || !json.ok || !json.skill) {
+        setError(json.error || `Import failed (${res.status})`);
+        return;
+      }
+
+      const s = json.skill;
+      setSlug(s.slug);
+      setName(s.name);
+      setDescription(s.description);
+      setCategory(s.category);
+      setVersion(s.version || "1.0.0");
+      if (s.author) setAuthor(s.author);
+      setTagsText(s.tags.join(", "));
+      if (s.compatibility.length > 0) setCompatibility(s.compatibility);
+      setBody(s.body);
+      setSourceUrl(json.sourceUrl || trimmed);
+
+      const missingCount = json.missingSections?.length ?? 0;
+      setImportNotice(
+        missingCount > 0
+          ? isZh
+            ? `已从链接导入内容！还缺 ${missingCount} 个必填章节，可点击下方「补齐缺失章节」后直接提交。`
+            : `Imported from URL! ${missingCount} required section(s) missing — click "Append Missing Sections" below before submitting.`
+          : isZh
+            ? "已从链接一键导入全部字段，核对无误后即可直接提交！"
+            : "Imported all fields cleanly from URL. Review and submit when ready!",
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error while importing URL");
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const handleAppendMissingSections = () => {
+    const snippets: string[] = [];
+    for (const sec of REQUIRED_BODY_SECTIONS) {
+      if (!sec.pattern.test(body)) {
+        if (sec.id === "when-to-use") {
+          snippets.push("## When to Use\n- Describe when this skill should be triggered.");
+        } else if (sec.id === "steps") {
+          snippets.push(
+            "## Step-by-Step SOP\n1. Inspect context and prerequisites.\n2. Execute the core workflow.\n3. Verify the output.",
+          );
+        } else {
+          snippets.push("## Guardrails\n- Never expose secrets or skip verification.");
+        }
+      }
+    }
+    if (snippets.length > 0) {
+      setBody((prev) => `${prev.trimEnd()}\n\n${snippets.join("\n\n")}\n`);
+    }
   };
 
   const handlePublish = async (e: React.FormEvent) => {
@@ -130,6 +227,7 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           tags,
           compatibility,
           body,
+          ...(sourceUrl.trim() ? { sourceUrl: sourceUrl.trim() } : {}),
           website,
         }),
       });
@@ -221,6 +319,43 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           {isZh
             ? `无需登录：普通用户直接提交会自动向 ${githubRepo} 创建一条审核 Pull Request，维护者合并后自动上线。`
             : `No login required: submissions automatically open a review Pull Request on ${githubRepo} and go live once merged.`}
+        </div>
+
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3.5">
+          <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+            <Link2 className="h-3.5 w-3.5" />
+            <span>
+              {isZh
+                ? "从链接一键导入（支持 GitHub 仓库/文件夹/SKILL.md 或 Raw 链接）"
+                : "Import from URL (GitHub repo, folder, SKILL.md, or raw URL)"}
+            </span>
+          </label>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="url"
+              value={importUrl}
+              onChange={(e) => setImportUrl(e.target.value)}
+              placeholder="https://github.com/owner/repo/blob/main/skills/my-skill/SKILL.md"
+              className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            />
+            <button
+              type="button"
+              disabled={importing}
+              onClick={handleImportFromUrl}
+              className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-60 transition-colors duration-150"
+            >
+              {importing
+                ? isZh
+                  ? "导入中…"
+                  : "Importing..."
+                : isZh
+                  ? "一键解析填充"
+                  : "Import & Fill"}
+            </button>
+          </div>
+          {importNotice && (
+            <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-400">{importNotice}</p>
+          )}
         </div>
 
         <input
@@ -375,14 +510,25 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
                 : "SKILL.md Body (3 required sections)"}{" "}
               <span className="text-red-500">*</span>
             </label>
-            <button
-              type="button"
-              onClick={() => setBody(DEFAULT_BODY)}
-              className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span>{isZh ? "恢复标准模板" : "Reset Template"}</span>
-            </button>
+            <div className="flex items-center gap-3">
+              {missingSections.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleAppendMissingSections}
+                  className="text-xs font-semibold text-amber-600 hover:underline dark:text-amber-400"
+                >
+                  {isZh ? "+ 补齐缺失章节" : "+ Append Missing Sections"}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setBody(DEFAULT_BODY)}
+                className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span>{isZh ? "恢复标准模板" : "Reset Template"}</span>
+              </button>
+            </div>
           </div>
           <div className="mb-2 flex flex-wrap gap-2">
             {REQUIRED_BODY_SECTIONS.map((sec) => {

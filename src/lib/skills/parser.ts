@@ -113,6 +113,7 @@ export const publishSkillSchema = z
       .min(1, "Select at least 1 compatible agent")
       .max(8),
     body: z.string().trim().min(50, "Skill body must be at least 50 characters").max(40000),
+    sourceUrl: z.string().trim().url("Source URL must be a valid URL").max(500).optional(),
     commitMessage: z.string().trim().max(120).optional(),
   })
   .superRefine((data, ctx) => {
@@ -326,6 +327,7 @@ export function buildSubmissionPrPayload(
     `- **Category**: \`${input.category}\``,
     `- **Version**: \`${input.version}\``,
     `- **Tags**: ${tagsLine}`,
+    ...(input.sourceUrl ? [`- **Source URL**: ${input.sourceUrl}`] : []),
     `- **File**: \`${filePath}\``,
     "",
     "### Description",
@@ -338,4 +340,113 @@ export function buildSubmissionPrPayload(
   ].join("\n");
 
   return { title, body };
+}
+
+export interface ResolvedImportTarget {
+  rawUrls: string[];
+  inferredSlug: string;
+  inferredAuthor?: string;
+}
+
+const PRIVATE_HOST_REGEX =
+  /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|\[::1\]|::1)/i;
+
+function sanitizeSlugCandidate(raw: string): string {
+  const cleaned = raw
+    .toLowerCase()
+    .replace(/\.md$/i, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+  return SKILL_SLUG_REGEX.test(cleaned) ? cleaned : "imported-skill";
+}
+
+export function resolveSkillImportUrl(rawUrl: string): ResolvedImportTarget | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== "https:") return null;
+  const host = parsed.hostname.toLowerCase();
+  if (
+    !host ||
+    PRIVATE_HOST_REGEX.test(host) ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal")
+  ) {
+    return null;
+  }
+
+  const segments = parsed.pathname.split("/").filter(Boolean);
+
+  if (host === "github.com" && segments.length >= 2) {
+    const [owner, repo, kind, branch, ...rest] = segments;
+    const inferredAuthor = `@${owner}`;
+
+    if (kind === "blob" && branch && rest.length > 0) {
+      const filePath = rest.join("/");
+      const slugSource =
+        rest.length >= 2 && rest[rest.length - 1].toLowerCase() === "skill.md"
+          ? rest[rest.length - 2]
+          : rest[rest.length - 1];
+      return {
+        rawUrls: [`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`],
+        inferredSlug: sanitizeSlugCandidate(slugSource),
+        inferredAuthor,
+      };
+    }
+
+    if (kind === "tree" && branch && rest.length > 0) {
+      const dirPath = rest.join("/");
+      const slugSource = rest[rest.length - 1];
+      return {
+        rawUrls: [
+          `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${dirPath}/SKILL.md`,
+        ],
+        inferredSlug: sanitizeSlugCandidate(slugSource),
+        inferredAuthor,
+      };
+    }
+
+    // Repo root URL: try main/SKILL.md then master/SKILL.md
+    if (segments.length === 2) {
+      return {
+        rawUrls: [
+          `https://raw.githubusercontent.com/${owner}/${repo}/main/SKILL.md`,
+          `https://raw.githubusercontent.com/${owner}/${repo}/master/SKILL.md`,
+        ],
+        inferredSlug: sanitizeSlugCandidate(repo),
+        inferredAuthor,
+      };
+    }
+  }
+
+  if (host === "raw.githubusercontent.com" && segments.length >= 4) {
+    const [owner, _repo, _branch, ...rest] = segments;
+    const slugSource =
+      rest.length >= 2 && rest[rest.length - 1].toLowerCase() === "skill.md"
+        ? rest[rest.length - 2]
+        : rest[rest.length - 1];
+    return {
+      rawUrls: [parsed.toString()],
+      inferredSlug: sanitizeSlugCandidate(slugSource),
+      inferredAuthor: `@${owner}`,
+    };
+  }
+
+  // Generic HTTPS raw markdown URL (e.g. /api/skills/<slug>/raw or direct .md link)
+  const lastSeg = segments[segments.length - 1] || "imported-skill";
+  const prevSeg = segments[segments.length - 2];
+  const slugSource =
+    (lastSeg.toLowerCase() === "raw" || lastSeg.toLowerCase() === "skill.md") && prevSeg
+      ? prevSeg
+      : lastSeg;
+
+  return {
+    rawUrls: [parsed.toString()],
+    inferredSlug: sanitizeSlugCandidate(slugSource),
+  };
 }
