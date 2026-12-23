@@ -133,13 +133,13 @@ export function SkillCatalog({
         </div>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Category Filter Pills (single-row horizontal scroll on mobile, wrap on sm+) */}
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
         <button
           type="button"
           onClick={() => setCategory("all")}
           className={cn(
-            "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors duration-150",
+            "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-colors duration-150",
             category === "all"
               ? "bg-[var(--cta-bg)] text-[var(--cta-text)]"
               : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
@@ -157,7 +157,7 @@ export function SkillCatalog({
               type="button"
               onClick={() => setCategory(cat.id)}
               className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors duration-150",
+                "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold transition-colors duration-150",
                 active
                   ? "bg-[var(--cta-bg)] text-[var(--cta-text)]"
                   : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",

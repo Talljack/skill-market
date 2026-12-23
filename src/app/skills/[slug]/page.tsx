@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MarkdownView } from "@/components/markdown-view";
 import { SkillInstallBox } from "@/components/skill-install-box";
-import { siteConfig } from "@/config/site";
 import { getSkillBySlug } from "@/lib/skills/registry";
 
 export const dynamic = "force-dynamic";
@@ -17,10 +16,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const skill = await getSkillBySlug(slug);
   if (!skill) {
-    return { title: `Skill Not Found | ${siteConfig.brand.name}` };
+    return { title: "Skill Not Found" };
   }
   return {
-    title: `${skill.name} | ${siteConfig.brand.name}`,
+    title: skill.name,
     description: skill.description,
   };
 }

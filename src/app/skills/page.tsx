@@ -2,13 +2,12 @@ import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SkillCatalog } from "@/components/skill-catalog";
-import { siteConfig } from "@/config/site";
 import { listSkills } from "@/lib/skills/registry";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Skills | ${siteConfig.brand.name}`,
+  title: "Skills Directory",
   description: "Browse, search, and one-click install personal Agent Skills synced from GitHub.",
 };
 

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { SkillPublisher } from "@/components/skill-publisher";
-import { siteConfig } from "@/config/site";
 import { getSkillMarketConfig } from "@/lib/skills/registry";
 
 export const metadata: Metadata = {
-  title: `Publish Skill | ${siteConfig.brand.name}`,
+  title: "Publish Skill",
   description: "Author, preview, and publish Agent Skills directly to your GitHub Skill Market.",
 };
 
