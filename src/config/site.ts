@@ -62,12 +62,14 @@ export const siteConfig = {
     skillsPath: "skills",
     ownerHandle: "Talljack",
     featuredSlugs: [
+      "ui-ux-pro-max",
+      "vercel-react-best-practices",
+      "systematic-debugging",
+      "skill-creator",
+      "context-session-hygiene",
       "ios-indie-app-workflow",
       "saas-indie-growth-playbook",
-      "context-session-hygiene",
       "product-readme-writer",
-      "saas-security-audit",
-      "product-adversarial-council",
     ] as readonly string[],
   },
 

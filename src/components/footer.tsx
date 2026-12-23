@@ -94,16 +94,6 @@ export function Footer() {
                   GitHub
                 </a>
               </li>
-              <li>
-                <a
-                  href="/api/skills"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[var(--text-primary)] transition-colors"
-                >
-                  {locale === "zh" ? "Skills JSON API" : "Skills JSON API"}
-                </a>
-              </li>
               {siteConfig.features.blog && (
                 <li>
                   <Link href="/blog" className="hover:text-[var(--text-primary)] transition-colors">
@@ -162,14 +152,6 @@ export function Footer() {
                   </Link>
                 </li>
               )}
-              <li>
-                <a
-                  href={`mailto:${siteConfig.brand.supportEmail}`}
-                  className="hover:text-[var(--text-primary)] transition-colors"
-                >
-                  {siteConfig.brand.supportEmail}
-                </a>
-              </li>
             </ul>
           </div>
         </div>

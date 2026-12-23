@@ -3,13 +3,14 @@ import { z } from "zod";
 export const SKILL_SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const SKILL_CATEGORIES = [
+  "frontend-design",
+  "ai-agents",
   "engineering",
   "architecture",
   "workflow",
+  "productivity",
   "security",
   "data",
-  "ai-agents",
-  "productivity",
 ] as const;
 
 export const COMPATIBLE_AGENTS = [
@@ -135,11 +136,47 @@ export const publishSkillSchema = z
 export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 
 function inferCategoryFromSlug(slug: string): SkillCategory {
-  if (/security|secrets|keybox/.test(slug)) return "security";
+  if (/ui-ux|react|remotion|og-viral|frontend|design-system/.test(slug)) return "frontend-design";
+  if (/debug|tdd|test-driven|verification|code-review|worktree/.test(slug)) return "engineering";
+  if (/security|secrets|keybox|agent-browser/.test(slug)) return "security";
   if (/ai-|prompt|council|debate|verdict/.test(slug)) return "ai-agents";
-  if (/saas-|ios-|arch/.test(slug)) return "architecture";
-  if (/readme|analogy|indie-/.test(slug)) return "productivity";
+  if (/saas-|ios-|arch|vercel-cli/.test(slug)) return "architecture";
+  if (/readme|analogy|indie-|seo-|humanizer/.test(slug)) return "productivity";
   return "workflow";
+}
+
+function inferAuthorFromSlug(slug: string): string {
+  if (
+    [
+      "brainstorming",
+      "systematic-debugging",
+      "test-driven-development",
+      "verification-before-completion",
+      "writing-plans",
+      "executing-plans",
+      "requesting-code-review",
+      "using-git-worktrees",
+    ].includes(slug)
+  ) {
+    return "obra/superpowers";
+  }
+  if (
+    [
+      "vercel-react-best-practices",
+      "vercel-cli",
+      "ai-sdk",
+      "agent-browser",
+      "find-skills",
+    ].includes(slug)
+  ) {
+    return "vercel-labs";
+  }
+  if (slug === "skill-creator") return "anthropics";
+  if (slug === "ui-ux-pro-max") return "nextlevelbuilder";
+  if (slug === "remotion-best-practices") return "remotion-dev";
+  if (slug === "seo-audit") return "coreyhaines31";
+  if (slug === "humanizer" || slug === "humanizer-zh") return "community";
+  return "Talljack";
 }
 
 function normalizeCategory(raw: string | undefined, fallbackSlug = ""): SkillCategory {
@@ -246,7 +283,7 @@ export function parseSkillMarkdown(raw: string, fallbackSlug: string): ParsedSki
   const category = normalizeCategory(meta.category, fallbackSlug);
   const tags = parseListValue(meta.tags);
   const version = meta.version || "1.0.0";
-  const author = meta.author || "Talljack";
+  const author = meta.author || inferAuthorFromSlug(fallbackSlug);
   const license = meta.license || "MIT";
   const compatibility = parseListValue(meta.compatibility);
   const effectiveCompat =

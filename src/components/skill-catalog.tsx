@@ -21,13 +21,14 @@ import { cn } from "@/lib/utils";
 
 export const CATEGORY_LABELS: Record<SkillCategory | "all", { zh: string; en: string }> = {
   all: { zh: "全部", en: "All" },
-  engineering: { zh: "工程开发", en: "Engineering" },
-  architecture: { zh: "系统架构", en: "Architecture" },
-  workflow: { zh: "研发流程", en: "Workflow" },
-  security: { zh: "安全审计", en: "Security" },
-  data: { zh: "数据工程", en: "Data" },
+  "frontend-design": { zh: "前端与设计", en: "Frontend & Design" },
   "ai-agents": { zh: "AI Agents", en: "AI Agents" },
-  productivity: { zh: "效率工具", en: "Productivity" },
+  engineering: { zh: "工程与测试", en: "Engineering & QA" },
+  architecture: { zh: "架构与手册", en: "Architecture" },
+  workflow: { zh: "规划与工作流", en: "Workflow" },
+  productivity: { zh: "写作与增长", en: "Writing & SEO" },
+  security: { zh: "安全与自动化", en: "Security & Browser" },
+  data: { zh: "数据工程", en: "Data" },
 };
 
 type ViewMode = "all" | "hot" | "recommended";
