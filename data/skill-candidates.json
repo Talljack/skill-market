@@ -1,4 +1,173 @@
 {
-  "updatedAt": "2026-12-23T16:25:00.000Z",
-  "candidates": []
+  "updatedAt": "2026-12-23T17:03:27.738Z",
+  "candidates": [
+    {
+      "id": "accessibility-engineering-my0dt7ui",
+      "slug": "accessibility-engineering",
+      "name": "accessibility-engineering",
+      "repo": "addyosmani/agent-skills",
+      "repoUrl": "https://github.com/addyosmani/agent-skills",
+      "stars": 126431,
+      "sourceUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/accessibility-engineering/SKILL.md",
+      "category": "frontend-web",
+      "qualityScore": 88,
+      "summaryZh": "审计现有界面是否符合WCAG 2.2 AA，结合axe-core、pa11y自动检测与人工测试分诊并修复违规，适合发布前无障碍合规检查。",
+      "summaryEn": "Audits interfaces for WCAG 2.2 AA conformance using axe-core and pa11y, triages violations, and remediates them before shipping.",
+      "tags": [
+        "accessibility",
+        "wcag",
+        "a11y-audit"
+      ],
+      "rawPreview": "---\nname: accessibility-engineering\ndescription: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.\n---\n\n# Accessibility Engineering\n\n## Overview\n\nAccessibility is not a polish step — it's a legal requirement in many jurisdictions, an engineering quality standard, and a prerequisite for shipping. This skill audits existing interfaces, triages the findings, and remediates verified violations. The goal is WCAG 2.2 AA compliance supported by automated tools and manual testing.\n\n## Whe",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "simplify-codebase-my0dt7ui",
+      "slug": "simplify-codebase",
+      "name": "simplify-codebase",
+      "repo": "tt-a1i/archify",
+      "repoUrl": "https://github.com/tt-a1i/archify",
+      "stars": 113639,
+      "sourceUrl": "https://raw.githubusercontent.com/tt-a1i/archify/main/.agents/skills/simplify-codebase/SKILL.md",
+      "category": "architecture",
+      "qualityScore": 86,
+      "summaryZh": "以证据为依据删除或合并死代码、重复状态、冗余API与过度设计，减少代码库需维持的概念数量，支持调查与授权简化两种模式。",
+      "summaryEn": "Evidence-backed simplification that deletes dead code, duplicate state, and over-engineering to reduce concepts a codebase must keep coherent.",
+      "tags": [
+        "refactoring",
+        "dead-code",
+        "complexity-reduction"
+      ],
+      "rawPreview": "---\nname: simplify-codebase\ndescription: Simplification audit or authorized codebase simplification whose stated objective is to remove accidental complexity. Use for evidence-backed deletion or consolidation of dead code, duplicate state, redundant APIs or layers, ownerless abstractions, obsolete compatibility or design records, and over-engineering in any language; also use for 代码简化 or 熵回收. Do not use for general code review, onboarding, style-only refactoring, or performance tuning.\nmetadata:\n  internal: true\n---\n\n# Simplify Codebase\n\nReduce the number of concepts and obligations a codebase must keep coherent. Line-count reduction is supporting evidence, not the objective. A successful ru",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "commit-archaeologist-my0dt7ui",
+      "slug": "commit-archaeologist",
+      "name": "commit-archaeologist",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149130,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/commit-archaeologist/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 85,
+      "summaryZh": "从本地git历史重建代码存在的原因，追踪引入提交、后续修改、常伴文件与提交意图，适合重构或高风险修改前理解函数来龙去脉。",
+      "summaryEn": "Reconstructs why code exists from local git history, tracing introducing commits, later edits, companion files, and intent before risky refactors.",
+      "tags": [
+        "git-history",
+        "code-archaeology",
+        "refactoring"
+      ],
+      "rawPreview": "---\nname: commit-archaeologist\ndescription: >-\n  Reconstructs why code exists from local git history, including the introducing\n  commit, later changes, current authors, repeated companion files, and likely\n  intent. Use when the user asks \"why does this code exist\", \"who wrote this\n  function and why\", or to \"explain the history of this function\" before a\n  rewrite, refactor, or risky edit. Runs entirely locally.\nlicense: Apache-2.0\nmetadata:\n  author: \"Matt Van Horn\"\n  version: \"1.0.0\"\n  source: \"https://github.com/Shubhamsaboo/awesome-llm-apps\"\n---\n\n# Commit Archaeologist\n\n`git blame` names the last person to touch a line. This skill reconstructs the\nreason the line exists. It traces a fi",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "receiving-code-review-my0dt7ui",
+      "slug": "receiving-code-review",
+      "name": "receiving-code-review",
+      "repo": "obra/superpowers",
+      "repoUrl": "https://github.com/obra/superpowers",
+      "stars": 342775,
+      "sourceUrl": "https://raw.githubusercontent.com/obra/superpowers/main/skills/receiving-code-review/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 84,
+      "summaryZh": "收到代码评审意见时要求先理解、对照代码库验证再逐条实现，反对表演式认同和盲目照做，帮助开发者保持技术严谨性。",
+      "summaryEn": "Teaches agents to verify code review feedback against the codebase before implementing, replacing performative agreement with technical rigor.",
+      "tags": [
+        "code-review",
+        "feedback-handling",
+        "engineering-rigor"
+      ],
+      "rawPreview": "---\nname: receiving-code-review\ndescription: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation\n---\n\n# Code Review Reception\n\n## Overview\n\nCode review requires technical evaluation, not emotional performance.\n\n**Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.\n\n## The Response Pattern\n\n```\nWHEN receiving code review feedback:\n\n1. READ: Complete feedback without reacting\n2. UNDERSTAND: Restate requirement in own words (or ask)\n3. VERIFY: Check against ",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "notary-my0dt7ui",
+      "slug": "notary",
+      "name": "notary",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149130,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/notary/SKILL.md",
+      "category": "data",
+      "qualityScore": 84,
+      "summaryZh": "要求报告中每个数字都附带来源收据并由检查器对照真实文件与命令输出核验，未测量值写N/A而非0，防止代理编造指标。",
+      "summaryEn": "Makes every number in a report traceable by writing receipts and verifying them against real files and tool output, never fabricating metrics.",
+      "tags": [
+        "traceability",
+        "metrics",
+        "anti-hallucination"
+      ],
+      "rawPreview": "---\nname: notary\ndescription: >\n  Makes every number in a report traceable. Before stating results, metrics,\n  counts, timings or any other figure, the agent writes a receipt for each one\n  (the file and exact quote, the logged command output, the calculation, or the\n  user's words) and a checker verifies them against the real files and tool\n  output. Unmeasured values are written N/A, never 0. Use when reporting\n  experiment results, benchmarks, metrics, data analysis, test counts, costs or\n  any summary full of numbers, and when the user says \"notary\", \"receipts\", \"show your\n  sources\", \"where does this number come from\", \"don't make up numbers\".\nlicense: Apache-2.0\nmetadata:\n  author: rui",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "advisor-orchestrator-worker-my0dt7ui",
+      "slug": "advisor-orchestrator-worker",
+      "name": "advisor-orchestrator-worker",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149130,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/advisor-orchestrator-worker/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 83,
+      "summaryZh": "当任务超出单次模型能力时，用强模型做顾问审阅计划、廉价模型并行执行子任务，支持多模型编排与扇出研究，适合大规模调研生成。",
+      "summaryEn": "Orchestrates advisor-worker loops where a stronger model reviews plans while cheaper workers execute parallel subtasks across many models.",
+      "tags": [
+        "orchestration",
+        "multi-model",
+        "task-decomposition"
+      ],
+      "rawPreview": "---\nname: advisor-orchestrator-worker\ndescription: >-\n  Use when a task is too large for one model pass, needs parallel research or\n  generation across many subtasks (like researching a dozen competitors at\n  once), or the user asks to orchestrate multiple models, split work across a\n  model team, run an advisor-worker loop, have a stronger model review the\n  plan while cheap workers execute, or says \"too big for one model\" or \"fan\n  this out\". Not for single-file edits or tasks one model handles in one pass.\nlicense: Apache-2.0\nmetadata:\n  author: \"Shubham Saboo\"\n  version: \"1.0.0\"\n  source: \"https://github.com/Shubhamsaboo/awesome-llm-apps\"\ncompatibility: >-\n  Makes network calls: workers ",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "dispatching-parallel-agents-my0dt7ui",
+      "slug": "dispatching-parallel-agents",
+      "name": "dispatching-parallel-agents",
+      "repo": "obra/superpowers",
+      "repoUrl": "https://github.com/obra/superpowers",
+      "stars": 342775,
+      "sourceUrl": "https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 82,
+      "summaryZh": "面对多个互不依赖的失败或子任务时，指导为每个问题域派发独立上下文的子代理并行处理，避免串行排查浪费时间并保护主会话上下文。",
+      "summaryEn": "Guides dispatching isolated-context subagents for independent tasks or failures so investigations run in parallel without polluting the main session.",
+      "tags": [
+        "multi-agent",
+        "parallelism",
+        "context-isolation"
+      ],
+      "rawPreview": "---\nname: dispatching-parallel-agents\ndescription: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies\n---\n\n# Dispatching Parallel Agents\n\n## Overview\n\nYou delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.\n\nWhen you have multiple unrelated failures (different test files, different subsystems, different bugs), investigating them sequentially wastes time. Each inve",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    },
+    {
+      "id": "test-value-my0dt7ui",
+      "slug": "test-value",
+      "name": "test-value",
+      "repo": "tt-a1i/archify",
+      "repoUrl": "https://github.com/tt-a1i/archify",
+      "stars": 113639,
+      "sourceUrl": "https://raw.githubusercontent.com/tt-a1i/archify/main/.agents/skills/test-value/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 82,
+      "summaryZh": "审计慢、脆弱、冗余测试并提升测试价值与反馈成本比，提醒AI同时写实现与测试时可能共享同一错误假设，适合提交前评审。",
+      "summaryEn": "Improves test value and feedback cost by auditing slow, flaky, or redundant tests and checking whether AI-written tests share implementation assumptions.",
+      "tags": [
+        "testing",
+        "test-audit",
+        "feedback-cost"
+      ],
+      "rawPreview": "---\nname: test-value\ndescription: Improve test value and feedback cost when auditing slow, flaky, redundant or brittle tests; choosing tests during implementation; or reviewing test changes before a commit or PR. Keep ordinary implementation and pre-commit use scoped to the affected behavior, not a repository-wide audit.\nmetadata:\n  internal: true\n---\n\n# Test Value\n\nProtect outcomes worth preserving at a cost proportionate to their risk. Test counts, coverage percentages and green runs are evidence, not substitutes for product judgment. When an AI writes both implementation and tests, check whether they share the same mistaken assumption.\n\n## Choose the scope\n\nPreserve the user's existing au",
+      "status": "pending",
+      "discoveredAt": "2026-12-23T17:03:27.738Z"
+    }
+  ]
 }
