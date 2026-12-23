@@ -136,25 +136,47 @@ export const publishSkillSchema = z
 export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 
 function inferCategoryFromSlug(slug: string): SkillCategory {
-  if (/postgres|sql|supabase-postgres|database|migration/.test(slug)) return "data";
   if (
-    /ui-ux|react|remotion|og-viral|design-system|web-design|composition-patterns|web-perf|taste-skill|impeccable|happy-path/.test(
+    /postgres|sql|supabase-postgres|database|migration|analytics|conversion-tracking|attribution|instrument-feature|durable-objects/.test(
+      slug,
+    )
+  ) {
+    return "data";
+  }
+  if (
+    /ui-ux|react|remotion|og-viral|design-system|web-design|composition-patterns|web-perf|taste-skill|impeccable|happy-path|accessibility-audit|design-review|design-motion|vercel-optimize/.test(
       slug,
     )
   ) {
     return "frontend-design";
   }
-  if (/debug|tdd|test-driven|verification|code-review|worktree|ci-audit/.test(slug)) {
+  if (
+    /debug|tdd|test-driven|verification|code-review|worktree|ci-audit|diagnosing-bugs|flow-test|unhappy-paths|code-improver|pr-improver|build-check|benchmark|canary|complexity-killer|workers-profiling|karpathy/.test(
+      slug,
+    )
+  ) {
     return "engineering";
   }
-  if (/security|secrets|keybox|agent-browser|gstack-careful/.test(slug)) return "security";
-  if (/ai-|prompt|council|debate|verdict|agents-sdk/.test(slug)) return "ai-agents";
   if (
-    /saas-|ios-|arch|vercel-cli|workers-best-practices|domain-modeling|improve-codebase/.test(slug)
+    /security|secrets|keybox|agent-browser|gstack-careful|actions-auditor|audit-context|code-maturity|secure-workflow/.test(
+      slug,
+    )
+  ) {
+    return "security";
+  }
+  if (/ai-|prompt|council|debate|verdict|agents-sdk|skill-improver/.test(slug)) return "ai-agents";
+  if (
+    /saas-|ios-|arch|vercel-cli|workers-best-practices|domain-modeling|improve-codebase|codebase-design|nextjs-on-cloudflare/.test(
+      slug,
+    )
   ) {
     return "architecture";
   }
-  if (/readme|analogy|indie-|seo|humanizer|taste-copywriting|ab-testing|churn/.test(slug)) {
+  if (
+    /readme|analogy|indie-|seo|humanizer|taste-copywriting|ab-testing|churn|aso|copywriting|cro|content-strategy|cold-email|competitor|community-marketing|unslop/.test(
+      slug,
+    )
+  ) {
     return "productivity";
   }
   return "workflow";

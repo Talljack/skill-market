@@ -13,11 +13,11 @@
 [English](./README.md) · **简体中文**
 
 [![Live Demo](https://img.shields.io/badge/在线体验-Vercel-000000?style=flat-square&logo=vercel)](https://skills.indiehackers.cv)
-[![Skills](https://img.shields.io/badge/Skills-60-orange?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Skills-104-orange?style=flat-square)](./skills)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-[**访问线上市场 →**](https://skills.indiehackers.cv) · [**浏览全部 60 个技能 →**](https://skills.indiehackers.cv/skills) · [**一键部署到 Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
+[**访问线上市场 →**](https://skills.indiehackers.cv) · [**浏览全部 104 个技能 →**](https://skills.indiehackers.cv/skills) · [**一键部署到 Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
 
 </div>
 
