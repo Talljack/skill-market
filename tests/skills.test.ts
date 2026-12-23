@@ -37,6 +37,23 @@ test("parseSkillMarkdown extracts frontmatter, tags, headings, and word count", 
   assert.ok(parsed.wordCount >= 10);
 });
 
+test("parseSkillMarkdown handles YAML folded multiline descriptions (>-)", () => {
+  const raw = [
+    "---",
+    "name: multiline-skill",
+    "description: >-",
+    "  First line of description",
+    "  second line of description.",
+    "---",
+    "",
+    "# Body",
+  ].join("\n");
+
+  const parsed = parseSkillMarkdown(raw, "multiline-skill");
+  assert.equal(parsed.name, "multiline-skill");
+  assert.equal(parsed.description, "First line of description second line of description.");
+});
+
 test("buildSkillMarkdown round-trips cleanly through publishSkillSchema and parseSkillMarkdown", () => {
   const input = publishSkillSchema.parse({
     slug: "roundtrip-skill",

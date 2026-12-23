@@ -152,7 +152,8 @@ export function parseSkillMarkdown(raw: string, fallbackSlug: string): ParsedSki
       const kv = line.match(/^([a-zA-Z0-9_-]+)\s*:\s*(.*)$/);
       if (kv) {
         currentKey = kv[1].trim().toLowerCase();
-        meta[currentKey] = kv[2].trim().replace(/^["']|["']$/g, "");
+        const rawVal = kv[2].trim();
+        meta[currentKey] = /^[>|][-+]?$/.test(rawVal) ? "" : rawVal.replace(/^["']|["']$/g, "");
       } else if (currentKey && /^\s+-\s+(.+)$/.test(line)) {
         const item = line
           .replace(/^\s+-\s+/, "")
@@ -160,7 +161,9 @@ export function parseSkillMarkdown(raw: string, fallbackSlug: string): ParsedSki
           .replace(/^["']|["']$/g, "");
         meta[currentKey] = meta[currentKey] ? `${meta[currentKey]},${item}` : item;
       } else if (currentKey && /^\s+\S/.test(line)) {
-        meta[currentKey] = `${meta[currentKey]} ${line.trim()}`.trim();
+        meta[currentKey] = meta[currentKey]
+          ? `${meta[currentKey]} ${line.trim()}`.trim()
+          : line.trim();
       }
     }
   }
