@@ -12,12 +12,12 @@ export async function GET() {
   const lines: string[] = [
     `# ${siteConfig.brand.name}`,
     ``,
-    `> Personal Agent Skill Market backed by GitHub (${siteConfig.skillMarket.githubRepo}), built with ShipZero (Next.js 16 App Router, AI SDK 7).`,
+    `> Open-source AI Agent Skill Market backed by GitHub (${siteConfig.skillMarket.githubRepo}).`,
     ``,
     `## Core Pages`,
-    `- [Home](${base}/): Personal Skill Market showcase, instant search, and AI Skill Workbench.`,
+    `- [Home](${base}/): AI Agent Skill Market showcase, instant search, and FAQ.`,
     `- [Skills Directory](${base}/skills): Browse, filter, and copy one-line install commands for all Agent Skills.`,
-    `- [Publish Skill](${base}/publish): Author and publish SKILL.md directly to GitHub.`,
+    `- [Publish Skill](${base}/publish): Import from a GitHub/raw SKILL.md URL and submit a review Pull Request.`,
     `- [Skills Registry API](${base}/api/skills): JSON listing of all skills; raw Markdown at ${base}/api/skills/<slug>/raw.`,
     ...(siteConfig.features.aiStudio
       ? [
@@ -60,10 +60,10 @@ export async function GET() {
 
   lines.push(
     `## Extended Context`,
-    `- [Full LLM Context](${base}/llms-full.txt): Complete pricing, FAQ, changelog, and full-text articles.`,
+    `- [Full LLM Context](${base}/llms-full.txt): Complete FAQ and published skills catalog.`,
     `- [Privacy Policy](${base}/privacy)`,
     `- [Terms of Service](${base}/terms)`,
-    `- [Refund Policy](${base}/refund)`,
+    ...(siteConfig.billing.enabled ? [`- [Refund Policy](${base}/refund)`] : []),
     `- Support: ${siteConfig.brand.supportEmail}`,
   );
 

@@ -20,7 +20,7 @@ export const en = {
   hero: {
     headline: "Your Personal Agent Skill Market, synced directly with GitHub.",
     subtitle:
-      "Host your personal Claude Code, Codex, and Antigravity skills in one GitHub repository — with instant search, raw SKILL.md endpoints, one-line curl install, and an AI Skill Workbench.",
+      "Host and share Claude Code, Codex, Cursor, and Antigravity skills in one GitHub repository — with instant search, raw SKILL.md endpoints, one-click install commands, and PR-based submissions.",
     primaryCta: "Open AI Studio",
     workbenchTitle: "AI Skill Workbench",
     workbenchDemoNote: "Demo streaming active (add any LLM key in .env.local for live models)",
@@ -164,20 +164,20 @@ export const en = {
     heading: "Frequently asked questions",
     items: [
       {
-        q: "Can I run the template locally before creating Supabase or Stripe accounts?",
-        a: "Yes. The starter includes a zero-config Demo Mode with realistic AI streaming, an in-memory credit ledger, and safe API fallbacks so you can inspect every page immediately.",
+        q: "How do I install a Skill into my AI coding agent?",
+        a: "Open any Skill page and copy the one-line `npx skills add Talljack/skill-market --skill <slug>` or `curl` command into `~/.agents/skills/`. Works out of the box with Claude Code, Codex, Cursor, OpenCode, and Antigravity.",
       },
       {
-        q: "How do I rebrand this template for my own AI SaaS?",
-        a: "Run `pnpm bootstrap -- --name YourApp --domain https://yourapp.com --email support@yourapp.com` or edit `src/config/site.ts`. Branding, legal pages, OpenGraph metadata, and pricing SKUs update together.",
+        q: "How can community members submit a Skill? Do I need an account?",
+        a: "No account or login required. Open the Publish page, paste a GitHub repo or `SKILL.md` URL to auto-fill the form, and submit — the server automatically opens a review Pull Request on `Talljack/skill-market` and publishes it once merged.",
       },
       {
-        q: "What happens if an AI provider times out mid-request?",
-        a: "Credits are reserved before invoking the model and automatically refunded to the user's ledger if the provider throws an error before streaming completes.",
+        q: "What fields and sections are required when submitting a Skill?",
+        a: "Submissions require a kebab-case slug, display name, trigger description, category, SemVer version, at least one tag, author handle, compatible agents, and three standard sections: `## When to Use`, `## Step-by-Step SOP`, and `## Guardrails`.",
       },
       {
-        q: "Is canceling a subscription safe for Lifetime buyers?",
-        a: "Yes. Both webhook handlers and account settings explicitly guard Lifetime accounts with `.neq('plan', 'lifetime')` so a canceled subscription never strips Lifetime access.",
+        q: "Can I self-host my own SkillMarket?",
+        a: "Yes. SkillMarket is open-source under the MIT license. Fork `Talljack/skill-market`, point `src/config/site.ts` to your GitHub repository, and deploy to Vercel with zero database required.",
       },
     ],
   },
@@ -257,7 +257,8 @@ export const en = {
     switchLang: "Switch English / 中文",
   },
   footer: {
-    mission: "A reusable, production-ready AI SaaS foundation built for speed and longevity.",
+    mission:
+      "An open-source, GitHub-backed AI Agent Skills marketplace — browse, preview, and one-click install anywhere.",
     colProduct: "Product",
     colResources: "Resources",
     colLegal: "Legal",
