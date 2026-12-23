@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = `${siteConfig.brand.name} AI SaaS Starter`;
+export const alt = `${siteConfig.brand.name} — Open-Source AI Agent Skills Marketplace`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -47,14 +47,14 @@ export default function OpenGraphImage() {
           style={{
             fontSize: "64px",
             fontWeight: 800,
-            lineHeight: 1.05,
+            lineHeight: 1.08,
             letterSpacing: "-0.03em",
           }}
         >
-          Ship your AI SaaS with billing, credits, and streaming ready on day one.
+          Discover, preview, and one-click install AI Agent Skills.
         </div>
         <div style={{ fontSize: "26px", color: "#94a3b8" }}>
-          Next.js App Router · Vercel AI SDK · Supabase · Stripe · Bilingual i18n
+          Claude Code · Codex · Cursor · OpenCode · Antigravity · GitHub-Backed Registry
         </div>
       </div>
 

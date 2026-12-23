@@ -18,40 +18,51 @@ export default function PrivacyPage() {
 
       <div className="mt-8 space-y-6 text-base leading-relaxed text-[var(--text-secondary)]">
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-[var(--text-primary)]">1. Data we collect</h2>
+          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+            1. No accounts or tracking by default
+          </h2>
           <p>
-            When you create an account on {siteConfig.brand.name}, we store your email address,
-            basic profile metadata provided by your sign-in provider, your credit ledger, and the
-            prompts/outputs you choose to generate.
+            {siteConfig.brand.name} does not require user registration, login, or payment details to
+            browse, search, or install Agent Skills. Only your UI preferences (language and
+            light/dark theme) are stored locally in your browser.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-            2. Payments and AI processing
+            2. Community Skill submissions
           </h2>
           <p>
-            Payments are processed securely by Stripe. We never store raw credit card numbers on our
-            servers. AI prompts are transmitted strictly to the configured model provider to fulfill
-            your request.
+            When you submit a Skill on the Publish page, the metadata and Markdown content you enter
+            (including your author handle and optional source URL) are submitted as a public Pull
+            Request to{" "}
+            <a
+              href={siteConfig.brand.githubRepo}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--accent)] hover:underline"
+            >
+              {siteConfig.skillMarket.githubRepo}
+            </a>
+            . Never include API keys, private credentials, or personal data in submitted skills.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-            3. Export and account deletion
+            3. Abuse prevention & rate limiting
           </h2>
           <p>
-            You can export a complete JSON copy of your data or permanently delete your account at
-            any time from the Dashboard. Account deletion automatically cancels any active Stripe
-            subscriptions before removing your records.
+            We process transient request IP addresses strictly in memory for rate limiting on the
+            import and submission endpoints. No personal profiles or behavioral analytics are sold
+            or shared with third parties.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">4. Contact</h2>
           <p>
-            Questions about privacy? Email{" "}
+            Questions or removal requests? Email{" "}
             <a
               href={`mailto:${siteConfig.brand.supportEmail}`}
               className="text-[var(--accent)] hover:underline"
