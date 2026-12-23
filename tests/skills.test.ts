@@ -77,7 +77,7 @@ test("buildInstallCommands generates curl, npx, raw, and git sparse commands", (
     githubRepo: "Talljack/skill-market",
     branch: "main",
     skillsPath: "skills",
-    appUrl: "https://skill-market.vercel.app",
+    appUrl: "https://skill-market-ten.vercel.app",
   });
 
   assert.ok(cmds.curlLocal.includes("~/.agents/skills/context-session-hygiene/SKILL.md"));
@@ -87,7 +87,7 @@ test("buildInstallCommands generates curl, npx, raw, and git sparse commands", (
   );
   assert.equal(
     cmds.rawUrl,
-    "https://skill-market.vercel.app/api/skills/context-session-hygiene/raw",
+    "https://skill-market-ten.vercel.app/api/skills/context-session-hygiene/raw",
   );
 });
 

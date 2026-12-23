@@ -3,185 +3,150 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/hero-banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./docs/hero-banner-light.svg" />
-  <img alt="ShipZero — 生产级 AI SaaS 建站模板" src="./docs/hero-banner-dark.svg" width="100%" />
+  <img alt="SkillMarket — 个人 AI Agent Skills 技能市场" src="./docs/hero-banner-dark.svg" width="100%" />
 </picture>
 
 <br />
 
-**把付费 AI SaaS 的上线周期从数周压到几天——开源、单文件配置驱动、专为 AI 编程代理打造的现代全栈模板。**
+**可自托管的个人 AI Agent Skills 技能市场 —— 在线浏览、搜索、预览并一键安装 22 个实战 `SKILL.md` 技能，开箱适配 Claude Code、Codex、Cursor、OpenCode 与 Antigravity。**
 
 [English](./README.md) · **简体中文**
 
-[![CI](https://github.com/Talljack/shipzero/actions/workflows/ci.yml/badge.svg)](https://github.com/Talljack/shipzero/actions/workflows/ci.yml)
-[![Next.js 16.5](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
-[![AI SDK 7](https://img.shields.io/badge/AI_SDK-7.1-111111?style=flat-square)](https://sdk.vercel.ai)
-[![pnpm](https://img.shields.io/badge/pnpm-9+-f69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io)
+[![Live Demo](https://img.shields.io/badge/在线体验-Vercel-000000?style=flat-square&logo=vercel)](https://skill-market-ten.vercel.app)
+[![Skills](https://img.shields.io/badge/Skills-22-orange?style=flat-square)](./skills)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-[**在线 Live Demo →**](https://shipzero.vercel.app) · [**一键使用此模板 ↗**](https://github.com/Talljack/shipzero/generate) · [**一键部署到 Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fshipzero)
-
-[1 分钟上手](#-1-分钟快速上手) · [界面实拍](#-界面实拍) · [对比优势](#-为什么选-shipzero) · [5 步定制](#-5-步改造成你的产品) · [Agent Skills](#-ai-原生工程规范)
+[**访问线上市场 →**](https://skill-market-ten.vercel.app) · [**浏览全部 22 个技能 →**](https://skill-market-ten.vercel.app/skills) · [**一键部署到 Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
 
 </div>
 
 <br />
 
 <p align="center">
-  <a href="https://shipzero.vercel.app">
-    <img alt="ShipZero 实时交互演示 — 流式 AI 工作台、Agent 联网搜索、悬浮对话、明暗切换与支付" src="./docs/screenshots/demo.gif" width="100%" />
-  </a>
-</p>
-
-> [!TIP]
-> **10 秒在线试玩**：直接打开 [**shipzero.vercel.app**](https://shipzero.vercel.app) 或本地运行 `pnpm install && pnpm dev`（零密钥 Demo 模式），无需配置 Supabase、Stripe 或大模型 Key 即可体验完整流式 AI、联网搜索与支付流程。
-
-## 界面实拍
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/hero-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/hero-light.png" />
-    <img alt="ShipZero 暗黑与浅色双主题真实首页工作台" src="./docs/screenshots/hero-dark.png" width="100%" />
+    <img alt="SkillMarket 明暗双主题首页实拍" src="./docs/screenshots/hero-dark.png" width="100%" />
   </picture>
 </p>
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="./docs/screenshots/search-dark.png" alt="多步 Agent 联网搜索" width="100%" />
-      <br />
-      <strong>Agent 联网搜索（<code>/search</code>）</strong><br />
-      <sub>多步 NDJSON 推理轨迹、Tavily 实时网页检索、内联引用 <code>[1][2]</code> 与连续追问。</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./docs/screenshots/pricing-dark.png" alt="Stripe 与 Creem 双支付定价页" width="100%" />
-      <br />
-      <strong>Stripe + Creem 双支付（<code>/pricing</code>）</strong><br />
-      <sub>月付/年付/终身买断/积分加油包、幂等 Webhook 履约、续费积分发放与终身会员防误降级。</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="./docs/screenshots/dashboard-dark.png" alt="账户与账单工作台" width="100%" />
-      <br />
-      <strong>账户与 API 密钥（<code>/dashboard</code>）</strong><br />
-      <sub>Realtime 实时积分、账单门户、SHA-256 个人 API 密钥（<code>/api/v1/generate</code>）、文件存储与 GDPR 数据导出/销号。</sub>
-    </td>
-  </tr>
-</table>
+## 为什么做 SkillMarket
 
-## 为什么选 ShipZero
+平时沉淀的 AI Agent Skills 散落在 GitHub 文件夹里，既不方便按分类检索和阅读渲染后的 `SKILL.md`，每次换电脑或换工具（Claude Code / Cursor / Codex / Antigravity）还得手动复制安装命令。
 
-| 核心维度            |                     **ShipZero（MIT）**                     |       常见 $299 付费模板       | 裸 `create-next-app` |
-| :------------------ | :---------------------------------------------------------: | :----------------------------: | :------------------: |
-| **授权与成本**      |                     **免费开源（MIT）**                     |      $199 – $349 闭源授权      |         免费         |
-| **技术栈新旧度**    |  **Next.js 16.5 · React 19 · AI SDK 7 · Zod 4 · Biome 2**   | 普遍停留在 Next 14/15 + ESLint |       空白项目       |
-| **零密钥本地体验**  |            **开箱即用流式 AI + 搜索 + 悬浮对话**            |     需先配齐全部第三方 Key     |          无          |
-| **全球支付闭环**    |          **Stripe + Creem MoR（自动代扣全球税）**           |       通常仅支持 Stripe        |          无          |
-| **数据库安全防线**  |    **列级锁 `profiles` RLS + `FOR UPDATE` 原子积分 RPC**    |            基础 RLS            |          无          |
-| **AI 编程原生适配** | **`create-shipzero` CLI + `AGENTS.md` + 4 套 Agent Skills** |               无               |          无          |
+SkillMarket 把标准的 `skills/<slug>/SKILL.md` Git 仓库直接变成一个**无需数据库、无需 API Key 即可运行**的中英双语技能市场：
 
-## 1 分钟快速上手
+| 能力维度       | SkillMarket                                                              | 纯 GitHub 仓库   |
+| :------------- | :----------------------------------------------------------------------- | :--------------- |
+| **检索与分类** | 关键词实时搜索、5 大分类筛选、标签过滤、中英双语切换                     | 只能手动点文件夹 |
+| **详情与目录** | 渲染 Markdown 正文、自动提取大纲目录、展示附带参考文件                   | 普通代码文件视图 |
+| **一键安装**   | 自动生成 `npx skills add`、`curl`、Raw 接口与 `git sparse-checkout` 命令 | 手动拼接路径     |
+| **零配置部署** | 默认直读本地 `./skills/` 目录；可选接 GitHub API 与 `/publish` 在线发布  | 仅静态文件       |
 
-环境要求：**Node.js `>= 22`** 与 **`pnpm >= 9`**（`preinstall` 强制拦截 `npm` / `yarn`）。
+<p align="center">
+  <img alt="SkillMarket 技能详情页与一键安装命令" src="./docs/screenshots/skill-detail-dark.png" width="100%" />
+</p>
 
-### 使用内置 CLI 生成新项目（`create-shipzero`）
+## 快速上手
+
+### 1. 直接将技能安装到你的 AI 编程工具
 
 ```bash
-git clone https://github.com/Talljack/shipzero.git
-cd shipzero
-pnpm install
+# 交互式选择要安装的技能
+npx skills add Talljack/skill-market
 
-# 交互式脚手架向导
-pnpm scaffold
+# 安装单个技能（例如 context-session-hygiene）
+npx skills add Talljack/skill-market --skill context-session-hygiene
 
-# 或非交互一行生成（适合 AI Agent / CI 调用）
-pnpm scaffold -- ../acme-ai \
-  --name AcmeAI \
-  --domain https://acmeai.dev \
-  --email support@acmeai.dev \
-  --billing stripe \
-  --disable agentSearch,storageUploads \
-  --yes
+# 或通过 curl 直接拉取原始 SKILL.md
+mkdir -p ~/.agents/skills/context-session-hygiene
+curl -fsSL "https://skill-market-ten.vercel.app/api/skills/context-session-hygiene/raw" -o ~/.agents/skills/context-session-hygiene/SKILL.md
 ```
 
-### 直接在当前仓库本地运行
+### 2. 本地运行（无需任何 API Key）
+
+环境要求：**Node.js 22+** 与 **pnpm 9+**：
 
 ```bash
+git clone https://github.com/Talljack/skill-market.git
+cd skill-market
 pnpm install
-pnpm dev            # 以零密钥 Demo 模式启动在 http://localhost:3000
-pnpm env:check      # 一键诊断 7 大集成的 LIVE / DEMO 就绪状态
-pnpm verify         # 5 道门禁：安全审计 + 0 警告 Biome + TS + 14 项单测 + Next 16 构建
-pnpm test:smoke     # 对运行中的服务执行 HTTP 路由与 API 契约冒烟测试
+pnpm dev
+```
+
+访问 `http://localhost:3000`，`./skills/` 目录下的 22 个技能会自动加载。
+
+### 3. 同步本机技能到市场仓库
+
+将 `~/.agents/skills/<slug>` 中的任意技能一键复制到 `./skills/`：
+
+```bash
+pnpm skills:sync -- context-session-hygiene adversarial-tech-debate
 ```
 
 ## 系统架构
 
 ```mermaid
 flowchart LR
-  U["浏览器 / REST CLI"] --> P["Next.js 16 Proxy & 路由"]
-  P --> G["输入护栏 + 滑动限流"]
-  G --> DB["Supabase Postgres (RLS + 原子积分 RPC)"]
-  G --> AI["Vercel AI SDK 7 (OpenAI / Claude / Gemini)"]
-  P --> PAY["Stripe / Creem Webhooks"]
-  PAY --> DB
-  PAY --> MAIL["Resend 事务性 HTML 邮件"]
+    Repo["skills/ (SKILL.md + references/)"] --> Registry["技能注册中心 (src/lib/skills/registry.ts)"]
+    GH["GitHub API (可选在线同步)"] -.-> Registry
+    Registry --> Catalog["市场目录与详情页 (/skills)"]
+    Registry --> API["REST 与 Raw 接口 (/api/skills)"]
+    API --> Agents["Claude Code / Codex / Cursor / Antigravity"]
 ```
 
-## 5 步改造成你的产品
+## 内置技能清单（22 个）
 
-1. **一键换品牌**：执行 `pnpm scaffold`（生成到新目录）或 `pnpm bootstrap -- --name AcmeAI --domain https://acmeai.dev`（原地改名）。所有 `localStorage` 与 Cookie Key 自动继承 `siteConfig.brand.slug`。
-2. **裁剪与定价**：编辑 [`src/config/site.ts`](./src/config/site.ts)——按需关闭不需要的 `features`（12 项开关），选择 `billing.provider`（`stripe` | `creem`），替换为你的 `presets` 与 `skus`。
-3. **更新双语文案**：同步修改 [`src/lib/i18n/en.ts`](./src/lib/i18n/en.ts) 与 [`src/lib/i18n/zh.ts`](./src/lib/i18n/zh.ts)（`pnpm test` 强制校验 100% 键名对齐）。
-4. **接入真实服务**：复制 [`.env.example`](./.env.example) 为 `.env.local`，运行 `pnpm env:check` 体检并在 Supabase 执行 [`supabase/migrations/20250101000000_init.sql`](./supabase/migrations/20250101000000_init.sql)。
-5. **验收上线**：运行 `pnpm verify`（0 报错、0 警告）后直接部署到 Vercel。
+同步自 [`Talljack/my-skills`](https://github.com/Talljack/my-skills)，覆盖 5 大分类：
 
-## AI 原生工程规范
+| 分类                         | 包含技能                                                                                                                                                                |
+| :--------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI Agents 与对抗评审 (6)** | `ai-agent-feature-playbook`、`app-ai-prompt-iterator`、`product-adversarial-council`、`adversarial-tech-debate`、`blog-adversarial-council`、`council-verdict-executor` |
+| **架构与独立开发手册 (5)**   | `ios-indie-app-workflow`、`ios-indie-growth-playbook`、`saas-indie-growth-playbook`、`saas-stripe-billing-loop`、`saas-og-viral-assets`                                 |
+| **效率与内容创作 (5)**       | `product-readme-writer`、`analogy-concept-explainer`、`indie-story-curator`、`indie-toolkit-curator`、`indie-content-repurposer`                                        |
+| **工作流与跨模型协作 (4)**   | `context-session-hygiene`、`design-then-astra`、`gemini-to-deepseek`、`gemini-to-sol`                                                                                   |
+| **安全与密钥治理 (2)**       | `saas-security-audit`、`keybox-secrets`                                                                                                                                 |
 
-ShipZero 内置 [`AGENTS.md`](./AGENTS.md)（软链为 [`CLAUDE.md`](./CLAUDE.md)）与 4 套项目级 Skills，让 Claude Code、Codex、Cursor、Antigravity 在改代码时自动遵守安全红线与 0 警告标准：
+## API 接口说明
 
-- [`saas-clone-and-launch`](./.agents/skills/saas-clone-and-launch/SKILL.md) — 6 步确定性清单：把 ShipZero 快速改造成你的细分领域 AI SaaS
-- [`saas-ui-design`](./.agents/skills/saas-ui-design/SKILL.md) — 纯黑曜石/浅色语义 Token、WCAG AA 对比度与 390px 移动端适配规范
-- [`saas-architecture-design`](./.agents/skills/saas-architecture-design/SKILL.md) — 零冗余功能边界、Supabase 列级 RLS 与支付防线设计
-- [`saas-feature-implementation`](./.agents/skills/saas-feature-implementation/SKILL.md) — Next.js 16 / AI SDK 7 / Zod 4 路由实现模板与 5 门禁验收流程
+| 接口路径                 | 方法   | 说明                                                         |
+| :----------------------- | :----- | :----------------------------------------------------------- |
+| `/api/skills`            | `GET`  | 获取全部技能列表、分类、标签与安装命令                       |
+| `/api/skills/[slug]`     | `GET`  | 获取单个技能的解析内容、目录大纲与附带文件列表               |
+| `/api/skills/[slug]/raw` | `GET`  | 下载原始 `text/markdown` 格式的 `SKILL.md`                   |
+| `/api/skills/publish`    | `POST` | 在线发布或更新 `SKILL.md` 到 GitHub（需配置 `GITHUB_TOKEN`） |
+| `/api/health`            | `GET`  | 服务健康检查                                                 |
 
 <details>
-<summary><strong>展开查看目录结构、环境变量清单与 5 道验收门禁</strong></summary>
+<summary><strong>站点配置、环境变量与本地校验</strong></summary>
 
-```text
-shipzero/
-├── .agents/skills/          # 4 套项目内建 AI Skills
-├── .github/workflows/       # 4-Job GitHub Actions CI + Dependabot + PR 模板
-├── content/blog/            # 本地 Markdown SSG 博客 + Article JSON-LD
-├── scripts/                 # create-saas.mjs CLI、bootstrap.mjs、verify.mjs、check-env.mjs、smoke-test.mjs
-├── src/
-│   ├── app/                 # Next.js 16 App Router 页面、API 路由、/llms.txt、/opengraph-image
-│   ├── components/          # 纯黑曜石/浅色组件、LiveWorkbench、AgentSearch、FloatingChat、Pricing、Dashboard
-│   ├── config/site.ts       # 品牌、定价 SKU、AI 预设与 12 个功能开关的单一配置源
-│   ├── lib/                 # AI SDK 7、env.ts (Zod 4)、积分账本、Stripe/Creem、Resend、双语、统计
-│   └── proxy.ts             # Next.js 16 请求代理（刷新 Supabase SSR Cookie）
-├── supabase/                # 版本化迁移、同步 schema.sql、seed.sql、config.toml
-├── tests/core.test.ts       # 14 项 Node 原生单元测试（双语、账本、Webhook、CLI、护栏）
-└── biome.json               # 严格 0 警告 Biome 2 配置
+### 单文件配置（`src/config/site.ts`）
+
+在 [`src/config/site.ts`](./src/config/site.ts) 中统一修改品牌名称、域名、主题预设（`obsidian` / `claude` / `linear` / `emerald`）、默认语言（`en` / `zh`）以及 `skillMarket.githubRepo`。
+
+### 可选环境变量
+
+| 变量名                       | 是否必填 | 用途说明                                                |
+| :--------------------------- | :------: | :------------------------------------------------------ |
+| `NEXT_PUBLIC_APP_URL`        |   可选   | 用于生成安装命令和 OG 元数据的正式域名                  |
+| `SKILL_MARKET_GITHUB_REPO`   |   可选   | 覆盖默认的 `Talljack/skill-market` 仓库（`owner/repo`） |
+| `SKILL_MARKET_GITHUB_BRANCH` |   可选   | 目标 Git 分支（默认 `main`）                            |
+| `GITHUB_TOKEN`               |   可选   | 开启 GitHub API 在线同步及 `/publish` 页面提交          |
+| `SKILL_PUBLISH_SECRET`       |   可选   | 为 `/api/skills/publish` 增加发布口令保护               |
+
+### 全量校验命令
+
+```bash
+# 运行全部 5 道门禁：静态安全审计、Biome 检查、TypeScript、单元测试、Next.js 构建
+pnpm verify
+
+# 仅运行单元测试
+pnpm test
 ```
-
-**环境变量**（Demo 模式下全部可选，详见 [`.env.example`](./.env.example)）：
-
-- **Supabase**：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`、`SUPABASE_SERVICE_ROLE_KEY`
-- **大模型（任选其一）**：`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` 或 `GOOGLE_GENERATIVE_AI_API_KEY`
-- **支付**：`STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET`（或 `CREEM_API_KEY` + `CREEM_WEBHOOK_SECRET`）
-- **可选扩展**：`TAVILY_API_KEY`、`RESEND_API_KEY`、`CRON_SECRET`、`ADMIN_EMAILS`、`NEXT_PUBLIC_GA_MEASUREMENT_ID`、`NEXT_PUBLIC_PLAUSIBLE_DOMAIN`、`NEXT_PUBLIC_UMAMI_WEBSITE_ID`、`NEXT_PUBLIC_CLARITY_PROJECT_ID`
-
-**5 道自动化门禁（`pnpm verify`）**：
-
-1. 静态安全与反模式审计（`scripts/verify.mjs`）
-2. 严格 Biome 2 检查（`biome check --error-on-warnings .`）
-3. TypeScript 严格类型检查（`tsc --noEmit`）
-4. 14 项 Node 原生单元测试（`pnpm test`）
-5. Next.js 16 Turbopack 生产构建（`next build`）
 
 </details>
 
-## 参与贡献与开源协议
+## 开源协议
 
-欢迎提交 Issue 与 Pull Request，代码规范与提交格式请参考 [CONTRIBUTING.md](./CONTRIBUTING.md)。
-
-本项目基于 [MIT License](./LICENSE) 开源。
+[MIT](./LICENSE) © 2026 [Talljack](https://github.com/Talljack)
