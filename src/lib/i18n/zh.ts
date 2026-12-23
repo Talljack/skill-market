@@ -22,7 +22,7 @@ export const zh: Dictionary = {
   hero: {
     headline: "你的个人 Agent Skill 市场，直接与 GitHub 仓库实时同步。",
     subtitle:
-      "用单个 GitHub 仓库统一管理你的 Claude Code、Codex 与 Antigravity Skill，内置全文检索、Raw SKILL.md 接口、一键安装命令与 AI Skill 编写工作台。",
+      "用单个 GitHub 仓库统一管理你的 Claude Code、Codex、Cursor 与 Antigravity Skill，内置全文检索、Raw SKILL.md 接口、一键安装命令与社区 PR 投稿。",
     primaryCta: "打开 AI 工作台",
     workbenchTitle: "AI Skill 工作台",
     workbenchDemoNote: "当前为本地演示流模式（在 .env.local 配置任意模型 Key 即可切换真实推理）",
@@ -161,20 +161,20 @@ export const zh: Dictionary = {
     heading: "常见问题",
     items: [
       {
-        q: "还没注册 Supabase 和 Stripe 账号，能先在本地运行吗？",
-        a: "可以。模板内置零配置演示模式，自带逼真的流式 AI 模拟输出和内存积分账本，克隆后立刻即可完整体验所有页面与交互。",
+        q: "如何把这里的 Skill 一键安装到我的 AI 编程工具？",
+        a: "打开任意 Skill 详情页，直接复制 `npx skills add Talljack/skill-market --skill <slug>` 或 `curl` 命令即可安装到 `~/.agents/skills/`，开箱支持 Claude Code、Codex、Cursor、OpenCode 与 Antigravity。",
       },
       {
-        q: "如何把这套模板改成我自己的 AI SaaS 品牌？",
-        a: "运行 `pnpm bootstrap -- --name YourApp --domain https://yourapp.com --email support@yourapp.com` 或直接修改 `src/config/site.ts`，全站品牌、法务页、OG 图与定价都会自动同步。",
+        q: "普通用户如何提交新的 Skill？需要注册登录吗？",
+        a: "无需注册或登录。进入「发布 Skill」页面，可直接粘贴 GitHub 仓库或 `SKILL.md` 链接一键导入填充，提交后系统会自动向 `Talljack/skill-market` 创建审核 Pull Request，维护者合并后即自动上线。",
       },
       {
-        q: "如果 AI 模型接口中途超时或报错，积分会白扣吗？",
-        a: "不会。系统在调用模型前原子预扣积分；一旦上游模型报错或流中断，服务端会自动执行退费并写入积分账本。",
+        q: "提交 Skill 有哪些必填字段和模板要求？",
+        a: "为保证质量，投稿需填写 Slug、名称、触发描述、分类、SemVer 版本、标签、作者署名与适用平台，且正文需包含三个标准章节：`## When to Use`（使用场景）、`## Step-by-Step SOP`（执行步骤）与 `## Guardrails`（约束与边界）。",
       },
       {
-        q: "终身会员取消旧订阅时，会被误降级成免费版吗？",
-        a: "不会。Webhook 与账号逻辑中所有降级查询都强制带有 `.neq('plan', 'lifetime')` 保护，终身权益永不受订阅取消影响。",
+        q: "可以自己部署一套私人的 SkillMarket 吗？",
+        a: "完全可以。项目基于 MIT 协议开源，克隆 `Talljack/skill-market` 后修改 `src/config/site.ts` 中的仓库地址即可一键部署到 Vercel，无需配置数据库。",
       },
     ],
   },
@@ -253,7 +253,7 @@ export const zh: Dictionary = {
     switchLang: "切换中文 / English",
   },
   footer: {
-    mission: "高美观、高健壮、可长期复用的生产级 AI SaaS 建站底座。",
+    mission: "基于 GitHub 仓库实时同步的开源 AI Agent Skills 技能市场，一处托管，多端一键安装。",
     colProduct: "产品",
     colResources: "资源",
     colLegal: "合规与支持",
