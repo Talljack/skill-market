@@ -147,54 +147,66 @@ const LEGACY_CATEGORY_MAP: Record<string, SkillCategory> = {
 
 function inferCategoryFromSlug(slug: string): SkillCategory {
   if (
-    /postgres|sql|supabase|clickhouse|database|migration|analytics|conversion-tracking|attribution|instrument-feature/.test(
+    /postgres|sql|supabase|clickhouse|database|schema-migration|analytics|conversion-tracking|attribution|instrument-feature|data-intensive|data-fetching/.test(
       slug,
     )
   ) {
     return "data";
   }
   if (
-    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor/.test(
+    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor|docker|ci-cd|observability|eas-workflows/.test(
       slug,
     )
   ) {
     return "cloud-devops";
   }
   if (
-    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral/.test(
+    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral|expo-native-ui/.test(
       slug,
     )
   ) {
     return "design-ui";
   }
-  if (/react|remotion|composition-patterns|web-perf|vercel-optimize/.test(slug)) {
+  if (
+    /react|remotion|composition-patterns|web-perf|vercel-optimize|vite(?!st)|nuxt|vue(?!-testing)|pinia|unocss|expo-router|performance-optimization/.test(
+      slug,
+    )
+  ) {
     return "frontend-web";
   }
   if (
-    /debug|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling/.test(
+    /debug(?!ging-and-error)|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling|vitest|browser-testing|vue-testing/.test(
       slug,
     )
   ) {
     return "testing-qa";
   }
   if (
-    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy/.test(
+    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy|code-simplification|debugging-and-error|clean-code|legacy-code|archify-pr/.test(
       slug,
     )
   ) {
     return "code-review";
   }
   if (
-    /security|secrets|keybox|agent-browser|gstack-careful|audit-context|code-maturity|secure-workflow/.test(
+    /security|secrets|keybox|agent-browser|gstack-careful|audit-context|code-maturity|secure-workflow|better-auth/.test(
       slug,
     )
   ) {
     return "security";
   }
-  if (/ai-|prompt|council|debate|verdict|agents-sdk|skill-creator|skill-improver/.test(slug)) {
+  if (
+    /ai-|prompt|council|debate|verdict|agents-sdk|skill-creator|skill-improver|context-optimization|memory-systems|multi-agent-patterns|tool-design/.test(
+      slug,
+    )
+  ) {
     return "ai-agents";
   }
-  if (/saas-|ios-|arch|domain-modeling|improve-codebase|codebase-design/.test(slug)) {
+  if (
+    /saas-|ios-|arch|domain-modeling|domain-driven|improve-codebase|codebase-design|api-and-interface|deprecation-and-migration/.test(
+      slug,
+    )
+  ) {
     return "architecture";
   }
   if (
@@ -228,6 +240,66 @@ function inferAuthorFromSlug(slug: string): string {
     ].includes(slug)
   ) {
     return "obra/superpowers";
+  }
+  if (
+    [
+      "api-and-interface-design",
+      "browser-testing-with-devtools",
+      "ci-cd-and-automation",
+      "code-review-and-quality",
+      "code-simplification",
+      "debugging-and-error-recovery",
+      "deprecation-and-migration",
+      "git-workflow-and-versioning",
+      "observability-and-instrumentation",
+      "performance-optimization",
+      "spec-driven-development",
+      "security-and-hardening",
+    ].includes(slug)
+  ) {
+    return "addyosmani/agent-skills";
+  }
+  if (["archify", "archify-pr"].includes(slug)) return "tt-a1i/archify";
+  if (slug === "security-audit") return "cloudflare/security-audit-skill";
+  if (["vite", "vitest", "nuxt", "vue", "pinia", "unocss", "pnpm"].includes(slug)) {
+    return "antfu/skills";
+  }
+  if (
+    ["vue-best-practices", "vue-router-best-practices", "vue-testing-best-practices"].includes(slug)
+  ) {
+    return "vuejs-ai/skills";
+  }
+  if (
+    [
+      "docker-build-strategies",
+      "docker-compose-patterns",
+      "docker-project-foundations",
+      "docker-destructive-guardrails",
+    ].includes(slug)
+  ) {
+    return "docker/skills";
+  }
+  if (["better-auth-best-practices", "better-auth-security"].includes(slug)) {
+    return "better-auth/skills";
+  }
+  if (["expo-router", "expo-native-ui", "expo-data-fetching", "eas-workflows"].includes(slug)) {
+    return "expo/skills";
+  }
+  if (
+    [
+      "clean-architecture",
+      "clean-code",
+      "designing-data-intensive-applications",
+      "domain-driven-design",
+      "working-effectively-with-legacy-code",
+    ].includes(slug)
+  ) {
+    return "ciembor/agent-rules-books";
+  }
+  if (
+    ["context-optimization", "memory-systems", "multi-agent-patterns", "tool-design"].includes(slug)
+  ) {
+    return "muratcankoylan/context-engineering";
   }
   if (["improve-codebase-architecture", "domain-modeling"].includes(slug)) {
     return "mattpocock/skills";
