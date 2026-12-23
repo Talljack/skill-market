@@ -270,11 +270,11 @@ export function SkillCatalog({
           className={cn(
             "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors duration-150",
             viewMode === "hot"
-              ? "bg-amber-500/15 text-amber-600 ring-1 ring-amber-500/40 dark:text-amber-400"
+              ? "bg-red-500/15 text-red-600 ring-1 ring-red-500/40 dark:text-red-400"
               : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
           )}
         >
-          <Flame className="h-3.5 w-3.5 text-amber-500" />
+          <Flame className="h-3.5 w-3.5 fill-red-500/20 text-red-500" />
           <span>{isZh ? "Hot 热度榜" : "Hot Ranking"}</span>
         </button>
 
@@ -385,11 +385,16 @@ export function SkillCatalog({
                       className={cn(
                         "inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-xs tabular-nums transition-colors duration-150",
                         isUpvoted
-                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-amber-500",
+                          ? "bg-red-500/15 text-red-600 dark:text-red-400"
+                          : "text-[var(--text-secondary)] hover:bg-red-500/10 hover:text-red-500",
                       )}
                     >
-                      <Flame className="h-3.5 w-3.5" />
+                      <Flame
+                        className={cn(
+                          "h-3.5 w-3.5 text-red-500",
+                          isUpvoted ? "fill-red-500" : "fill-red-500/20",
+                        )}
+                      />
                       <span>{skill.hotScore}</span>
                     </button>
                   </div>

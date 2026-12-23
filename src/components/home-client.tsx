@@ -174,7 +174,7 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
             <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Flame className="h-5 w-5 text-amber-500" />
+                  <Flame className="h-5 w-5 fill-red-500/20 text-red-500" />
                   <h2 className="text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
                     {isZh ? "Hot 热度排行榜" : "Hot Ranking"}
                   </h2>
@@ -220,7 +220,7 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
 
                     <div className="flex shrink-0 items-center gap-2">
                       <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
-                        <Flame className="h-3 w-3 text-amber-500" />
+                        <Flame className="h-3 w-3 fill-red-500/20 text-red-500" />
                         {skill.hotScore}
                       </span>
                       <button
