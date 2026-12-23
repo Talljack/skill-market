@@ -1,9 +1,21 @@
-import { ArrowLeft, ExternalLink, FileCode2, FileText, GitBranch, Tag } from "lucide-react";
+import {
+  ArrowLeft,
+  ExternalLink,
+  FileCode2,
+  FileText,
+  Flame,
+  GitBranch,
+  Star,
+  Tag,
+} from "lucide-react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MarkdownView } from "@/components/markdown-view";
+import { CATEGORY_LABELS } from "@/components/skill-catalog";
 import { SkillInstallBox } from "@/components/skill-install-box";
+import { LOCALE_COOKIE, normalizeLocale } from "@/lib/i18n";
 import { getSkillBySlug } from "@/lib/skills/registry";
 
 export const dynamic = "force-dynamic";
@@ -25,11 +37,14 @@ export async function generateMetadata({
 }
 
 export default async function SkillDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const [{ slug }, cookieStore] = await Promise.all([params, cookies()]);
   const skill = await getSkillBySlug(slug);
   if (!skill) {
     notFound();
   }
+
+  const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+  const isZh = locale === "zh";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
@@ -38,20 +53,41 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
         className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
       >
         <ArrowLeft className="h-4 w-4" />
-        <span>返回 Skill 列表 / Back to Skills</span>
+        <span>{isZh ? "返回 Skill 市场" : "Back to Skills"}</span>
       </Link>
 
       {/* Header */}
       <div className="mt-6 flex flex-col gap-5 border-b border-[var(--border-hairline)] pb-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
-              {skill.category}
+            <Link
+              href={`/skills?category=${encodeURIComponent(skill.category)}`}
+              className="rounded-md bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              {CATEGORY_LABELS[skill.category]?.[locale] || skill.category}
+            </Link>
+            {skill.featured && (
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <Star className="h-3 w-3 fill-current" />
+                <span>{isZh ? "站长推荐" : "Recommended"}</span>
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
+              <Flame className="h-3 w-3" />
+              <span>{skill.hotScore}</span>
             </span>
             <span className="font-mono text-xs text-[var(--text-secondary)]">v{skill.version}</span>
             <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] px-2.5 py-0.5 text-xs text-[var(--text-secondary)]">
               <GitBranch className="h-3 w-3" />
-              <span>{skill.source === "github" ? "GitHub Live" : "Local"}</span>
+              <span>
+                {skill.source === "github"
+                  ? isZh
+                    ? "GitHub 实时"
+                    : "GitHub Live"
+                  : isZh
+                    ? "本地"
+                    : "Local"}
+              </span>
             </span>
           </div>
 
@@ -100,7 +136,7 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
 
       {/* Install Commands */}
       <div className="mt-6">
-        <SkillInstallBox install={skill.install} />
+        <SkillInstallBox install={skill.install} slug={skill.slug} />
       </div>
 
       {/* Body + Sidebar */}
@@ -113,7 +149,7 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
           {skill.headings.length > 0 && (
             <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
               <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                目录 / Contents
+                {isZh ? "目录" : "Contents"}
               </h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {skill.headings.map((h) => (
@@ -132,22 +168,24 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
 
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-xs space-y-3">
             <h2 className="font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-              元数据 / Metadata
+              {isZh ? "元数据" : "Metadata"}
             </h2>
             <div className="flex justify-between gap-2">
-              <span className="text-[var(--text-secondary)]">Author</span>
+              <span className="text-[var(--text-secondary)]">{isZh ? "作者" : "Author"}</span>
               <span className="font-mono text-[var(--text-primary)]">{skill.author}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[var(--text-secondary)]">License</span>
+              <span className="text-[var(--text-secondary)]">{isZh ? "协议" : "License"}</span>
               <span className="font-mono text-[var(--text-primary)]">{skill.license}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[var(--text-secondary)]">Words</span>
+              <span className="text-[var(--text-secondary)]">{isZh ? "词数" : "Words"}</span>
               <span className="font-mono text-[var(--text-primary)]">{skill.wordCount}</span>
             </div>
             <div className="pt-2 border-t border-[var(--border-hairline)]">
-              <p className="mb-1.5 text-[var(--text-secondary)]">Clients</p>
+              <p className="mb-1.5 text-[var(--text-secondary)]">
+                {isZh ? "支持平台" : "Compatible Agents"}
+              </p>
               <div className="flex flex-wrap gap-1.5">
                 {skill.compatibility.map((client) => (
                   <span
@@ -160,14 +198,27 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
               </div>
             </div>
             <div className="pt-2 border-t border-[var(--border-hairline)]">
-              <p className="mb-1.5 text-[var(--text-secondary)]">Files</p>
-              <ul className="space-y-1 font-mono text-[11px] text-[var(--text-primary)]">
-                {skill.files.map((f) => (
-                  <li key={f} className="flex items-center gap-1.5">
-                    <FileCode2 className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-                    <span>{f}</span>
-                  </li>
-                ))}
+              <p className="mb-1.5 text-[var(--text-secondary)]">
+                {isZh ? "包含文件（点击查看）" : "Bundled Files"}
+              </p>
+              <ul className="space-y-1.5 font-mono text-[11px] text-[var(--text-primary)]">
+                {skill.files.map((f) => {
+                  const fileUrl = `${skill.githubUrl}/${encodeURIComponent(f)}`;
+                  return (
+                    <li key={f}>
+                      <a
+                        href={fileUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] hover:underline transition-colors"
+                      >
+                        <FileCode2 className="h-3.5 w-3.5 text-[var(--text-secondary)] shrink-0" />
+                        <span>{f}</span>
+                        <ExternalLink className="h-2.5 w-2.5 opacity-60 shrink-0" />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

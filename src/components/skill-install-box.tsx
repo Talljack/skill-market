@@ -6,21 +6,31 @@ import { useI18n } from "@/lib/i18n/provider";
 import type { SkillInstallCommands } from "@/lib/skills/parser";
 import { cn } from "@/lib/utils";
 
-type InstallTab = "curl" | "npx" | "raw" | "git";
+type InstallTab = "npx" | "curl" | "raw" | "git";
 
-export function SkillInstallBox({ install }: { install: SkillInstallCommands }) {
+export function SkillInstallBox({
+  install,
+  slug,
+}: {
+  install: SkillInstallCommands;
+  slug?: string;
+}) {
   const { locale } = useI18n();
   const isZh = locale === "zh";
-  const [tab, setTab] = useState<InstallTab>("curl");
+  const [tab, setTab] = useState<InstallTab>("npx");
   const [copied, setCopied] = useState(false);
 
   const tabs: { id: InstallTab; label: string; command: string }[] = [
     {
+      id: "npx",
+      label: isZh ? "npx skills（推荐，含全部附件）" : "npx skills (Recommended)",
+      command: install.npxSkills,
+    },
+    {
       id: "curl",
-      label: isZh ? "一键安装 (~/.agents/skills)" : "curl (~/.agents/skills)",
+      label: isZh ? "curl 单文件" : "curl (SKILL.md)",
       command: install.curlLocal,
     },
-    { id: "npx", label: "npx skills", command: install.npxSkills },
     { id: "raw", label: "Raw URL", command: install.rawUrl },
     { id: "git", label: "Git Sparse", command: install.gitSparse },
   ];
@@ -32,6 +42,13 @@ export function SkillInstallBox({ install }: { install: SkillInstallCommands }) 
       await navigator.clipboard.writeText(activeTab.command);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
+      if (slug) {
+        void fetch(`/api/skills/${encodeURIComponent(slug)}/track`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "copy" }),
+        }).catch(() => {});
+      }
     } catch {
       // ignore
     }

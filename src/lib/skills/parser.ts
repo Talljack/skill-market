@@ -72,6 +72,11 @@ export interface SkillSummary {
   license: string;
   compatibility: string[];
   wordCount: number;
+  fileCount: number;
+  featured: boolean;
+  hotScore: number;
+  installCopies: number;
+  upvotes: number;
   source: "github" | "local";
   githubUrl: string;
   rawPath: string;
@@ -305,6 +310,20 @@ export function buildInstallCommands(params: {
     rawUrl,
     gitSparse: `git clone --depth 1 --filter=blob:none --sparse https://github.com/${githubRepo}.git /tmp/skill-market && cd /tmp/skill-market && git sparse-checkout set ${skillsPath}/${slug}`,
   };
+}
+
+export function computeSkillHotScore(params: {
+  wordCount: number;
+  fileCount: number;
+  featured: boolean;
+  installCopies: number;
+  upvotes: number;
+}): number {
+  const depthScore = Math.min(40, Math.round(params.wordCount / 40));
+  const assetScore = Math.min(25, Math.max(0, params.fileCount - 1) * 10);
+  const featuredBonus = params.featured ? 25 : 0;
+  const liveScore = params.installCopies * 3 + params.upvotes * 5;
+  return depthScore + assetScore + featuredBonus + liveScore;
 }
 
 export function buildCommunityBranchName(slug: string, now = Date.now()): string {

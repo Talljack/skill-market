@@ -6,6 +6,7 @@ import {
   buildInstallCommands,
   buildSkillMarkdown,
   buildSubmissionPrPayload,
+  computeSkillHotScore,
   type PublishSkillInput,
   parseSkillMarkdown,
   SKILL_SLUG_REGEX,
@@ -33,6 +34,53 @@ interface CacheEntry {
 
 const CACHE_TTL_MS = 60_000;
 let registryCache: CacheEntry | null = null;
+
+interface EngagementCounter {
+  installCopies: number;
+  upvotes: number;
+}
+
+const engagementStore = new Map<string, EngagementCounter>();
+
+function getEngagement(slug: string): EngagementCounter {
+  return engagementStore.get(slug) ?? { installCopies: 0, upvotes: 0 };
+}
+
+function isFeaturedSkill(slug: string): boolean {
+  return (siteConfig.skillMarket.featuredSlugs as readonly string[]).includes(slug);
+}
+
+export function recordSkillEngagement(slug: string, action: "copy" | "upvote"): EngagementCounter {
+  const prev = getEngagement(slug);
+  const next: EngagementCounter = {
+    installCopies: prev.installCopies + (action === "copy" ? 1 : 0),
+    upvotes: prev.upvotes + (action === "upvote" ? 1 : 0),
+  };
+  engagementStore.set(slug, next);
+
+  if (registryCache) {
+    registryCache = {
+      ...registryCache,
+      skills: registryCache.skills.map((s) =>
+        s.slug === slug
+          ? {
+              ...s,
+              installCopies: next.installCopies,
+              upvotes: next.upvotes,
+              hotScore: computeSkillHotScore({
+                wordCount: s.wordCount,
+                fileCount: s.fileCount,
+                featured: s.featured,
+                installCopies: next.installCopies,
+                upvotes: next.upvotes,
+              }),
+            }
+          : s,
+      ),
+    };
+  }
+  return next;
+}
 
 export function getSkillMarketConfig() {
   const githubRepo =
@@ -87,6 +135,10 @@ function loadLocalSkills(): SkillDetail[] {
       .filter((f) => !f.startsWith("."))
       .sort();
 
+    const engagement = getEngagement(slug);
+    const featured = isFeaturedSkill(slug);
+    const fileCount = files.length;
+
     results.push({
       slug,
       name: parsed.name,
@@ -98,6 +150,17 @@ function loadLocalSkills(): SkillDetail[] {
       license: parsed.license,
       compatibility: parsed.compatibility,
       wordCount: parsed.wordCount,
+      fileCount,
+      featured,
+      installCopies: engagement.installCopies,
+      upvotes: engagement.upvotes,
+      hotScore: computeSkillHotScore({
+        wordCount: parsed.wordCount,
+        fileCount,
+        featured,
+        installCopies: engagement.installCopies,
+        upvotes: engagement.upvotes,
+      }),
       source: "local",
       githubUrl: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${slug}`,
       rawPath: `/api/skills/${slug}/raw`,
@@ -166,6 +229,10 @@ async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
             .sort()
         : ["SKILL.md"];
 
+      const engagement = getEngagement(slug);
+      const featured = isFeaturedSkill(slug);
+      const fileCount = files.length;
+
       return {
         slug,
         name: parsed.name,
@@ -177,6 +244,17 @@ async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
         license: parsed.license,
         compatibility: parsed.compatibility,
         wordCount: parsed.wordCount,
+        fileCount,
+        featured,
+        installCopies: engagement.installCopies,
+        upvotes: engagement.upvotes,
+        hotScore: computeSkillHotScore({
+          wordCount: parsed.wordCount,
+          fileCount,
+          featured,
+          installCopies: engagement.installCopies,
+          upvotes: engagement.upvotes,
+        }),
         source: "github",
         githubUrl: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${slug}`,
         rawPath: `/api/skills/${slug}/raw`,
@@ -235,11 +313,15 @@ export interface ListSkillsOptions {
   q?: string;
   category?: string;
   tag?: string;
+  featured?: boolean;
+  sort?: "hot" | "recommended" | "name";
   refresh?: boolean;
 }
 
 export interface ListSkillsResult {
   skills: SkillSummary[];
+  hotRanking: SkillSummary[];
+  featuredSkills: SkillSummary[];
   total: number;
   categories: { id: SkillCategory; count: number }[];
   tags: string[];
@@ -259,11 +341,32 @@ export async function listSkills(options: ListSkillsOptions = {}): Promise<ListS
     for (const t of s.tags) tagSet.add(t);
   }
 
+  const toSummary = ({
+    rawMarkdown: _r,
+    body: _b,
+    headings: _h,
+    files: _f,
+    install: _i,
+    ...summary
+  }: SkillDetail): SkillSummary => summary;
+
+  const allSummaries = entry.skills.map(toSummary);
+
+  const hotRanking = [...allSummaries]
+    .sort((a, b) => b.hotScore - a.hotScore || a.name.localeCompare(b.name))
+    .slice(0, 6);
+
+  const featuredOrder = siteConfig.skillMarket.featuredSlugs as readonly string[];
+  const featuredSkills = allSummaries
+    .filter((s) => s.featured)
+    .sort((a, b) => featuredOrder.indexOf(a.slug) - featuredOrder.indexOf(b.slug));
+
   const q = options.q?.trim().toLowerCase() || "";
   const category = options.category?.trim().toLowerCase() || "";
   const tag = options.tag?.trim().toLowerCase() || "";
 
-  const filtered = entry.skills.filter((skill) => {
+  const filtered = allSummaries.filter((skill) => {
+    if (options.featured && !skill.featured) return false;
     if (category && category !== "all" && skill.category !== category) return false;
     if (tag && !skill.tags.some((t) => t.toLowerCase() === tag)) return false;
     if (q) {
@@ -274,12 +377,20 @@ export async function listSkills(options: ListSkillsOptions = {}): Promise<ListS
     return true;
   });
 
-  const summaries: SkillSummary[] = filtered.map(
-    ({ rawMarkdown: _r, body: _b, headings: _h, files: _f, install: _i, ...summary }) => summary,
-  );
+  const sortMode = options.sort ?? "hot";
+  const sorted = [...filtered].sort((a, b) => {
+    if (sortMode === "name") return a.name.localeCompare(b.name);
+    if (sortMode === "recommended") {
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      return b.hotScore - a.hotScore || a.name.localeCompare(b.name);
+    }
+    return b.hotScore - a.hotScore || a.name.localeCompare(b.name);
+  });
 
   return {
-    skills: summaries,
+    skills: sorted,
+    hotRanking,
+    featuredSkills,
     total: entry.skills.length,
     categories: Array.from(categoryCounts.entries())
       .map(([id, count]) => ({ id, count }))

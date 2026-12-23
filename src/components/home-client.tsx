@@ -1,18 +1,66 @@
 "use client";
 
-import { ArrowRight, GitBranch, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Copy, Flame, FolderKanban, GitBranch, Plus, Star } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { FaqSection } from "@/components/faq-section";
-import { LiveWorkbench } from "@/components/live-workbench";
-import { NewsletterSection } from "@/components/newsletter-section";
-import { SkillCatalog } from "@/components/skill-catalog";
+import { CATEGORY_LABELS, SkillCatalog } from "@/components/skill-catalog";
 import { siteConfig } from "@/config/site";
 import { useI18n } from "@/lib/i18n/provider";
+import type { SkillCategory } from "@/lib/skills/parser";
 import type { ListSkillsResult } from "@/lib/skills/registry";
+
+const CATEGORY_DESCRIPTIONS: Record<SkillCategory, { zh: string; en: string }> = {
+  "ai-agents": {
+    zh: "Prompt 迭代、多角色对抗评审与 Agent 评测工作流",
+    en: "Prompt ratchets, adversarial councils, and AI agent evaluation loops",
+  },
+  architecture: {
+    zh: "iOS / Web SaaS 端到端架构、支付闭环与增长蓝图",
+    en: "End-to-end iOS & Web SaaS playbooks, Stripe loops, and growth kits",
+  },
+  productivity: {
+    zh: "高转化 README 写作、概念科普与独立开发内容分发",
+    en: "High-converting READMEs, concept explainers, and content curation",
+  },
+  workflow: {
+    zh: "长对话上下文治理、防腐烂接力与跨模型协作流程",
+    en: "Context hygiene, cross-thread handoffs, and multi-model delegation",
+  },
+  security: {
+    zh: "上线前安全红线体检与零明文密钥治理工作流",
+    en: "Pre-launch security red-line audits and zero-plaintext secret workflows",
+  },
+  engineering: {
+    zh: "通用工程规范、代码审查与自动化校验脚本",
+    en: "Engineering standards, code review, and deterministic checks",
+  },
+  data: {
+    zh: "数据库迁移安全、RLS 权限与数据工程最佳实践",
+    en: "Zero-downtime SQL migrations, RLS policies, and data safety",
+  },
+};
 
 export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult }) {
   const { dict, locale } = useI18n();
   const isZh = locale === "zh";
+  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+
+  const handleQuickCopy = async (slug: string) => {
+    const cmd = `npx skills add ${initialSkills.repo} --skill ${slug}`;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      setCopiedSlug(slug);
+      setTimeout(() => setCopiedSlug(null), 1600);
+      void fetch(`/api/skills/${encodeURIComponent(slug)}/track`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "copy" }),
+      }).catch(() => {});
+    } catch {
+      // ignore
+    }
+  };
 
   return (
     <div>
@@ -52,8 +100,8 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
               <GitBranch className="h-3.5 w-3.5 shrink-0" />
               <span>
                 {isZh
-                  ? `个人 Skill 仓库 · ${initialSkills.repo} · ${initialSkills.total} 个可用 Skill`
-                  : `Personal Skill Registry · ${initialSkills.repo} · ${initialSkills.total} Skills`}
+                  ? `开源 Skill 仓库 · ${initialSkills.repo} · ${initialSkills.total} 个可用 Skill`
+                  : `Open Skill Registry · ${initialSkills.repo} · ${initialSkills.total} Skills`}
               </span>
               <ArrowRight className="h-3 w-3 shrink-0" />
             </a>
@@ -61,13 +109,13 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
             <h1 className="mt-5 text-[clamp(2.3rem,5vw,4rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)] text-balance">
               {isZh ? (
                 <>
-                  你的个人 Agent Skill 市场，
+                  你的开源 Agent Skill 市场，
                   <br />
-                  <span className="headline-gradient">一处托管，三端一键安装。</span>
+                  <span className="headline-gradient">一处托管，多端一键安装。</span>
                 </>
               ) : (
                 <>
-                  Your Personal Agent Skill Market,
+                  Open-Source Agent Skill Market,
                   <br />
                   <span className="headline-gradient">one repo, install anywhere.</span>
                 </>
@@ -91,34 +139,199 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/85 px-5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] backdrop-blur-sm transition-colors duration-150"
               >
                 <Plus className="h-4 w-4" />
-                <span>{isZh ? "发布新 Skill" : "Publish Skill"}</span>
+                <span>{isZh ? "提交 / 发布 Skill" : "Submit Skill"}</span>
               </Link>
-              {siteConfig.features.aiStudio && (
-                <Link
-                  href="/app"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/75 px-5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors duration-150"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>{isZh ? "AI 编写器" : "AI Skill Studio"}</span>
-                </Link>
-              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Featured Skill Catalog */}
+      {/* 2. Hot Ranking & Editor's Picks (Recommended) */}
+      <section className="border-t border-[var(--border-hairline)] py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {/* Hot Ranking Leaderboard */}
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Flame className="h-5 w-5 text-amber-500" />
+                  <h2 className="text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
+                    {isZh ? "Hot 热度排行榜" : "Hot Ranking"}
+                  </h2>
+                </div>
+                <Link
+                  href="/skills?view=hot"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+                >
+                  <span>{isZh ? "完整榜单" : "Full Top 10"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <ol className="divide-y divide-[var(--border-hairline)]">
+                {initialSkills.hotRanking.map((skill, idx) => (
+                  <li
+                    key={skill.slug}
+                    className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span
+                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold ${
+                          idx < 3
+                            ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                            : "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <Link
+                          href={`/skills/${skill.slug}`}
+                          className="block truncate text-sm font-bold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+                        >
+                          {skill.name}
+                        </Link>
+                        <p className="truncate text-xs text-[var(--text-secondary)]">
+                          {CATEGORY_LABELS[skill.category]?.[locale] || skill.category} ·{" "}
+                          {skill.fileCount} {isZh ? "个文件" : "files"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+                        <Flame className="h-3 w-3 text-amber-500" />
+                        {skill.hotScore}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleQuickCopy(skill.slug)}
+                        aria-label={isZh ? `复制 ${skill.name} 安装命令` : `Copy ${skill.name}`}
+                        title={isZh ? "复制 npx 安装命令" : "Copy npx install command"}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+                      >
+                        {copiedSlug === skill.slug ? (
+                          <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Recommended / Editor's Picks */}
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Star className="h-5 w-5 text-emerald-500" />
+                  <h2 className="text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
+                    {isZh ? "站长精选推荐" : "Recommended Picks"}
+                  </h2>
+                </div>
+                <Link
+                  href="/skills?view=recommended"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+                >
+                  <span>{isZh ? "全部推荐" : "All Picks"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {initialSkills.featuredSkills.slice(0, 6).map((skill) => (
+                  <Link
+                    key={skill.slug}
+                    href={`/skills/${skill.slug}`}
+                    className="group flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 hover:border-[var(--border-strong)] transition-colors duration-150"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+                          {CATEGORY_LABELS[skill.category]?.[locale] || skill.category}
+                        </span>
+                        <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                          🔥 {skill.hotScore}
+                        </span>
+                      </div>
+                      <h3 className="mt-1.5 truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                        {skill.name}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {skill.description}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Browse by Category */}
+      <section className="border-t border-[var(--border-hairline)] py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <FolderKanban className="h-5 w-5 text-[var(--accent)]" />
+              <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                {isZh ? "按分类探索" : "Browse by Category"}
+              </h2>
+            </div>
+            <Link
+              href="/skills"
+              className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline shrink-0"
+            >
+              <span>{isZh ? "全部目录" : "Full directory"}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+            {initialSkills.categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/skills?category=${encodeURIComponent(cat.id)}`}
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 hover:border-[var(--border-strong)] transition-colors duration-150"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                      {CATEGORY_LABELS[cat.id]?.[locale] || cat.id}
+                    </span>
+                    <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+                      {cat.count}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {CATEGORY_DESCRIPTIONS[cat.id]?.[locale] || ""}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">
+                  <span>{isZh ? "查看分类" : "Explore"}</span>
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Interactive Skill Catalog */}
       <section className="border-t border-[var(--border-hairline)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                {isZh ? "精选个人 Skills" : "Featured Personal Skills"}
+                {isZh ? "全部 Skills 实时检索" : "Search & Filter Skills"}
               </h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 {isZh
-                  ? "支持实时检索、按领域过滤、查看完整 SKILL.md 与一键复制安装命令。"
-                  : "Search, filter by category, inspect SKILL.md, and copy one-line install commands."}
+                  ? "按关键词、分类、热度榜或站长推荐筛选，一键复制 npx 安装命令。"
+                  : "Filter by keyword, category, hot ranking, or recommended picks."}
               </p>
             </div>
             <Link
@@ -134,32 +347,10 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
         </div>
       </section>
 
-      {/* 3. Built-in AI Skill Studio Workbench */}
-      {siteConfig.features.aiStudio && (
-        <section className="border-t border-[var(--border-hairline)] py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-6 max-w-2xl">
-              <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                {isZh ? "AI Skill 编写与审计工作台" : "AI Skill Authoring & Audit Workbench"}
-              </h2>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                {isZh
-                  ? "输入一段工作流描述或已有 SOP，实时生成标准 SKILL.md 或进行触发词与安全审计。"
-                  : "Draft canonical SKILL.md files or audit existing skills for trigger clarity and guardrails."}
-              </p>
-            </div>
-            <div className="border-beam-wrap workbench-glow">
-              <LiveWorkbench compact />
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 4. FAQ & Newsletter */}
+      {/* 5. FAQ */}
       <div className="border-t border-[var(--border-hairline)]">
         <FaqSection />
       </div>
-      {siteConfig.features.newsletter && <NewsletterSection />}
     </div>
   );
 }
