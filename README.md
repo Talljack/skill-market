@@ -13,11 +13,11 @@
 **English** · [简体中文](./README_zh.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](https://skills.indiehackers.cv)
-[![Skills](https://img.shields.io/badge/Skills-104-orange?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Skills-110-orange?style=flat-square)](./skills)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-[**Live Marketplace →**](https://skills.indiehackers.cv) · [**Browse 104 Skills →**](https://skills.indiehackers.cv/skills) · [**Deploy with Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
+[**Live Marketplace →**](https://skills.indiehackers.cv) · [**Browse 110 Skills →**](https://skills.indiehackers.cv/skills) · [**Deploy with Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
 
 </div>
 
