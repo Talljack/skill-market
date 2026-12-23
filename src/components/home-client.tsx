@@ -11,29 +11,33 @@ import type { SkillCategory } from "@/lib/skills/parser";
 import type { ListSkillsResult } from "@/lib/skills/registry";
 
 const CATEGORY_DESCRIPTIONS: Record<SkillCategory, { zh: string; en: string }> = {
+  "frontend-design": {
+    zh: "UI/UX 设计系统、React/Next.js 性能优化与动效视频",
+    en: "UI/UX design craft, React/Next.js performance, and motion video",
+  },
   "ai-agents": {
-    zh: "Prompt 迭代、多角色对抗评审与 Agent 评测工作流",
-    en: "Prompt ratchets, adversarial councils, and AI agent evaluation loops",
-  },
-  architecture: {
-    zh: "iOS / Web SaaS 端到端架构、支付闭环与增长蓝图",
-    en: "End-to-end iOS & Web SaaS playbooks, Stripe loops, and growth kits",
-  },
-  productivity: {
-    zh: "高转化 README 写作、概念科普与独立开发内容分发",
-    en: "High-converting READMEs, concept explainers, and content curation",
-  },
-  workflow: {
-    zh: "长对话上下文治理、防腐烂接力与跨模型协作流程",
-    en: "Context hygiene, cross-thread handoffs, and multi-model delegation",
-  },
-  security: {
-    zh: "上线前安全红线体检与零明文密钥治理工作流",
-    en: "Pre-launch security red-line audits and zero-plaintext secret workflows",
+    zh: "AI SDK、Prompt 迭代、多角色对抗评审与 Agent 评测",
+    en: "AI SDK, prompt ratchets, adversarial councils, and agent evals",
   },
   engineering: {
-    zh: "通用工程规范、代码审查与自动化校验脚本",
-    en: "Engineering standards, code review, and deterministic checks",
+    zh: "系统化排障、TDD 测试驱动、代码审查与 Git Worktree",
+    en: "Systematic debugging, TDD, code review, and Git worktrees",
+  },
+  architecture: {
+    zh: "iOS / Web SaaS 全栈手册、Stripe 支付与 Vercel 部署",
+    en: "iOS & Web SaaS playbooks, Stripe billing, and Vercel CLI",
+  },
+  workflow: {
+    zh: "需求头脑风暴、计划编写、上下文治理与 Skill 创作",
+    en: "Brainstorming, planning, context hygiene, and skill authoring",
+  },
+  productivity: {
+    zh: "SEO 审计、去 AI 味润色、高转化 README 与内容分发",
+    en: "SEO audits, humanizer writing, READMEs, and content curation",
+  },
+  security: {
+    zh: "上线前安全红线体检、零明文密钥与无头浏览器自动化",
+    en: "Security audits, zero-plaintext secrets, and browser automation",
   },
   data: {
     zh: "数据库迁移安全、RLS 权限与数据工程最佳实践",
@@ -290,7 +294,7 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {initialSkills.categories.map((cat) => (
               <Link
                 key={cat.id}
