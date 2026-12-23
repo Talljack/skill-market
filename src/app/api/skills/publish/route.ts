@@ -73,29 +73,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Submission rejected." }, { status: 400 });
   }
 
-  const normalizedBody =
-    typeof rawBody === "object" && rawBody !== null
-      ? {
-          ...(rawBody as Record<string, unknown>),
-          author:
-            typeof (rawBody as { author?: unknown }).author === "string" &&
-            (rawBody as { author: string }).author.trim().length > 0
-              ? (rawBody as { author: string }).author.trim()
-              : isAdminDirect
-                ? undefined
-                : "community",
-        }
-      : rawBody;
-
-  const parsed = publishSkillSchema.safeParse(normalizedBody);
+  const parsed = publishSkillSchema.safeParse(rawBody);
   if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => ({
+      path: i.path.join("."),
+      message: i.message,
+    }));
     return NextResponse.json(
       {
-        error: "Validation failed",
-        issues: parsed.error.issues.map((i) => ({
-          path: i.path.join("."),
-          message: i.message,
-        })),
+        error: issues.map((i) => (i.path ? `${i.path}: ${i.message}` : i.message)).join("; "),
+        issues,
       },
       { status: 400 },
     );

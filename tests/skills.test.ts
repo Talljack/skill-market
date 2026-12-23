@@ -62,14 +62,18 @@ test("buildSkillMarkdown round-trips cleanly through publishSkillSchema and pars
     name: "Roundtrip Skill",
     description: "Validates round-trip serialization of SKILL.md frontmatter.",
     category: "workflow",
+    version: "1.0.0",
+    author: "@Talljack",
     tags: ["workflow", "ci"],
-    body: "## Steps\n1. Run lint.\n2. Run tests.",
+    compatibility: ["Claude Code", "Codex"],
+    body: "## When to Use\n- Run before merge.\n\n## Step-by-Step SOP\n1. Run lint.\n2. Run tests.\n\n## Guardrails\n- Never skip verification.",
   });
 
   const md = buildSkillMarkdown(input);
   const parsed = parseSkillMarkdown(md, input.slug);
   assert.equal(parsed.name, "Roundtrip Skill");
   assert.equal(parsed.category, "workflow");
+  assert.equal(parsed.author, "@Talljack");
   assert.deepEqual(parsed.tags, ["workflow", "ci"]);
 });
 
@@ -112,9 +116,11 @@ test("buildCommunityBranchName and buildSubmissionPrPayload format reviewable PR
     name: "My New Skill",
     description: "Helps engineers audit Postgres indexes before deployment.",
     category: "data",
+    version: "1.0.0",
     author: "@alice",
     tags: ["postgres", "sql"],
-    body: "## Steps\n1. Check missing indexes.\n2. Run EXPLAIN ANALYZE.",
+    compatibility: ["Claude Code", "Cursor"],
+    body: "## When to Use\n- Before applying schema migrations.\n\n## Step-by-Step SOP\n1. Check missing indexes.\n2. Run EXPLAIN ANALYZE.\n\n## Guardrails\n- Never lock large tables.",
   });
 
   const pr = buildSubmissionPrPayload(input, "skills/my-new-skill/SKILL.md");
@@ -122,4 +128,17 @@ test("buildCommunityBranchName and buildSubmissionPrPayload format reviewable PR
   assert.ok(pr.body.includes("@alice"));
   assert.ok(pr.body.includes("skills/my-new-skill/SKILL.md"));
   assert.ok(pr.body.includes("Maintainer Review Checklist"));
+
+  const missingSectionsResult = publishSkillSchema.safeParse({
+    slug: "bad-skill",
+    name: "Bad Skill",
+    description: "Missing required body sections and tags should fail validation.",
+    category: "workflow",
+    version: "1.0.0",
+    author: "@alice",
+    tags: [],
+    compatibility: ["Claude Code"],
+    body: "Just a plain paragraph without required headings or structure at all.",
+  });
+  assert.equal(missingSectionsResult.success, false);
 });

@@ -12,6 +12,40 @@ export const SKILL_CATEGORIES = [
   "productivity",
 ] as const;
 
+export const COMPATIBLE_AGENTS = [
+  "Claude Code",
+  "Codex",
+  "Cursor",
+  "OpenCode",
+  "Antigravity",
+  "Windsurf",
+] as const;
+
+export const REQUIRED_BODY_SECTIONS = [
+  {
+    id: "when-to-use",
+    labelEn: "## When to Use",
+    labelZh: "## 使用场景 / ## When to Use",
+    pattern: /^##\s+(when to use|trigger|use cases|使用场景|触发条件|何时使用)/im,
+  },
+  {
+    id: "steps",
+    labelEn: "## Step-by-Step SOP",
+    labelZh: "## 执行步骤 / ## Step-by-Step SOP",
+    pattern: /^##\s+(step|workflow|sop|procedure|how to|执行步骤|操作流程|核心步骤)/im,
+  },
+  {
+    id: "guardrails",
+    labelEn: "## Guardrails",
+    labelZh: "## 约束与边界 / ## Guardrails",
+    pattern: /^##\s+(guardrails|rules|constraints|anti-patterns|notes|约束|红线|注意事项|边界)/im,
+  },
+] as const;
+
+export function getMissingBodySections(body: string): string[] {
+  return REQUIRED_BODY_SECTIONS.filter((sec) => !sec.pattern.test(body)).map((sec) => sec.labelEn);
+}
+
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
 export interface SkillHeading {
@@ -52,27 +86,45 @@ export interface SkillDetail extends SkillSummary {
   install: SkillInstallCommands;
 }
 
-export const publishSkillSchema = z.object({
-  slug: z
-    .string()
-    .trim()
-    .min(2, "Slug must be at least 2 characters")
-    .max(64, "Slug must be at most 64 characters")
-    .regex(SKILL_SLUG_REGEX, "Slug must be lowercase kebab-case (e.g. code-review-checklist)"),
-  name: z.string().trim().min(2).max(80),
-  description: z.string().trim().min(10).max(500),
-  category: z.enum(SKILL_CATEGORIES).default("workflow"),
-  tags: z.array(z.string().trim().min(1).max(32)).max(8).default([]),
-  version: z.string().trim().min(1).max(24).default("1.0.0"),
-  author: z.string().trim().min(1).max(60).default("Talljack"),
-  license: z.string().trim().min(1).max(32).default("MIT"),
-  compatibility: z
-    .array(z.string().trim().min(1).max(32))
-    .max(8)
-    .default(["Claude Code", "Codex", "Antigravity", "Cursor"]),
-  body: z.string().trim().min(20, "Skill body must be at least 20 characters").max(40000),
-  commitMessage: z.string().trim().max(120).optional(),
-});
+export const publishSkillSchema = z
+  .object({
+    slug: z
+      .string()
+      .trim()
+      .min(2, "Slug must be at least 2 characters")
+      .max(64, "Slug must be at most 64 characters")
+      .regex(SKILL_SLUG_REGEX, "Slug must be lowercase kebab-case (e.g. code-review-checklist)"),
+    name: z.string().trim().min(2, "Display name is required (min 2 characters)").max(80),
+    description: z
+      .string()
+      .trim()
+      .min(15, "Description must be at least 15 characters (explain when & why to trigger)")
+      .max(500),
+    category: z.enum(SKILL_CATEGORIES),
+    tags: z.array(z.string().trim().min(1).max(32)).min(1, "At least 1 tag is required").max(8),
+    version: z
+      .string()
+      .trim()
+      .regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, "Version must be SemVer (e.g. 1.0.0)"),
+    author: z.string().trim().min(2, "Author / GitHub handle is required").max(60),
+    license: z.string().trim().min(1).max(32).default("MIT"),
+    compatibility: z
+      .array(z.string().trim().min(1).max(32))
+      .min(1, "Select at least 1 compatible agent")
+      .max(8),
+    body: z.string().trim().min(50, "Skill body must be at least 50 characters").max(40000),
+    commitMessage: z.string().trim().max(120).optional(),
+  })
+  .superRefine((data, ctx) => {
+    const missing = getMissingBodySections(data.body);
+    if (missing.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["body"],
+        message: `Missing required template section(s): ${missing.join(", ")}`,
+      });
+    }
+  });
 
 export type PublishSkillInput = z.infer<typeof publishSkillSchema>;
 

@@ -1,11 +1,25 @@
 "use client";
 
-import { Check, Download, ExternalLink, GitPullRequest, Send, Sparkles } from "lucide-react";
+import {
+  Check,
+  Download,
+  ExternalLink,
+  GitPullRequest,
+  RotateCcw,
+  Send,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { MarkdownView } from "@/components/markdown-view";
 import { useI18n } from "@/lib/i18n/provider";
-import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/skills/parser";
+import {
+  COMPATIBLE_AGENTS,
+  getMissingBodySections,
+  REQUIRED_BODY_SECTIONS,
+  SKILL_CATEGORIES,
+  type SkillCategory,
+} from "@/lib/skills/parser";
 
 const DEFAULT_BODY = `# My Custom Skill
 
@@ -34,6 +48,12 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
   const [version, setVersion] = useState("1.0.0");
   const [author, setAuthor] = useState("");
   const [tagsText, setTagsText] = useState("agent, sop, automation");
+  const [compatibility, setCompatibility] = useState<string[]>([
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "Antigravity",
+  ]);
   const [body, setBody] = useState(DEFAULT_BODY);
   const [adminToken, setAdminToken] = useState("");
   const [website, setWebsite] = useState("");
@@ -48,6 +68,14 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
     branch?: string;
   } | null>(null);
 
+  const missingSections = getMissingBodySections(body);
+
+  const toggleAgent = (agent: string) => {
+    setCompatibility((prev) =>
+      prev.includes(agent) ? prev.filter((item) => item !== agent) : [...prev, agent],
+    );
+  };
+
   const handlePublish = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -58,6 +86,28 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
       .split(",")
       .map((t) => t.trim())
       .filter(Boolean);
+
+    if (tags.length === 0) {
+      setError(isZh ? "请至少填写 1 个标签。" : "Please provide at least 1 tag.");
+      setSubmitting(false);
+      return;
+    }
+    if (compatibility.length === 0) {
+      setError(
+        isZh ? "请至少勾选 1 个适用 Agent 平台。" : "Please select at least 1 compatible agent.",
+      );
+      setSubmitting(false);
+      return;
+    }
+    if (missingSections.length > 0) {
+      setError(
+        isZh
+          ? `正文缺少必填模板章节：${missingSections.join("、")}`
+          : `Missing required template section(s): ${missingSections.join(", ")}`,
+      );
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const headers: Record<string, string> = {
@@ -75,9 +125,10 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           name: name.trim(),
           description: description.trim(),
           category,
-          version: version.trim() || "1.0.0",
-          ...(author.trim() ? { author: author.trim() } : {}),
+          version: version.trim(),
+          author: author.trim(),
           tags,
+          compatibility,
           body,
           website,
         }),
@@ -121,13 +172,17 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
       .filter(Boolean)
       .map((t) => `"${t}"`)
       .join(", ");
+    const compat = compatibility.map((c) => `"${c}"`).join(", ");
     const md = [
       "---",
       `name: "${name.trim()}"`,
       `description: "${description.trim()}"`,
       `category: "${category}"`,
       `version: "${version.trim() || "1.0.0"}"`,
+      `author: "${author.trim() || "community"}"`,
+      'license: "MIT"',
       `tags: [${tags}]`,
+      `compatibility: [${compat}]`,
       "---",
       "",
       body.trim(),
@@ -182,7 +237,7 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-              Slug (kebab-case)
+              Slug (kebab-case) <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -195,7 +250,7 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           </div>
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-              {isZh ? "显示名称" : "Display Name"}
+              {isZh ? "显示名称" : "Display Name"} <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -209,11 +264,15 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-            {isZh ? "一句话触发描述 (description)" : "Trigger Description"}
+            {isZh
+              ? "一句话触发描述 (description，至少 15 字)"
+              : "Trigger Description (min 15 chars)"}{" "}
+            <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
             required
+            minLength={15}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
@@ -223,9 +282,10 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-              {isZh ? "分类" : "Category"}
+              {isZh ? "分类" : "Category"} <span className="text-red-500">*</span>
             </label>
             <select
+              required
               value={category}
               onChange={(e) => setCategory(e.target.value as SkillCategory)}
               className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
@@ -239,10 +299,12 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           </div>
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-              {isZh ? "版本" : "Version"}
+              {isZh ? "版本 (SemVer)" : "Version (SemVer)"} <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
+              required
+              pattern="\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?"
               value={version}
               onChange={(e) => setVersion(e.target.value)}
               className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
@@ -250,10 +312,12 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
           </div>
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-              {isZh ? "标签 (逗号分隔)" : "Tags (comma-separated)"}
+              {isZh ? "标签 (至少 1 个，逗号分隔)" : "Tags (min 1, comma-separated)"}{" "}
+              <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
+              required
               value={tagsText}
               onChange={(e) => setTagsText(e.target.value)}
               className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
@@ -263,21 +327,81 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-            {isZh ? "作者署名 / GitHub Handle（可选）" : "Author / GitHub Handle (optional)"}
+            {isZh ? "作者署名 / GitHub Handle" : "Author / GitHub Handle"}{" "}
+            <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
+            required
+            minLength={2}
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
-            placeholder={isZh ? "例如 @your-handle（留空默认 community）" : "e.g. @your-handle"}
+            placeholder={isZh ? "例如 @your-github-handle" : "e.g. @your-github-handle"}
             className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
-            {isZh ? "SKILL.md 正文 (Markdown)" : "SKILL.md Body (Markdown)"}
-          </label>
+          <span className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]">
+            {isZh ? "适用 Agent 平台（至少选 1 项）" : "Compatible Agents (select at least 1)"}{" "}
+            <span className="text-red-500">*</span>
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {COMPATIBLE_AGENTS.map((agent) => {
+              const active = compatibility.includes(agent);
+              return (
+                <button
+                  key={agent}
+                  type="button"
+                  onClick={() => toggleAgent(agent)}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                    active
+                      ? "border-[var(--border-strong)] bg-[var(--cta-bg)] text-[var(--cta-text)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {agent}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+              {isZh
+                ? "SKILL.md 正文（须包含 3 个必填章节）"
+                : "SKILL.md Body (3 required sections)"}{" "}
+              <span className="text-red-500">*</span>
+            </label>
+            <button
+              type="button"
+              onClick={() => setBody(DEFAULT_BODY)}
+              className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>{isZh ? "恢复标准模板" : "Reset Template"}</span>
+            </button>
+          </div>
+          <div className="mb-2 flex flex-wrap gap-2">
+            {REQUIRED_BODY_SECTIONS.map((sec) => {
+              const ok = sec.pattern.test(body);
+              return (
+                <span
+                  key={sec.id}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[11px] ${
+                    ok
+                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                      : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                  }`}
+                >
+                  <span>{ok ? "✓" : "!"}</span>
+                  <span>{isZh ? sec.labelZh : sec.labelEn}</span>
+                </span>
+              );
+            })}
+          </div>
           <textarea
             rows={12}
             required
