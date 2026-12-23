@@ -7,6 +7,7 @@ import {
   buildSubmissionPrPayload,
   parseSkillMarkdown,
   publishSkillSchema,
+  resolveSkillImportUrl,
 } from "../src/lib/skills/parser.ts";
 import { getSkillBySlug, listSkills } from "../src/lib/skills/registry.ts";
 
@@ -141,4 +142,31 @@ test("buildCommunityBranchName and buildSubmissionPrPayload format reviewable PR
     body: "Just a plain paragraph without required headings or structure at all.",
   });
   assert.equal(missingSectionsResult.success, false);
+});
+
+test("resolveSkillImportUrl normalizes GitHub URLs and blocks private/non-HTTPS hosts", () => {
+  const blob = resolveSkillImportUrl(
+    "https://github.com/Talljack/my-skills/blob/main/skills/context-session-hygiene/SKILL.md",
+  );
+  assert.ok(blob !== null);
+  assert.equal(
+    blob.rawUrls[0],
+    "https://raw.githubusercontent.com/Talljack/my-skills/main/skills/context-session-hygiene/SKILL.md",
+  );
+  assert.equal(blob.inferredSlug, "context-session-hygiene");
+  assert.equal(blob.inferredAuthor, "@Talljack");
+
+  const tree = resolveSkillImportUrl(
+    "https://github.com/Talljack/my-skills/tree/main/skills/keybox-secrets",
+  );
+  assert.ok(tree !== null);
+  assert.equal(
+    tree.rawUrls[0],
+    "https://raw.githubusercontent.com/Talljack/my-skills/main/skills/keybox-secrets/SKILL.md",
+  );
+  assert.equal(tree.inferredSlug, "keybox-secrets");
+
+  assert.equal(resolveSkillImportUrl("http://github.com/Talljack/my-skills"), null);
+  assert.equal(resolveSkillImportUrl("https://127.0.0.1/SKILL.md"), null);
+  assert.equal(resolveSkillImportUrl("https://169.254.169.254/latest/meta-data"), null);
 });
