@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { loadCandidateStore, verifyAdminToken } from "../src/lib/skills/candidates.ts";
 import {
   buildCommunityBranchName,
   buildInstallCommands,
@@ -198,4 +199,25 @@ test("computeSkillHotScore and listSkills return hot ranking and featured picks"
   recordSkillEngagement("context-session-hygiene", "upvote");
   const after = (await getSkillBySlug("context-session-hygiene"))?.hotScore ?? 0;
   assert.equal(after, before + 5);
+});
+
+test("verifyAdminToken uses exact timing-safe match and loadCandidateStore reads store", async () => {
+  const prev = process.env.SKILL_MARKET_ADMIN_TOKEN;
+  process.env.SKILL_MARKET_ADMIN_TOKEN = "test-secret-admin-token-123";
+  try {
+    assert.equal(verifyAdminToken("test-secret-admin-token-123"), true);
+    assert.equal(verifyAdminToken("wrong-token"), false);
+    assert.equal(verifyAdminToken(""), false);
+    assert.equal(verifyAdminToken(null), false);
+  } finally {
+    if (prev === undefined) {
+      delete process.env.SKILL_MARKET_ADMIN_TOKEN;
+    } else {
+      process.env.SKILL_MARKET_ADMIN_TOKEN = prev;
+    }
+  }
+
+  const loaded = await loadCandidateStore();
+  assert.ok(Array.isArray(loaded.store.candidates));
+  assert.ok(typeof loaded.store.updatedAt === "string");
 });

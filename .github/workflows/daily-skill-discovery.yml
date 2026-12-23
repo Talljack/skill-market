@@ -1,0 +1,50 @@
+name: Daily Skill Discovery (DeepSeek)
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC (09:00 Asia/Shanghai)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: "Maximum new candidates to queue per run"
+        required: false
+        default: "8"
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Discover and evaluate candidate skills with DeepSeek
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_BASE_URL: ${{ vars.DEEPSEEK_BASE_URL || 'https://api.deepseek.com' }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-chat' }}
+          MAX_NEW_CANDIDATES: ${{ github.event.inputs.max_candidates || '8' }}
+        run: node scripts/discover-skills.mjs
+
+      - name: Commit new skill candidates for /admin review
+        run: |
+          if git diff --quiet data/skill-candidates.json; then
+            echo "No new candidates discovered."
+            exit 0
+          fi
+          git config user.name "skill-market-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/skill-candidates.json
+          git commit -m "chore(discovery): queue daily DeepSeek skill candidates"
+          git push
