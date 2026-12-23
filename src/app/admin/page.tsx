@@ -1,357 +1,488 @@
 "use client";
 
-import { Gift, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  KeyRound,
+  LogOut,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  X,
+} from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { CATEGORY_LABELS } from "@/components/skill-catalog";
 import { useI18n } from "@/lib/i18n/provider";
-import { cn, formatDateTime, formatUsd } from "@/lib/utils";
+import type { CandidateStatus, SkillCandidate } from "@/lib/skills/candidates";
+import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/skills/parser";
+import { cn, formatDateTime } from "@/lib/utils";
 
-interface AdminOverviewData {
-  mode: string;
-  adminEmail: string;
-  stats: {
-    totalUsers: number;
-    paidUsers: number;
-    totalRevenueCents: number;
-    totalGenerations: number;
+interface CandidatesResponse {
+  source: "github" | "local";
+  updatedAt: string;
+  counts: {
+    pending: number;
+    approved: number;
+    rejected: number;
   };
-  recentUsers: Array<{
-    id: string;
-    email: string;
-    plan: string;
-    creditBalance: number;
-    createdAt: string;
-  }>;
-  subscriptions: Array<{
-    id: string;
-    email: string;
-    plan: string;
-    status: string;
-    stripeSubscriptionId: string | null;
-    updatedAt: string;
-  }>;
-  recentOrders: Array<{
-    id: string;
-    sku: string;
-    amountCents: number;
-    status: string;
-    createdAt: string;
-  }>;
-  newsletterSubscribers: Array<{
-    id: string;
-    email: string;
-    locale: string;
-    source: string;
-    createdAt: string;
-  }>;
+  candidates: SkillCandidate[];
 }
 
-type AdminTab = "subscriptions" | "orders" | "users" | "newsletter";
+const ADMIN_TOKEN_SESSION_KEY = "skill_market_admin_token";
 
 export default function AdminPage() {
   const { locale } = useI18n();
   const isZh = locale === "zh";
-  const [data, setData] = useState<AdminOverviewData | null>(null);
-  const [tab, setTab] = useState<AdminTab>("subscriptions");
-  const [error, setError] = useState<string | null>(null);
-  const [grantMsg, setGrantMsg] = useState<string | null>(null);
 
-  const loadOverview = async () => {
-    const res = await fetch("/api/admin/overview", { cache: "no-store" });
-    if (res.status === 403) {
-      setError(
-        isZh
-          ? "无管理员权限：请在 .env.local 中将你的邮箱加入 ADMIN_EMAILS 或将 profiles.role 设为 admin。"
-          : "Forbidden: add your email to ADMIN_EMAILS or set profiles.role = 'admin'.",
-      );
-      return;
-    }
-    if (res.ok) {
-      setData(await res.json());
-    }
-  };
+  const [token, setToken] = useState("");
+  const [tokenInput, setTokenInput] = useState("");
+  const [data, setData] = useState<CandidatesResponse | null>(null);
+  const [tab, setTab] = useState<CandidateStatus>("pending");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; href?: string } | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [categoryOverrides, setCategoryOverrides] = useState<Record<string, SkillCategory>>({});
+
+  const fetchCandidates = useCallback(
+    async (adminToken: string) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch("/api/admin/candidates", {
+          headers: { Authorization: `Bearer ${adminToken}` },
+          cache: "no-store",
+        });
+        if (res.status === 401) {
+          sessionStorage.removeItem(ADMIN_TOKEN_SESSION_KEY);
+          setToken("");
+          setData(null);
+          setError(
+            isZh
+              ? "Admin Token 无效或未配置，请检查 SKILL_MARKET_ADMIN_TOKEN。"
+              : "Invalid Admin Token. Check SKILL_MARKET_ADMIN_TOKEN.",
+          );
+          return false;
+        }
+        if (!res.ok) {
+          setError(isZh ? "加载候选列表失败，请稍后重试。" : "Failed to load candidates.");
+          return false;
+        }
+        const json = (await res.json()) as CandidatesResponse;
+        setData(json);
+        setToken(adminToken);
+        sessionStorage.setItem(ADMIN_TOKEN_SESSION_KEY, adminToken);
+        return true;
+      } finally {
+        setLoading(false);
+      }
+    },
+    [isZh],
+  );
 
   useEffect(() => {
-    void loadOverview();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    try {
+      const saved = sessionStorage.getItem(ADMIN_TOKEN_SESSION_KEY);
+      if (saved) {
+        void fetchCandidates(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [fetchCandidates]);
 
-  const handleGrantCredits = async (userId: string) => {
-    setGrantMsg(null);
-    const res = await fetch("/api/admin/overview", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId, amount: 100, reason: "admin_bonus" }),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      setGrantMsg(
-        isZh
-          ? `已赠送 100 积分（新余额：${json.newBalance}）`
-          : `Granted 100 credits (new balance: ${json.newBalance})`,
-      );
-      void loadOverview();
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!tokenInput.trim()) return;
+    await fetchCandidates(tokenInput.trim());
+  };
+
+  const handleLock = () => {
+    sessionStorage.removeItem(ADMIN_TOKEN_SESSION_KEY);
+    setToken("");
+    setTokenInput("");
+    setData(null);
+    setToast(null);
+  };
+
+  const handleReview = async (candidate: SkillCandidate, action: "approve" | "reject") => {
+    if (!token) return;
+    setBusyId(candidate.id);
+    setToast(null);
+    setError(null);
+    try {
+      const chosenCategory = categoryOverrides[candidate.id] || candidate.category;
+      const res = await fetch(`/api/admin/candidates/${encodeURIComponent(candidate.id)}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action,
+          category: chosenCategory,
+          slug: candidate.slug,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        publishedSlug?: string;
+        url?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.ok) {
+        setError(json.error || (isZh ? "操作失败" : "Action failed"));
+        return;
+      }
+      if (action === "approve") {
+        setToast({
+          message: isZh
+            ? `已确认加入「${candidate.name}」，Skill 已自动提交到主分支并上线。`
+            : `Approved "${candidate.name}" and published to main.`,
+          href: json.url,
+        });
+      } else {
+        setToast({
+          message: isZh ? `已忽略「${candidate.name}」。` : `Rejected "${candidate.name}".`,
+        });
+      }
+      await fetchCandidates(token);
+    } finally {
+      setBusyId(null);
     }
   };
 
-  const tabs: Array<{ id: AdminTab; label: string }> = [
-    { id: "subscriptions", label: isZh ? "用户订阅" : "Subscriptions" },
-    { id: "orders", label: isZh ? "支付订单" : "Orders" },
-    { id: "users", label: isZh ? "全部用户" : "Users" },
-    { id: "newsletter", label: isZh ? "邮件订阅" : "Newsletter" },
+  if (!token || !data) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16 sm:px-6 sm:py-24">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[var(--accent)]">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
+                {isZh ? "Skill 候选审核台" : "Skill Candidate Review"}
+              </h1>
+              <p className="text-xs text-[var(--text-secondary)]">
+                {isZh ? "输入站长 Admin Token 解锁" : "Enter Admin Token to unlock"}
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleUnlock} className="mt-6 space-y-4">
+            <div>
+              <label
+                htmlFor="admin-token-input"
+                className="mb-1.5 block text-xs font-semibold text-[var(--text-secondary)]"
+              >
+                SKILL_MARKET_ADMIN_TOKEN
+              </label>
+              <div className="relative">
+                <KeyRound className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
+                <input
+                  id="admin-token-input"
+                  type="password"
+                  value={tokenInput}
+                  onChange={(e) => setTokenInput(e.target.value)}
+                  placeholder={isZh ? "粘贴站长密钥…" : "Paste maintainer token…"}
+                  className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pr-3 pl-9 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+
+            {error && (
+              <p className="rounded-lg bg-red-500/10 px-3 py-2 text-xs font-medium text-red-600 dark:text-red-400">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading || !tokenInput.trim()}
+              className="inline-flex h-10 w-full items-center justify-center rounded-xl bg-[var(--cta-bg)] px-4 text-sm font-semibold text-[var(--cta-text)] hover:opacity-90 disabled:opacity-50 transition-opacity"
+            >
+              {loading
+                ? isZh
+                  ? "验证中…"
+                  : "Verifying…"
+                : isZh
+                  ? "解锁审核后台"
+                  : "Unlock Console"}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  const visible = data.candidates.filter((c) => c.status === tab);
+
+  const tabs: Array<{ id: CandidateStatus; label: string; count: number }> = [
+    { id: "pending", label: isZh ? "待审核" : "Pending", count: data.counts.pending },
+    { id: "approved", label: isZh ? "已加入" : "Approved", count: data.counts.approved },
+    { id: "rejected", label: isZh ? "已忽略" : "Rejected", count: data.counts.rejected },
   ];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-[var(--accent)]" />
             <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              {isZh ? "管理后台 (Admin Console)" : "Admin Console"}
+              {isZh ? "每日 Skill 候选审核台" : "Daily Skill Candidate Review"}
             </h1>
           </div>
-          <p className="text-base text-[var(--text-secondary)]">
+          <p className="text-sm text-[var(--text-secondary)]">
             {isZh
-              ? "查看全站用户订阅、支付订单、AI 调用量，并支持一键发放补偿积分。"
-              : "Monitor active subscriptions, paid orders, users, and grant bonus credits."}
+              ? "GitHub Action + DeepSeek 每日自动发现并评分的热门开发 Skill，确认后自动提交到仓库并上线。"
+              : "Daily GitHub + DeepSeek curated developer skills. Approve to publish directly to main."}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleLock}
+          aria-label={isZh ? "退出登录" : "Lock console"}
+          title={isZh ? "退出登录" : "Lock console"}
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          <span>{isZh ? "锁定" : "Lock"}</span>
+        </button>
+      </div>
+
+      {/* KPI Strip */}
+      <div className="grid grid-cols-2 gap-3 pb-6 sm:grid-cols-4">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <p className="text-xs text-[var(--text-secondary)]">{isZh ? "待审核" : "Pending"}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-amber-500">{data.counts.pending}</p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <p className="text-xs text-[var(--text-secondary)]">{isZh ? "已加入" : "Approved"}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-emerald-500">
+            {data.counts.approved}
+          </p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <p className="text-xs text-[var(--text-secondary)]">{isZh ? "已忽略" : "Rejected"}</p>
+          <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-secondary)]">
+            {data.counts.rejected}
+          </p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <p className="text-xs text-[var(--text-secondary)]">
+            {isZh ? "最近更新" : "Last Updated"}
+          </p>
+          <p className="mt-2 truncate font-mono text-xs text-[var(--text-primary)]">
+            {formatDateTime(data.updatedAt, locale)}
           </p>
         </div>
       </div>
 
+      {toast && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
+          <span>{toast.message}</span>
+          {toast.href && (
+            <Link
+              href={toast.href}
+              className="inline-flex items-center gap-1 font-semibold underline"
+            >
+              <span>{isZh ? "查看上线页面" : "View Skill"}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
+      )}
+
       {error && (
-        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-700 dark:text-red-300">
+        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
           {error}
         </div>
       )}
 
-      {grantMsg && (
-        <div className="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
-          {grantMsg}
+      {/* Status Tabs */}
+      <div className="mb-6 flex flex-wrap items-center gap-2">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id)}
+            className={cn(
+              "inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition-colors",
+              tab === t.id
+                ? "bg-[var(--cta-bg)] text-[var(--cta-text)]"
+                : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+            )}
+          >
+            <span>{t.label}</span>
+            <span className="tabular-nums opacity-75">{t.count}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Candidate List */}
+      {visible.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-12 text-center">
+          <Sparkles className="mx-auto h-8 w-8 text-[var(--text-secondary)]" />
+          <p className="mt-3 text-sm font-semibold text-[var(--text-primary)]">
+            {tab === "pending"
+              ? isZh
+                ? "当前没有待审核的候选 Skill"
+                : "No pending skill candidates"
+              : isZh
+                ? "暂无记录"
+                : "No items in this view"}
+          </p>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            {isZh
+              ? "GitHub Action 每日 09:00 自动运行 DeepSeek 发现任务，也可以在 GitHub Actions 中手动触发。"
+              : "Daily GitHub Action queues new candidates at 01:00 UTC, or trigger workflow_dispatch manually."}
+          </p>
         </div>
-      )}
+      ) : (
+        <div className="space-y-4">
+          {visible.map((candidate) => {
+            const isBusy = busyId === candidate.id;
+            const isExpanded = expandedId === candidate.id;
+            const selectedCategory = categoryOverrides[candidate.id] || candidate.category;
 
-      {data && (
-        <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-              <p className="text-sm text-[var(--text-secondary)]">
-                {isZh ? "总用户数" : "Total users"}
-              </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                {data.stats.totalUsers}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-              <p className="text-sm text-[var(--text-secondary)]">
-                {isZh ? "付费订阅用户" : "Active subscribers"}
-              </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                {data.stats.paidUsers}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-              <p className="text-sm text-[var(--text-secondary)]">
-                {isZh ? "累计营收" : "Total revenue"}
-              </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                {formatUsd(data.stats.totalRevenueCents)}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-              <p className="text-sm text-[var(--text-secondary)]">
-                {isZh ? "AI 调用次数" : "AI generations"}
-              </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                {data.stats.totalGenerations}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8">
-            <div
-              role="tablist"
-              aria-label="Admin sections"
-              className="inline-flex overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1"
-            >
-              {tabs.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === t.id}
-                  onClick={() => setTab(t.id)}
-                  className={cn(
-                    "rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150",
-                    tab === t.id
-                      ? "bg-[var(--cta-bg)] text-[var(--cta-text)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-                  )}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <section className="mt-4 overflow-x-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-            {tab === "subscriptions" && (
-              <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">Email</th>
-                    <th className="px-4 py-3 font-medium">{isZh ? "方案" : "Plan"}</th>
-                    <th className="px-4 py-3 font-medium">{isZh ? "订阅状态" : "Status"}</th>
-                    <th className="px-4 py-3 font-medium">Stripe Sub ID</th>
-                    <th className="px-4 py-3 text-right font-medium">
-                      {isZh ? "更新时间" : "Updated"}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-hairline)]">
-                  {(data.subscriptions ?? []).length === 0 ? (
-                    <tr>
-                      <td
-                        colSpan={5}
-                        className="px-4 py-8 text-center text-[var(--text-secondary)]"
+            return (
+              <article
+                key={candidate.id}
+                className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-base font-bold text-[var(--text-primary)]">
+                        {candidate.name}
+                      </h2>
+                      <code className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
+                        {candidate.slug}
+                      </code>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                        <Sparkles className="h-3 w-3" />
+                        <span>DeepSeek {candidate.qualityScore}/100</span>
+                      </span>
+                      <a
+                        href={candidate.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       >
-                        {isZh ? "暂无付费订阅记录。" : "No active subscriptions yet."}
-                      </td>
-                    </tr>
-                  ) : (
-                    data.subscriptions.map((s) => (
-                      <tr key={s.id}>
-                        <td className="px-4 py-3 text-[var(--text-primary)]">{s.email}</td>
-                        <td className="px-4 py-3 capitalize font-medium text-[var(--text-primary)]">
-                          {s.plan}
-                        </td>
-                        <td className="px-4 py-3 capitalize text-emerald-600 dark:text-emerald-400">
-                          {s.status}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-[var(--text-secondary)]">
-                          {s.stripeSubscriptionId || "one-time"}
-                        </td>
-                        <td className="px-4 py-3 text-right text-xs text-[var(--text-secondary)] whitespace-nowrap">
-                          {formatDateTime(s.updatedAt, locale)}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            )}
+                        <Star className="h-3 w-3 text-amber-500" />
+                        <span>
+                          {candidate.repo} · {candidate.stars.toLocaleString()}
+                        </span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
 
-            {tab === "orders" && (
-              <table className="w-full min-w-[500px] text-left text-sm">
-                <thead className="bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">SKU</th>
-                    <th className="px-4 py-3 font-medium">{isZh ? "状态" : "Status"}</th>
-                    <th className="px-4 py-3 text-right font-medium">{isZh ? "金额" : "Amount"}</th>
-                    <th className="px-4 py-3 text-right font-medium">{isZh ? "时间" : "Date"}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-hairline)]">
-                  {data.recentOrders.map((o) => (
-                    <tr key={o.id}>
-                      <td className="px-4 py-3 font-mono text-xs text-[var(--text-primary)]">
-                        {o.sku}
-                      </td>
-                      <td className="px-4 py-3 capitalize text-emerald-600 dark:text-emerald-400">
-                        {o.status}
-                      </td>
-                      <td className="px-4 py-3 text-right tabular-nums text-[var(--text-primary)]">
-                        {formatUsd(o.amountCents)}
-                      </td>
-                      <td className="px-4 py-3 text-right text-xs text-[var(--text-secondary)] whitespace-nowrap">
-                        {formatDateTime(o.createdAt, locale)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+                    <p className="text-sm leading-relaxed text-[var(--text-primary)]">
+                      {isZh ? candidate.summaryZh : candidate.summaryEn}
+                    </p>
 
-            {tab === "users" && (
-              <table className="w-full min-w-[500px] text-left text-sm">
-                <thead className="bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">Email</th>
-                    <th className="px-4 py-3 font-medium">{isZh ? "版本" : "Plan"}</th>
-                    <th className="px-4 py-3 text-right font-medium">
-                      {isZh ? "积分" : "Credits"}
-                    </th>
-                    <th className="px-4 py-3 text-right font-medium">{isZh ? "操作" : "Action"}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-hairline)]">
-                  {data.recentUsers.map((u) => (
-                    <tr key={u.id}>
-                      <td className="px-4 py-3 text-[var(--text-primary)]">{u.email}</td>
-                      <td className="px-4 py-3 capitalize text-[var(--text-secondary)]">
-                        {u.plan}
-                      </td>
-                      <td className="px-4 py-3 text-right tabular-nums text-[var(--text-primary)]">
-                        {u.creditBalance}
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleGrantCredits(u.id)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] whitespace-nowrap"
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      {candidate.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
                         >
-                          <Gift className="h-3.5 w-3.5" />
-                          <span>+100</span>
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-
-            {tab === "newsletter" && (
-              <table className="w-full min-w-[500px] text-left text-sm">
-                <thead className="bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">Email</th>
-                    <th className="px-4 py-3 font-medium">{isZh ? "语言" : "Locale"}</th>
-                    <th className="px-4 py-3 font-medium">{isZh ? "来源" : "Source"}</th>
-                    <th className="px-4 py-3 text-right font-medium">
-                      {isZh ? "订阅时间" : "Subscribed"}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-hairline)]">
-                  {(data.newsletterSubscribers ?? []).length === 0 ? (
-                    <tr>
-                      <td
-                        colSpan={4}
-                        className="px-4 py-8 text-center text-[var(--text-secondary)]"
+                          #{tag}
+                        </span>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setExpandedId(isExpanded ? null : candidate.id)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
                       >
-                        {isZh ? "暂无邮件订阅用户。" : "No newsletter subscribers yet."}
-                      </td>
-                    </tr>
+                        <span>{isZh ? "预览 SKILL.md" : "Preview SKILL.md"}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Review Controls */}
+                  {candidate.status === "pending" ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        value={selectedCategory}
+                        onChange={(e) =>
+                          setCategoryOverrides((prev) => ({
+                            ...prev,
+                            [candidate.id]: e.target.value as SkillCategory,
+                          }))
+                        }
+                        aria-label={isZh ? "选择分类" : "Select category"}
+                        className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--text-primary)] outline-none"
+                      >
+                        {SKILL_CATEGORIES.map((cat) => (
+                          <option key={cat} value={cat}>
+                            {CATEGORY_LABELS[cat]?.[locale] || cat}
+                          </option>
+                        ))}
+                      </select>
+
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleReview(candidate, "approve")}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        <span>
+                          {isBusy ? (isZh ? "提交中…" : "Working…") : isZh ? "确认加入" : "Approve"}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleReview(candidate, "reject")}
+                        aria-label={isZh ? "忽略" : "Reject"}
+                        title={isZh ? "忽略" : "Reject"}
+                        className="inline-flex h-9 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:border-red-500/40 hover:text-red-500 disabled:opacity-50"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        <span>{isZh ? "忽略" : "Reject"}</span>
+                      </button>
+                    </div>
+                  ) : candidate.status === "approved" && candidate.publishedSlug ? (
+                    <Link
+                      href={`/skills/${candidate.publishedSlug}`}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+                    >
+                      <span>{isZh ? "已上线" : "Published"}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Link>
                   ) : (
-                    data.newsletterSubscribers.map((n) => (
-                      <tr key={n.id}>
-                        <td className="px-4 py-3 text-[var(--text-primary)]">{n.email}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-[var(--text-secondary)]">
-                          {n.locale}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-[var(--text-secondary)]">
-                          {n.source}
-                        </td>
-                        <td className="px-4 py-3 text-right text-xs text-[var(--text-secondary)] whitespace-nowrap">
-                          {formatDateTime(n.createdAt, locale)}
-                        </td>
-                      </tr>
-                    ))
+                    <span className="rounded-lg bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
+                      {isZh ? "已忽略" : "Rejected"}
+                    </span>
                   )}
-                </tbody>
-              </table>
-            )}
-          </section>
-        </>
+                </div>
+
+                {isExpanded && (
+                  <pre className="mt-4 max-h-72 overflow-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 font-mono text-xs leading-relaxed text-[var(--text-secondary)] whitespace-pre-wrap">
+                    {candidate.rawPreview}
+                  </pre>
+                )}
+              </article>
+            );
+          })}
+        </div>
       )}
     </div>
   );

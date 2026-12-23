@@ -145,7 +145,7 @@ export const siteConfig = {
     floatingAgentChat: false,
     apiKeys: false,
     storageUploads: false,
-    adminConsole: false,
+    adminConsole: true,
     newsletter: false,
     roiCalculator: false,
     testimonials: false,
