@@ -154,7 +154,7 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "data";
   }
   if (
-    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor|docker|ci-cd|observability|eas-workflows|k8s-manifest|helm-chart|gitops|github-actions|terraform(?!-test)/.test(
+    /vercel-cli|workers-best-practices|nextjs-on-cloudflare|durable-objects|actions-auditor|docker|ci-cd|observability|eas-workflows|k8s-manifest|helm-chart|gitops|github-actions|terraform(?!-test)|release-it/.test(
       slug,
     )
   ) {
@@ -175,14 +175,14 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "frontend-web";
   }
   if (
-    /debug(?!ging-and-error)|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling|vitest|browser-testing|vue-testing|testing-patterns|terraform-test|find-bugs/.test(
+    /debug(?!ging-and-error)|tdd|test-driven|verification|diagnosing-bugs|flow-test|benchmark|canary|build-check|workers-profiling|vitest|browser-testing|vue-testing|testing-patterns|terraform-test|find-bugs|doubt-driven/.test(
       slug,
     )
   ) {
     return "testing-qa";
   }
   if (
-    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy|code-simplification|debugging-and-error|clean-code|legacy-code|archify-pr|django-perf|python-type-safety/.test(
+    /code-review|worktree|ci-audit|code-improver|pr-improver|mp-pr|complexity-killer|karpathy|code-simplification|debugging-and-error|clean-code|legacy-code|archify-pr|django-perf|python-type-safety|refactoring/.test(
       slug,
     )
   ) {
@@ -203,7 +203,7 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "ai-agents";
   }
   if (
-    /saas-|ios-|arch|domain-modeling|domain-driven|improve-codebase|codebase-design|api-and-interface|deprecation-and-migration|api-design|microservices|openapi|nodejs-backend|fastapi|async-python|go-concurrency|rust-async|stripe-/.test(
+    /saas-|ios-|arch|domain-modeling|domain-driven|improve-codebase|codebase-design|api-and-interface|deprecation-and-migration|api-design|microservices|openapi|nodejs-backend|fastapi|async-python|go-concurrency|rust-async|stripe-|first-principles|philosophy-of-software|systems-thinking|system-design/.test(
       slug,
     )
   ) {
@@ -255,6 +255,8 @@ function inferAuthorFromSlug(slug: string): string {
       "performance-optimization",
       "spec-driven-development",
       "security-and-hardening",
+      "doubt-driven-development",
+      "constraint-driven-development",
     ].includes(slug)
   ) {
     return "addyosmani/agent-skills";
@@ -292,10 +294,17 @@ function inferAuthorFromSlug(slug: string): string {
       "designing-data-intensive-applications",
       "domain-driven-design",
       "working-effectively-with-legacy-code",
+      "a-philosophy-of-software-design",
+      "the-pragmatic-programmer",
+      "refactoring",
+      "release-it",
     ].includes(slug)
   ) {
     return "ciembor/agent-rules-books";
   }
+  if (slug === "first-principles") return "awesome-skills/first-principles-skill";
+  if (slug === "systems-thinking") return "d-wwei/systems-thinking";
+  if (slug === "system-design") return "pinchen147/system-design-skill";
   if (
     ["context-optimization", "memory-systems", "multi-agent-patterns", "tool-design"].includes(slug)
   ) {

@@ -62,6 +62,8 @@ export const siteConfig = {
     skillsPath: "skills",
     ownerHandle: "Talljack",
     featuredSlugs: [
+      "first-principles",
+      "a-philosophy-of-software-design",
       "taste-skill",
       "impeccable",
       "archify",
