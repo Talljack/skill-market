@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:04:15.333Z",
+  "updatedAt": "2026-12-24T12:32:17.435Z",
   "candidates": [
     {
       "id": "playwright-skill-my17uhgl",
@@ -237,8 +237,10 @@
         "refactoring"
       ],
       "rawPreview": "---\nname: commit-archaeologist\ndescription: >-\n  Reconstructs why code exists from local git history, including the introducing\n  commit, later changes, current authors, repeated companion files, and likely\n  intent. Use when the user asks \"why does this code exist\", \"who wrote this\n  function and why\", or to \"explain the history of this function\" before a\n  rewrite, refactor, or risky edit. Runs entirely locally.\nlicense: Apache-2.0\nmetadata:\n  author: \"Matt Van Horn\"\n  version: \"1.0.0\"\n  source: \"https://github.com/Shubhamsaboo/awesome-llm-apps\"\n---\n\n# Commit Archaeologist\n\n`git blame` names the last person to touch a line. This skill reconstructs the\nreason the line exists. It traces a fi",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-24T12:32:17.435Z",
+      "publishedSlug": "commit-archaeologist"
     },
     {
       "id": "receiving-code-review-my0dt7ui",
