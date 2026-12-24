@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:32:17.435Z",
+  "updatedAt": "2026-12-24T12:32:31.998Z",
   "candidates": [
     {
       "id": "playwright-skill-my17uhgl",
@@ -260,8 +260,10 @@
         "engineering-rigor"
       ],
       "rawPreview": "---\nname: receiving-code-review\ndescription: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation\n---\n\n# Code Review Reception\n\n## Overview\n\nCode review requires technical evaluation, not emotional performance.\n\n**Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.\n\n## The Response Pattern\n\n```\nWHEN receiving code review feedback:\n\n1. READ: Complete feedback without reacting\n2. UNDERSTAND: Restate requirement in own words (or ask)\n3. VERIFY: Check against ",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-24T12:32:31.998Z",
+      "publishedSlug": "receiving-code-review"
     },
     {
       "id": "notary-my0dt7ui",
