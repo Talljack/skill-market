@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:32:47.348Z",
+  "updatedAt": "2026-12-24T12:33:10.726Z",
   "candidates": [
     {
       "id": "playwright-skill-my17uhgl",
@@ -64,8 +64,10 @@
         "npm"
       ],
       "rawPreview": "---\nname: dependency-doctor\ndescription: >-\n  Checks requirements.txt, pyproject.toml, and package.json dependency manifests\n  for surface-level direct-dependency footguns: standard-library shadowing pins,\n  abandoned backports, unpinned dependencies, and obvious intra-manifest\n  conflicts, plus opt-in PyPI yanked releases. Use when the user asks to check a\n  manifest for dependency problems, asks why dependencies won't install or\n  whether anything is wrong with their dependencies, wants a dependency autopsy,\n  or suspects dependency manifest rot. Runs offline by default as a local tool\n  for the user's own project, not repository CI.\nlicense: Apache-2.0\ncompatibility: \"Python 3.11+. Offlin",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-24T12:33:10.726Z",
+      "publishedSlug": "dependency-doctor"
     },
     {
       "id": "accesslint-scan-my17uhgm",
