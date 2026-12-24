@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T12:32:31.998Z",
+  "updatedAt": "2026-12-24T12:32:42.164Z",
   "candidates": [
     {
       "id": "playwright-skill-my17uhgl",
@@ -304,8 +304,10 @@
         "task-decomposition"
       ],
       "rawPreview": "---\nname: advisor-orchestrator-worker\ndescription: >-\n  Use when a task is too large for one model pass, needs parallel research or\n  generation across many subtasks (like researching a dozen competitors at\n  once), or the user asks to orchestrate multiple models, split work across a\n  model team, run an advisor-worker loop, have a stronger model review the\n  plan while cheap workers execute, or says \"too big for one model\" or \"fan\n  this out\". Not for single-file edits or tasks one model handles in one pass.\nlicense: Apache-2.0\nmetadata:\n  author: \"Shubham Saboo\"\n  version: \"1.0.0\"\n  source: \"https://github.com/Shubhamsaboo/awesome-llm-apps\"\ncompatibility: >-\n  Makes network calls: workers ",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-24T12:32:42.164Z",
+      "publishedSlug": "advisor-orchestrator-worker"
     },
     {
       "id": "dispatching-parallel-agents-my0dt7ui",
