@@ -6,7 +6,9 @@ import {
   ChevronUp,
   ExternalLink,
   KeyRound,
+  Link2,
   LogOut,
+  Plus,
   ShieldCheck,
   Sparkles,
   Star,
@@ -47,6 +49,9 @@ export default function AdminPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [categoryOverrides, setCategoryOverrides] = useState<Record<string, SkillCategory>>({});
+  const [quickUrl, setQuickUrl] = useState("");
+  const [quickCategory, setQuickCategory] = useState<SkillCategory | "auto">("auto");
+  const [quickAdding, setQuickAdding] = useState(false);
 
   const fetchCandidates = useCallback(
     async (adminToken: string) => {
@@ -107,6 +112,48 @@ export default function AdminPage() {
     setTokenInput("");
     setData(null);
     setToast(null);
+  };
+
+  const handleQuickAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token || !quickUrl.trim()) return;
+    setQuickAdding(true);
+    setToast(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/quick-add", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          url: quickUrl.trim(),
+          ...(quickCategory !== "auto" ? { category: quickCategory } : {}),
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        slug?: string;
+        name?: string;
+        url?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.ok) {
+        setError(json.error || (isZh ? "一键添加失败" : "Quick add failed"));
+        return;
+      }
+      setQuickUrl("");
+      setQuickCategory("auto");
+      setToast({
+        message: isZh
+          ? `已一键上架「${json.name || json.slug}」，无需操作 GitHub，直接在线生效。`
+          : `Published "${json.name || json.slug}" directly — live now.`,
+        href: json.url,
+      });
+    } finally {
+      setQuickAdding(false);
+    }
   };
 
   const handleReview = async (candidate: SkillCandidate, action: "approve" | "reject") => {
@@ -286,6 +333,69 @@ export default function AdminPage() {
           </p>
         </div>
       </div>
+
+      {/* Quick-Add by URL (1-click publish directly without touching GitHub) */}
+      <form
+        onSubmit={handleQuickAdd}
+        className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5"
+      >
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Plus className="h-4 w-4 text-[var(--accent)]" />
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+              {isZh ? "管理员一键添加（贴链接直发）" : "Admin 1-Click Add by URL"}
+            </h2>
+          </div>
+          <span className="text-xs text-[var(--text-secondary)]">
+            {isZh
+              ? "无需打开 GitHub、无需提 PR，自动拉取 SKILL.md 并直接上线"
+              : "Fetches SKILL.md and publishes straight to the live catalog"}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-2.5 sm:flex-row">
+          <div className="relative flex-1">
+            <Link2 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
+            <input
+              type="url"
+              required
+              value={quickUrl}
+              onChange={(e) => setQuickUrl(e.target.value)}
+              placeholder={
+                isZh
+                  ? "粘贴 GitHub 仓库 / 目录 / SKILL.md 链接…"
+                  : "Paste GitHub repo, directory, or SKILL.md URL…"
+              }
+              className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pr-3 pl-9 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+            />
+          </div>
+
+          <select
+            value={quickCategory}
+            onChange={(e) => setQuickCategory(e.target.value as SkillCategory | "auto")}
+            aria-label={isZh ? "选择分类" : "Select category"}
+            className="h-10 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-primary)] outline-none"
+          >
+            <option value="auto">{isZh ? "分类：自动识别" : "Category: Auto"}</option>
+            {SKILL_CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {CATEGORY_LABELS[cat]?.[locale] || cat}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="submit"
+            disabled={quickAdding || !quickUrl.trim()}
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--cta-bg)] px-4 text-xs font-semibold text-[var(--cta-text)] hover:opacity-90 disabled:opacity-50 transition-opacity"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>
+              {quickAdding ? (isZh ? "上架中…" : "Publishing…") : isZh ? "一键添加" : "Add Now"}
+            </span>
+          </button>
+        </div>
+      </form>
 
       {toast && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
