@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2026-12-23T17:03:27.738Z",
+  "updatedAt": "2026-12-24T07:04:15.333Z",
   "candidates": [
+    {
+      "id": "playwright-skill-my17uhgl",
+      "slug": "playwright-skill",
+      "name": "playwright-skill",
+      "repo": "sickn33/agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54764,
+      "sourceUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/plugins/aasb-aas-accessibility-inclusive-ux/skills/playwright-skill/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 86,
+      "summaryZh": "使用本地 Node 执行器编写和运行限定范围的 Playwright 浏览器自动化、响应式检查、截图和登录流程测试，适合端到端测试与页面验证。",
+      "summaryEn": "Writes and runs scoped Playwright browser automation, responsive checks, screenshots, and login-flow tests with a local Node executor.",
+      "tags": [
+        "playwright",
+        "e2e-testing",
+        "browser-automation",
+        "screenshots"
+      ],
+      "rawPreview": "---\nname: playwright-skill\ndescription: Write and run scoped Playwright browser automation, responsive checks, screenshots and login-flow tests with a local Node executor.\nlicense: MIT\nmetadata:\n  aas-risk: critical\n  aas-source: community\n  aas-date-added: '2026-02-27'\n  aas-plugin: '{\"setup\":{\"docs\":\"SKILL.md\",\"summary\":\"Run `npm run setup` in the skill directory before first use to install Playwright and Chromium.\",\"type\":\"manual\"}}'\n  aas-license-source: https://github.com/lackeyjb/playwright-skill/blob/bb7e920d376022958214e349ef25498a2644e189/LICENSE\n  aas-license-attribution: Adapted for AAS from lackeyjb/playwright-skill (skills/playwright-skill/SKILL.md).\n---\n\n**IMPORTANT - Path Reso",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "accesslint-audit-my17uhgm",
+      "slug": "accesslint-audit",
+      "name": "accesslint-audit",
+      "repo": "sickn33/agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54764,
+      "sourceUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/plugins/aasb-aas-accessibility-inclusive-ux/skills/accesslint-audit/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 85,
+      "summaryZh": "查找并修复 WCAG 2.2 无障碍问题，提供报告和修复两种模式，优先使用 CDP 实时 DOM 审计，回退到浏览器 MCP 或 HTML 字符串审计。",
+      "summaryEn": "Finds and fixes WCAG 2.2 accessibility issues in report or fix mode, preferring live-DOM CDP auditing with browser-MCP fallback.",
+      "tags": [
+        "accessibility",
+        "wcag",
+        "audit",
+        "cdp"
+      ],
+      "rawPreview": "---\nname: accesslint-audit\ndescription: Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codebase or page, produce a prioritized written report, no edits) and fix (audit→edit→verify loop on a target). Prefers direct-CDP live-DOM auditing; falls back to a browser-MCP composition or HTML-string audits.\nlicense: MIT\nmetadata:\n  aas-risk: safe\n  aas-source: https://github.com/AccessLint/skills\n  aas-date-added: '2026-06-02'\n  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md\n  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284bcaf6c22b54",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "dependency-doctor-my17uhgm",
+      "slug": "dependency-doctor",
+      "name": "dependency-doctor",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149188,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/dependency-doctor/SKILL.md",
+      "category": "data",
+      "qualityScore": 84,
+      "summaryZh": "检查 requirements.txt、pyproject.toml 和 package.json 中的直接依赖隐患，如标准库遮蔽、废弃回移包、未固定版本和清单内冲突，默认离线运行。",
+      "summaryEn": "Audits dependency manifests for stdlib shadowing, abandoned backports, unpinned deps, and intra-manifest conflicts, offline by default.",
+      "tags": [
+        "dependencies",
+        "manifest-audit",
+        "python",
+        "npm"
+      ],
+      "rawPreview": "---\nname: dependency-doctor\ndescription: >-\n  Checks requirements.txt, pyproject.toml, and package.json dependency manifests\n  for surface-level direct-dependency footguns: standard-library shadowing pins,\n  abandoned backports, unpinned dependencies, and obvious intra-manifest\n  conflicts, plus opt-in PyPI yanked releases. Use when the user asks to check a\n  manifest for dependency problems, asks why dependencies won't install or\n  whether anything is wrong with their dependencies, wants a dependency autopsy,\n  or suspects dependency manifest rot. Runs offline by default as a local tool\n  for the user's own project, not repository CI.\nlicense: Apache-2.0\ncompatibility: \"Python 3.11+. Offlin",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "accesslint-scan-my17uhgm",
+      "slug": "accesslint-scan",
+      "name": "accesslint-scan",
+      "repo": "sickn33/agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54764,
+      "sourceUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/plugins/aasb-aas-accessibility-inclusive-ux/skills/accesslint-scan/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 83,
+      "summaryZh": "审计实时页面的无障碍问题，精确定位每个 WCAG 违规并返回基于选择器的修复工作清单，不直接编辑代码，适合作为修复前的诊断步骤。",
+      "summaryEn": "Audits live pages for accessibility issues, locating each WCAG violation and returning a selector-grounded fix worklist without editing.",
+      "tags": [
+        "accessibility",
+        "audit",
+        "wcag",
+        "selector"
+      ],
+      "rawPreview": "---\nname: accesslint-scan\ndescription: Audit a live page for accessibility issues, locate each WCAG violation precisely, and return a selector-grounded fix worklist without editing.\nlicense: MIT\nmetadata:\n  aas-risk: critical\n  aas-source: https://github.com/AccessLint/skills\n  aas-date-added: '2026-06-02'\n  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md\n  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/plugins/accesslint/skills/scan/SKILL.md. The README declares MIT. No separate license file was present in that r",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "finishing-a-development-branch-my17uhgm",
+      "slug": "finishing-a-development-branch",
+      "name": "finishing-a-development-branch",
+      "repo": "obra/superpowers",
+      "repoUrl": "https://github.com/obra/superpowers",
+      "stars": 343019,
+      "sourceUrl": "https://raw.githubusercontent.com/obra/superpowers/main/skills/finishing-a-development-branch/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 82,
+      "summaryZh": "实现完成且测试通过后，指导如何安全整合分支：验证测试、检测环境、呈现选项、执行选择并清理，特别强调不删除未提交文件，避免数据丢失。",
+      "summaryEn": "Guides safe branch integration after tests pass: verify, detect environment, present options, execute, and clean up without deleting uncommitted files.",
+      "tags": [
+        "git-workflow",
+        "branch-integration",
+        "cleanup",
+        "safety"
+      ],
+      "rawPreview": "---\nname: finishing-a-development-branch\ndescription: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work\n---\n\n# Finishing a Development Branch\n\n## Overview\n\n**Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.\n\n**Announce at start:** \"I'm using the finishing-a-development-branch skill to complete this work.\"\n\n## Never-committed files are not yours to delete\n\nA file in a worktree that was never committed (anything `git status\n--porcelain` lists) exists nowhere else: not on any branch, not in git\nhistory, not recoverable. Do not delete it yourself, by any route: no\n`rm`, no `git clean`, no `git s",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "accesslint-diff-my17uhgm",
+      "slug": "accesslint-diff",
+      "name": "accesslint-diff",
+      "repo": "sickn33/agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54764,
+      "sourceUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/plugins/aasb-aas-accessibility-inclusive-ux/skills/accesslint-diff/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 82,
+      "summaryZh": "将实时页面的无障碍违规与基线做差异对比，默认比较未提交更改或指定分支，只报告新增、已修复和既有违规数量，适合 CI 增量检查。",
+      "summaryEn": "Diffs live-page accessibility violations against a baseline, reporting only new, fixed, and pre-existing counts for incremental CI checks.",
+      "tags": [
+        "accessibility",
+        "diff",
+        "ci",
+        "wcag"
+      ],
+      "rawPreview": "---\nname: accesslint-diff\ndescription: Diff a live page's accessibility violations against a baseline — by default compares uncommitted changes (stash-based), or pass --branch [name] to diff against a branch. Reports only new violations introduced, violations fixed, and pre-existing count. Use `scan` for a full audit with no diffing.\nlicense: MIT\nmetadata:\n  aas-risk: safe\n  aas-source: https://github.com/AccessLint/skills\n  aas-date-added: '2026-06-02'\n  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md\n  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "aeon-my17uhgm",
+      "slug": "aeon",
+      "name": "aeon",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "repoUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars": 61564,
+      "sourceUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/aeon/SKILL.md",
+      "category": "data",
+      "qualityScore": 81,
+      "summaryZh": "面向时间序列机器学习任务，覆盖分类、回归、聚类、预测、异常检测和分割，提供 scikit-learn 兼容 API，适合处理时序数据的开发者。",
+      "summaryEn": "Time series ML toolkit covering classification, regression, clustering, forecasting, anomaly detection, and segmentation with scikit-learn APIs.",
+      "tags": [
+        "time-series",
+        "machine-learning",
+        "forecasting",
+        "anomaly-detection"
+      ],
+      "rawPreview": "---\nname: aeon\ndescription: This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly detection, segmentation, and similarity search. Use when working with temporal data, sequential patterns, or time-indexed observations requiring specialized algorithms beyond standard ML approaches. Particularly suited for univariate and multivariate time series analysis with scikit-learn compatible APIs.\nlicense: BSD-3-Clause license\nallowed-tools: Read Write Edit Bash\ncompatibility: Requires Python 3.11-3.14 and aeon 1.6.0. Optional stumpy for matrix profiles, TensorFlow for deep learning. Network needed only for installation an",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
+    {
+      "id": "screen-reader-testing-my17uhgm",
+      "slug": "screen-reader-testing",
+      "name": "screen-reader-testing",
+      "repo": "sickn33/agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54764,
+      "sourceUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/plugins/aasb-aas-accessibility-inclusive-ux/skills/screen-reader-testing/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 81,
+      "summaryZh": "使用屏幕阅读器（包括 Safari 上的 VoiceOver）测试网页表单和公告，检查导航、ARIA 和动态反馈，适合验证辅助技术兼容性。",
+      "summaryEn": "Tests web forms and announcements with screen readers including VoiceOver on Safari, checking navigation, ARIA, and dynamic feedback.",
+      "tags": [
+        "screen-reader",
+        "accessibility",
+        "voiceover",
+        "aria"
+      ],
+      "rawPreview": "---\nname: screen-reader-testing\ndescription: Test web forms and announcements with screen readers, including VoiceOver on Safari. Check navigation, ARIA and dynamic feedback.\nlicense: MIT\nmetadata:\n  aas-risk: safe\n  aas-source: community\n  aas-date-added: '2026-02-27'\n  aas-license-source: https://github.com/rmyndharis/antigravity-skills/blob/a5dc5cf1a5f148e40374cef5d47e7c3b5575fdcf/LICENSE\n  aas-license-attribution: Adapted for AAS from rmyndharis/antigravity-skills (skills/screen-reader-testing/SKILL.md). The bundled MIT notice includes the updated upstream credits.\n---\n\n# Screen Reader Testing\n\nPractical guide to testing web applications with screen readers for comprehensive accessibilit",
+      "status": "pending",
+      "discoveredAt": "2026-12-24T07:04:15.333Z"
+    },
     {
       "id": "accessibility-engineering-my0dt7ui",
       "slug": "accessibility-engineering",
