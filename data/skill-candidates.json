@@ -1,6 +1,177 @@
 {
-  "updatedAt": "2026-12-24T12:33:10.726Z",
+  "updatedAt": "2026-12-25T07:26:04.833Z",
   "candidates": [
+    {
+      "id": "parallel-feature-development-my2o2ejl",
+      "slug": "parallel-feature-development",
+      "name": "parallel-feature-development",
+      "repo": "wshobson/agents",
+      "repoUrl": "https://github.com/wshobson/agents",
+      "stars": 44101,
+      "sourceUrl": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/agent-teams/skills/parallel-feature-development/SKILL.md",
+      "category": "architecture",
+      "qualityScore": 85,
+      "summaryZh": "协调多代理并行开发大型功能，通过文件所有权、冲突避免规则和接口契约设计，支持垂直切片或水平分层实现。",
+      "summaryEn": "Coordinates parallel feature development with file ownership, conflict avoidance, and interface contracts for multi-agent implementation.",
+      "tags": [
+        "parallel-development",
+        "multi-agent",
+        "architecture",
+        "interface-contracts"
+      ],
+      "rawPreview": "---\nname: parallel-feature-development\ndescription: Coordinate parallel feature development with file ownership strategies, conflict avoidance rules, and integration patterns for multi-agent implementation. Use this skill when decomposing a large feature into independent work streams, when two or more agents need to implement different layers of the same system simultaneously, when establishing file ownership to prevent merge conflicts in a shared codebase, when designing interface contracts so parallel implementers can build against each other's APIs before they are ready, or when deciding whether to use vertical slices versus horizontal layers for a full-stack feature.\nversion: 1.0.2\n---\n\n",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "wcag-audit-patterns-my2o2ejl",
+      "slug": "wcag-audit-patterns",
+      "name": "wcag-audit-patterns",
+      "repo": "wshobson/agents",
+      "repoUrl": "https://github.com/wshobson/agents",
+      "stars": 44101,
+      "sourceUrl": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+      "category": "frontend-web",
+      "qualityScore": 84,
+      "summaryZh": "提供 WCAG 2.2 可访问性审计模式，结合自动化测试、人工验证和修复指导，覆盖合规等级、组件模式和常见违规。",
+      "summaryEn": "Conducts WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance for compliant web components.",
+      "tags": [
+        "wcag",
+        "accessibility-audit",
+        "compliance",
+        "frontend"
+      ],
+      "rawPreview": "---\nname: wcag-audit-patterns\ndescription: Conduct WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance. Use when auditing websites for accessibility, fixing WCAG violations, or implementing accessible design patterns.\n---\n\n# WCAG Audit Patterns\n\nComprehensive guide to auditing web content against WCAG 2.2 guidelines with actionable remediation strategies.\n\n## When to Use This Skill\n\n- Conducting accessibility audits\n- Fixing WCAG violations\n- Implementing accessible components\n- Preparing for accessibility lawsuits\n- Meeting ADA/Section 508 requirements\n- Achieving VPAT compliance\n\n## Core Concepts\n\n### 1. WCAG Conformance Levels\n\n| Level   | D",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "alphagenome-my2o2ejl",
+      "slug": "alphagenome",
+      "name": "alphagenome",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "repoUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars": 61675,
+      "sourceUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/alphagenome/SKILL.md",
+      "category": "data",
+      "qualityScore": 83,
+      "summaryZh": "查询 AlphaGenome Atlas 中 GRCh38 单核苷酸变异的效应评分和 SHAP 归因，支持按需变异评分、窗口扫描和调控机制解释。",
+      "summaryEn": "Looks up AlphaGenome Atlas variant effects with AVI scores and SHAP attributions, and scores variants or windows on demand for regulatory interpretation.",
+      "tags": [
+        "genomics",
+        "variant-effect",
+        "alphagenome"
+      ],
+      "rawPreview": "---\nname: alphagenome\ndescription: \"Looks up precomputed AlphaGenome Atlas effects for any GRCh38 single-nucleotide variant (AVI score with Phred and 18 SHAP feature attributions, plus raw and quantile scores for RNA-seq, DNase, ATAC, ChIP-TF, ChIP-histone, CAGE, PRO-cap, splicing, polyadenylation and contact-map tracks), scores variants or scans windows on demand with the AlphaGenome model for human and mouse (variant scoring, in silico mutagenesis, REF-versus-ALT track prediction), and builds Atlas website deep links. Use when the user mentions AlphaGenome, AlphaGenome Atlas, AVI or AlphaGenome Variant Impact, DeepMind variant effect prediction, or wants to prioritise or mechanistically in",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "parallel-debugging-my2o2ejl",
+      "slug": "parallel-debugging",
+      "name": "parallel-debugging",
+      "repo": "wshobson/agents",
+      "repoUrl": "https://github.com/wshobson/agents",
+      "stars": 44101,
+      "sourceUrl": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/agent-teams/skills/parallel-debugging/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 83,
+      "summaryZh": "使用竞争假设分析法和并行调查来调试复杂缺陷，系统收集证据并仲裁根因，避免确认偏误。",
+      "summaryEn": "Debugs complex issues using competing hypotheses, parallel investigation, evidence collection, and root cause arbitration to avoid confirmation bias.",
+      "tags": [
+        "debugging",
+        "root-cause-analysis",
+        "parallel-agents"
+      ],
+      "rawPreview": "---\nname: parallel-debugging\ndescription: Debug complex issues using competing hypotheses with parallel investigation, evidence collection, and root cause arbitration. Use this skill when debugging bugs with multiple potential causes, performing root cause analysis, or organizing parallel investigation workflows.\nversion: 1.0.2\n---\n\n# Parallel Debugging\n\nFramework for debugging complex issues using the Analysis of Competing Hypotheses (ACH) methodology with parallel agent investigation.\n\n## When to Use This Skill\n\n- Bug has multiple plausible root causes\n- Initial debugging attempts haven't identified the issue\n- Issue spans multiple modules or components\n- Need systematic root cause analysi",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "13c-metabolic-flux-my2o2ejl",
+      "slug": "13c-metabolic-flux",
+      "name": "13c-metabolic-flux",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "repoUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars": 61675,
+      "sourceUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/13c-metabolic-flux/SKILL.md",
+      "category": "data",
+      "qualityScore": 82,
+      "summaryZh": "基于稳态碳-13 同位素示踪数据估计细胞内代谢通量，使用经验证的原子映射、mfapy 模拟和约束多起点拟合，并区分实测推断与通量平衡分析。",
+      "summaryEn": "Estimates intracellular metabolic fluxes from steady-state 13C tracing using validated atom maps, mfapy simulation, and constrained multistart fitting.",
+      "tags": [
+        "metabolic-flux",
+        "13c-mfa",
+        "scientific-computing"
+      ],
+      "rawPreview": "---\nname: 13c-metabolic-flux\ndescription: Estimates intracellular metabolic fluxes from steady-state carbon-13 isotope-tracing measurements using validated atom maps, mfapy isotope simulation, constrained multistart fitting, and flux-profile diagnostics. Use for 13C-MFA, carbon tracing, mass isotopomer distributions (MDVs/MIDs), positional isotopomers, parallel tracer experiments, and determining whether labeling data constrain a pathway flux. Distinguishes measured-label inference from COBRA flux balance analysis and flags experiments requiring nonstationary MFA.\nlicense: MIT\ncompatibility: Python 3.12 with uv and Git for installation. Tested with mfapy 0.6.3 at a10433af16682386548b360297e2",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "multi-reviewer-patterns-my2o2ejl",
+      "slug": "multi-reviewer-patterns",
+      "name": "multi-reviewer-patterns",
+      "repo": "wshobson/agents",
+      "repoUrl": "https://github.com/wshobson/agents",
+      "stars": 44101,
+      "sourceUrl": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 82,
+      "summaryZh": "协调多维度并行代码评审，提供发现去重、严重级别校准和汇总报告模式，适合组织多评审者协作。",
+      "summaryEn": "Coordinates parallel code reviews across quality dimensions with finding deduplication, severity calibration, and consolidated reporting.",
+      "tags": [
+        "code-review",
+        "multi-agent",
+        "severity-calibration"
+      ],
+      "rawPreview": "---\nname: multi-reviewer-patterns\ndescription: Coordinate parallel code reviews across multiple quality dimensions with finding deduplication, severity calibration, and consolidated reporting. Use this skill when organizing multi-reviewer code reviews, calibrating finding severity, or consolidating review results.\nversion: 1.0.2\n---\n\n# Multi-Reviewer Patterns\n\nPatterns for coordinating parallel code reviews across multiple quality dimensions, deduplicating findings, calibrating severity, and producing consolidated reports.\n\n## When to Use This Skill\n\n- Organizing a multi-dimensional code review\n- Deciding which review dimensions to assign\n- Deduplicating findings from multiple reviewers\n- Ca",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "fixing-accessibility-my2o2ejl",
+      "slug": "fixing-accessibility",
+      "name": "fixing-accessibility",
+      "repo": "sickn33/agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54971,
+      "sourceUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/plugins/aasb-aas-accessibility-inclusive-ux/skills/fixing-accessibility/SKILL.md",
+      "category": "frontend-web",
+      "qualityScore": 81,
+      "summaryZh": "审计并修复 HTML 可访问性问题，包括 ARIA 标签、键盘导航、焦点管理、颜色对比度和表单错误，适用于交互控件和 WCAG 合规检查。",
+      "summaryEn": "Audits and fixes HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors for WCAG compliance.",
+      "tags": [
+        "accessibility",
+        "wcag",
+        "aria",
+        "frontend"
+      ],
+      "rawPreview": "---\nname: fixing-accessibility\ndescription: Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.\nlicense: MIT\nmetadata:\n  aas-risk: critical\n  aas-source: https://github.com/ibelick/ui-skills/tree/main/skills/fixing-accessibility\n  aas-source-repo: ibelick/ui-skills\n  aas-source-type: community\n  aas-date-added: '2026-07-01'\n  aas-license-source: https://github.com/ibelick/ui-skills/blob/main/LICENSE\n---\n\n# fixing-accessibility\n## When to Use\n\nUse this skill to audit and fix HTML accessibility issues including ARIA labels, keybo",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
+    {
+      "id": "archify-review-my2o2ejl",
+      "slug": "archify-review",
+      "name": "archify-review",
+      "repo": "tt-a1i/archify",
+      "repoUrl": "https://github.com/tt-a1i/archify",
+      "stars": 113962,
+      "sourceUrl": "https://raw.githubusercontent.com/tt-a1i/archify/main/.agents/skills/archify-review/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 80,
+      "summaryZh": "从价值、成本和影响三个维度评审 Issue、PR 和代码，帮助维护者做出有证据支撑的取舍决策，避免过度设计。",
+      "summaryEn": "Reviews issues, PRs, and code through value, cost, and impact to support evidence-based maintenance decisions and proportional solutions.",
+      "tags": [
+        "code-review",
+        "issue-triage",
+        "maintainability"
+      ],
+      "rawPreview": "---\nname: archify-review\ndescription: Review Archify issues, PRs, or code through value, cost, and impact to support evidence-based maintenance decisions. Use for issue triage, change reviews, and code quality assessments.\nmetadata:\n  internal: true\n---\n\n# Archify Review\n\nJudge whether a problem is worth addressing and an approach is worth maintaining over time.\n\n- **Value**: Identify the real problem, who benefits, how often it occurs, its consequences, and whether it is worth addressing now.\n- **Cost**: Consider implementation and verification effort, along with the future cost of understanding, changing, and maintaining the code. Prefer existing capabilities and keep the solution proporti",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T07:26:04.833Z"
+    },
     {
       "id": "playwright-skill-my17uhgl",
       "slug": "playwright-skill",
