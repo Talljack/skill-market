@@ -221,3 +221,16 @@ test("verifyAdminToken uses exact timing-safe match and loadCandidateStore reads
   assert.ok(Array.isArray(loaded.store.candidates));
   assert.ok(typeof loaded.store.updatedAt === "string");
 });
+
+test("extractMarkdownHeadings strips inline markdown and deduplicates repeated heading IDs", async () => {
+  const { extractMarkdownHeadings } = await import("../src/lib/skills/parser.ts");
+  const headings = extractMarkdownHeadings(
+    "## **Quick Start**\n### `npx` Example\n### `npx` Example\n## [Links](https://example.com)",
+  );
+  assert.deepEqual(headings, [
+    { id: "quick-start", text: "Quick Start", level: 2 },
+    { id: "npx-example", text: "npx Example", level: 3 },
+    { id: "npx-example-2", text: "npx Example", level: 3 },
+    { id: "links", text: "Links", level: 2 },
+  ]);
+});

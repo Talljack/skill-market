@@ -53,6 +53,22 @@ export function getMissingBodySections(body: string): string[] {
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
+export const CATEGORY_LABELS: Record<SkillCategory | "all", { zh: string; en: string }> = {
+  all: { zh: "全部", en: "All" },
+  "design-ui": { zh: "设计美学与 UI", en: "Design & UI/UX" },
+  "frontend-web": { zh: "前端性能与动效", en: "Frontend & Motion" },
+  "ai-agents": { zh: "AI Agents 与评审", en: "AI Agents" },
+  "testing-qa": { zh: "调试与测试 QA", en: "Debugging & QA" },
+  "code-review": { zh: "代码审查与重构", en: "Code Review" },
+  architecture: { zh: "系统架构与全栈", en: "Architecture" },
+  "cloud-devops": { zh: "云原生与部署", en: "Cloud & DevOps" },
+  data: { zh: "数据库与分析", en: "Data & Analytics" },
+  security: { zh: "安全与自动化", en: "Security" },
+  "growth-seo": { zh: "增长与 SEO", en: "Growth & SEO" },
+  "writing-content": { zh: "写作与内容传播", en: "Writing & Content" },
+  workflow: { zh: "规划与工作流", en: "Workflow" },
+};
+
 export interface SkillHeading {
   id: string;
   text: string;
@@ -420,8 +436,19 @@ function parseListValue(raw: string | undefined): string[] {
     .filter(Boolean);
 }
 
+export function slugifyHeading(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`~]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export function extractMarkdownHeadings(body: string): SkillHeading[] {
   const headings: SkillHeading[] = [];
+  const seen = new Map<string, number>();
   let inCodeBlock = false;
   for (const line of body.replace(/\r\n/g, "\n").split("\n")) {
     if (line.trim().startsWith("```")) {
@@ -429,15 +456,21 @@ export function extractMarkdownHeadings(body: string): SkillHeading[] {
       continue;
     }
     if (inCodeBlock) continue;
-    const match = line.match(/^(#{2,3})\s+(.+)$/);
+    const match = line.match(/^(#{1,4})\s+(.+)$/);
     if (!match) continue;
-    const text = match[2].trim();
-    const id = text
-      .toLowerCase()
-      .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
-      .replace(/^-|-$/g, "");
-    if (id) {
-      headings.push({ id, text, level: match[1].length });
+    const level = match[1].length;
+    const rawText = match[2].trim();
+    const baseId = slugifyHeading(rawText);
+    if (!baseId) continue;
+    const count = (seen.get(baseId) ?? 0) + 1;
+    seen.set(baseId, count);
+    const id = count === 1 ? baseId : `${baseId}-${count}`;
+    if (level === 2 || level === 3) {
+      const cleanText = rawText
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/[*_`]/g, "")
+        .trim();
+      headings.push({ id, text: cleanText || rawText, level });
     }
   }
   return headings;

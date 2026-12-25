@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function SkillsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; view?: string }>;
+  searchParams: Promise<{ category?: string; view?: string; q?: string }>;
 }) {
   const [initialData, params, cookieStore] = await Promise.all([
     listSkills(),
@@ -28,15 +28,13 @@ export default async function SkillsPage({
 
   const initialCategory = params.category?.trim() || "all";
   const initialView = params.view === "hot" || params.view === "recommended" ? params.view : "all";
+  const initialQuery = params.q?.trim() || "";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            {isZh ? "开源 Skill 目录" : "Agent Skill Registry"}
-          </p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             {isZh ? "Skill 市场" : "Skills Directory"}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
@@ -59,6 +57,7 @@ export default async function SkillsPage({
         initialData={initialData}
         initialCategory={initialCategory}
         initialView={initialView}
+        initialQuery={initialQuery}
       />
     </div>
   );
