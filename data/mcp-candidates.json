@@ -1,4 +1,131 @@
 {
-  "updatedAt": "2026-12-26T00:18:00.000Z",
-  "candidates": []
+  "updatedAt": "2026-12-25T16:23:47.238Z",
+  "candidates": [
+    {
+      "id": "mcp-github-mcp-server-my379wdi",
+      "slug": "github-mcp-server",
+      "name": "github-mcp-server",
+      "repo": "github/github-mcp-server",
+      "repoUrl": "https://github.com/github/github-mcp-server",
+      "stars": 35540,
+      "transport": "stdio",
+      "installCmd": "npx -y @github/github-mcp-server",
+      "qualityScore": 95,
+      "summaryZh": "GitHub 官方 MCP 服务器，让 AI Agent 直接连接 GitHub 平台，读取仓库和代码、管理 Issue 和 PR、分析 CI/CD 工作流，实现自然语言交互的仓库管理和自动化。",
+      "summaryEn": "Official GitHub MCP server connecting AI agents to GitHub for repository management, issue/PR automation, CI/CD intelligence, and code analysis.",
+      "tags": [
+        "github",
+        "mcp",
+        "devops",
+        "code-analysis"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:47.238Z"
+    },
+    {
+      "id": "mcp-chrome-devtools-mcp-my379wdi",
+      "slug": "chrome-devtools-mcp",
+      "name": "chrome-devtools-mcp",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "repoUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "stars": 64701,
+      "transport": "stdio",
+      "installCmd": "npx -y chrome-devtools-mcp",
+      "qualityScore": 92,
+      "summaryZh": "Chrome DevTools MCP 让编码 Agent 控制和检查实时 Chrome 浏览器，提供性能分析、网络调试、截图和控制台检查，是浏览器自动化和调试的实用工具。",
+      "summaryEn": "MCP server letting coding agents control and inspect live Chrome browsers for performance analysis, network debugging, screenshots, and console inspection.",
+      "tags": [
+        "browser",
+        "chrome-devtools",
+        "debugging",
+        "mcp"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:47.238Z"
+    },
+    {
+      "id": "mcp-context7-my379wdi",
+      "slug": "context7",
+      "name": "context7",
+      "repo": "upstash/context7",
+      "repoUrl": "https://github.com/upstash/context7",
+      "stars": 66950,
+      "transport": "http",
+      "installCmd": "npx -y @upstash/context7-mcp",
+      "qualityScore": 90,
+      "summaryZh": "Context7 为 AI Agent 提供最新、准确的文档上下文，解决 LLM 知识过时问题，支持 MCP 协议，可直接接入 Claude、ChatGPT 等工具提升编码准确性。",
+      "summaryEn": "Provides up-to-date documentation context for AI agents via MCP, solving stale LLM knowledge and improving coding accuracy.",
+      "tags": [
+        "docs",
+        "mcp",
+        "llm",
+        "vibe-coding"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:47.238Z"
+    },
+    {
+      "id": "mcp-n8n-my379wdi",
+      "slug": "n8n",
+      "name": "n8n",
+      "repo": "n8n-io/n8n",
+      "repoUrl": "https://github.com/n8n-io/n8n",
+      "stars": 215514,
+      "transport": "http",
+      "installCmd": "npx n8n",
+      "qualityScore": 88,
+      "summaryZh": "n8n 是开源工作流自动化平台，内置 AI 能力，支持 1500+ 集成，可自托管或云端部署，让 AI Agent 通过可视化画布和自定义代码编排复杂自动化流程。",
+      "summaryEn": "Open-source workflow automation platform with native AI capabilities, 1500+ integrations, and self-hosted or cloud deployment for building AI agents.",
+      "tags": [
+        "automation",
+        "workflow",
+        "ai-agents",
+        "integrations"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:47.238Z"
+    },
+    {
+      "id": "mcp-codebase-memory-mcp-my379wdi",
+      "slug": "codebase-memory-mcp",
+      "name": "codebase-memory-mcp",
+      "repo": "DeusData/codebase-memory-mcp",
+      "repoUrl": "https://github.com/DeusData/codebase-memory-mcp",
+      "stars": 50372,
+      "transport": "stdio",
+      "installCmd": "npx -y codebase-memory-mcp",
+      "qualityScore": 87,
+      "summaryZh": "codebase-memory-mcp 为 AI Agent 提供本地代码智能，将代码、文档和基础设施连接成持久图谱，支持 165 种语言和 17 个 MCP 工具，增强代码理解与测试选择。",
+      "summaryEn": "Local code intelligence MCP server connecting code, docs, and infrastructure in a persistent graph with 165 languages and 17 tools for AI agents.",
+      "tags": [
+        "code-intelligence",
+        "mcp",
+        "ast",
+        "code-analysis"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:47.238Z"
+    },
+    {
+      "id": "mcp-scrapling-my379wdi",
+      "slug": "scrapling",
+      "name": "Scrapling",
+      "repo": "D4Vinci/Scrapling",
+      "repoUrl": "https://github.com/D4Vinci/Scrapling",
+      "stars": 110539,
+      "transport": "stdio",
+      "installCmd": "pip install scrapling",
+      "qualityScore": 85,
+      "summaryZh": "Scrapling 是高性能网页抓取框架，支持从单次请求到大规模爬取，提供 MCP 接口让 AI Agent 轻松获取和解析网页数据，适合自动化数据采集场景。",
+      "summaryEn": "High-performance web scraping framework with MCP support, enabling AI agents to fetch and parse web data from single requests to full-scale crawls.",
+      "tags": [
+        "web-scraping",
+        "crawler",
+        "automation",
+        "mcp"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:47.238Z"
+    }
+  ]
 }

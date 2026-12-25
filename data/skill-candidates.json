@@ -1,6 +1,95 @@
 {
-  "updatedAt": "2026-12-25T07:26:04.833Z",
+  "updatedAt": "2026-12-25T16:23:36.285Z",
   "candidates": [
+    {
+      "id": "arabic-text-doctor-my379nx9",
+      "slug": "arabic-text-doctor",
+      "name": "arabic-text-doctor",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149347,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/arabic-text-doctor/SKILL.md",
+      "category": "writing-content",
+      "qualityScore": 82,
+      "summaryZh": "针对阿拉伯语文本的本地离线清洗工具，可修复 PDF 复制产生的表现形字符、波斯字母混淆、零宽与双向控制符、数字混用及标点间距等问题，适合 RTL 文档与 LLM 输出规范化。",
+      "summaryEn": "Offline Arabic text cleaner that fixes presentation forms, bidi controls, digit mixing, and punctuation spacing in Markdown and HTML.",
+      "tags": [
+        "arabic",
+        "text-normalization",
+        "rtl",
+        "i18n",
+        "offline"
+      ],
+      "rawPreview": "---\nname: arabic-text-doctor\ndescription: >-\n  Checks and cleans Arabic text in Markdown, plain text, README and HTML files.\n  Finds presentation-form characters copied from PDFs, Persian letters that\n  look like Arabic ones, tatweel, zero-width and bidi control characters,\n  mixed Western and Arabic-Indic digits, Latin commas and question marks inside\n  Arabic sentences, misplaced spacing around Arabic punctuation, orphan\n  diacritics, and Arabic glued to Latin words. Use when the user asks to proofread,\n  clean, normalize, or fix Arabic text, a translated README, Arabic LLM output,\n  RTL document encoding, or search that fails on Arabic words. Runs locally and\n  offline; it does not transl",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:36.285Z"
+    },
+    {
+      "id": "first-reader-my379nx9",
+      "slug": "first-reader",
+      "name": "first-reader",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149347,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/first-reader/SKILL.md",
+      "category": "writing-content",
+      "qualityScore": 80,
+      "summaryZh": "模拟真实读者的分阶段测试（略读门禁、无前瞻计时阅读、次日回忆测试、信任账本），在发布前定位草稿的注意力流失点与空洞感，只报告不重写。",
+      "summaryEn": "Simulates beta readers with skim gates, timed no-lookahead reads, recall tests, and trust ledgers to find where drafts lose readers.",
+      "tags": [
+        "beta-reading",
+        "content-review",
+        "attention",
+        "publishing"
+      ],
+      "rawPreview": "---\nname: first-reader\ndescription: Beta readers for any draft, run by simulating how a real reader experiences it, moment by moment. A skim gate, a no-lookahead timed read producing an attention transcript with quit points, a recall test of what a reader remembers the next day, and a trust ledger of the implied author. Use when the user asks for a beta read, beta readers, test readers, human review, reader review, to read something like a human, to be a first reader, whether a piece holds attention or will actually get read, for a quick read of whether a busy skimmer would even open a post, what readers will remember or take away tomorrow, where readers stop reading or bounce, or why a draf",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:36.285Z"
+    },
+    {
+      "id": "data-picture-my379nx9",
+      "slug": "data-picture",
+      "name": "taste-data-picture",
+      "repo": "Leonxlnx/taste-skill",
+      "repoUrl": "https://github.com/Leonxlnx/taste-skill",
+      "stars": 133490,
+      "sourceUrl": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/subskills/data-picture/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 79,
+      "summaryZh": "把页面主张转化为时间轨迹、对比、区间、日程或仪表等可视化图形，按“一秒内应看到什么”选择几何形式，避免孤立数字与错误图表。",
+      "summaryEn": "Turns page claims into time traces, comparisons, ranges, or meters by choosing geometry from what must be seen in one second.",
+      "tags": [
+        "data-visualization",
+        "charts",
+        "information-design",
+        "ui"
+      ],
+      "rawPreview": "---\nname: taste-data-picture\ndescription: Make a page claim visible as a time trace, comparison, range, schedule or meter. Use it when the reader needs to see a relationship between quantities or events.\n---\n\n# Data picture\n\n1. Finish “in one second I should see …” with a change, difference, span or limit. Place the figure beside the decision it supports. Use ordinary text for one isolated number. Keep exact lookup in a table.\n2. Pick the geometry from that sentence. Put releases and rollbacks on the same clock as a latency line, with a horizontal budget. For sequence alone, place events on one time rail. Compare the same room, dates, fees and terms with bars from zero on one scale. Put each",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:36.285Z"
+    },
+    {
+      "id": "diagnosing-superpowers-my379nx9",
+      "slug": "diagnosing-superpowers",
+      "name": "diagnosing-superpowers",
+      "repo": "obra/superpowers",
+      "repoUrl": "https://github.com/obra/superpowers",
+      "stars": 343603,
+      "sourceUrl": "https://raw.githubusercontent.com/obra/superpowers/main/skills/diagnosing-superpowers/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 78,
+      "summaryZh": "当 AI 代理会话出现重复劳动、忽略计划或结果不佳时，该技能通过读取磁盘转录并引用 path:line 证据，帮助定位问题并生成可提交的缺陷报告。",
+      "summaryEn": "Diagnoses failed AI agent sessions by reading transcripts and citing path:line evidence to build actionable bug reports.",
+      "tags": [
+        "agent-debugging",
+        "session-analysis",
+        "bug-report",
+        "transcripts"
+      ],
+      "rawPreview": "---\nname: diagnosing-superpowers\ndescription: Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.\n---\n\n# Diagnosing Superpowers\n\n## Overview\n\nPin down with your human partner what went wrong in a session, read the\ntranscripts on disk, and report what happened with evidence. You report;\nyou do not diagnose superpowers. Whoever triages the bundle or the issue\ndecides whether ",
+      "status": "pending",
+      "discoveredAt": "2026-12-25T16:23:36.285Z"
+    },
     {
       "id": "parallel-feature-development-my2o2ejl",
       "slug": "parallel-feature-development",
