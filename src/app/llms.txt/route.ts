@@ -19,6 +19,7 @@ export async function GET() {
     `- [Skills Directory](${base}/skills): Browse, filter, and copy one-line install commands for all Agent Skills.`,
     `- [Publish Skill](${base}/publish): Import from a GitHub/raw SKILL.md URL and submit a review Pull Request.`,
     `- [Skills Registry API](${base}/api/skills): JSON listing of all skills; raw Markdown at ${base}/api/skills/<slug>/raw.`,
+    `- [Remote Streamable HTTP MCP](${base}/api/mcp): Zero-install MCP endpoint providing search_skills, get_skill (with bundled files), and list_skill_packs.`,
     ...(siteConfig.features.aiStudio
       ? [
           `- [AI Skill Studio](${base}/app): Multi-provider streaming workspace for drafting and auditing SKILL.md files.`,

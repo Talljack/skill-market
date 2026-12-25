@@ -86,6 +86,26 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href="/api/skills"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--text-primary)] transition-colors"
+                >
+                  Skills JSON API
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/api/mcp"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--text-primary)] transition-colors"
+                >
+                  Remote HTTP MCP
+                </a>
+              </li>
+              <li>
+                <a
                   href={siteConfig.brand.githubRepo}
                   target="_blank"
                   rel="noreferrer"

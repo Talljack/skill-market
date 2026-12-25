@@ -7,19 +7,26 @@ import {
   Flame,
   FolderKanban,
   GitBranch,
+  Package,
   Plus,
   Search,
   Star,
+  Terminal,
 } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FaqSection } from "@/components/faq-section";
 import { CATEGORY_LABELS, SkillCatalog } from "@/components/skill-catalog";
 import { siteConfig } from "@/config/site";
 import { openCommandPalette } from "@/lib/auth/events";
 import { useI18n } from "@/lib/i18n/provider";
-import type { SkillCategory } from "@/lib/skills/parser";
+import { resolveSkillPackCommand, SKILL_PACKS } from "@/lib/skills/packs";
+import {
+  buildBatchInstallCommand,
+  type SkillCategory,
+  type SkillSummary,
+} from "@/lib/skills/parser";
 import type { ListSkillsResult } from "@/lib/skills/registry";
 
 const CATEGORY_DESCRIPTIONS: Record<SkillCategory, { zh: string; en: string }> = {
@@ -77,20 +84,53 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
   const { dict, locale } = useI18n();
   const isZh = locale === "zh";
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const [copiedPackId, setCopiedPackId] = useState<string | null>(null);
+  const [copiedMcp, setCopiedMcp] = useState(false);
 
-  const handleQuickCopy = async (slug: string, e?: React.MouseEvent) => {
+  const mcpCommand = `claude mcp add --transport http skill-market ${siteConfig.brand.domain}/api/mcp`;
+
+  const resolvedPacks = useMemo(
+    () =>
+      SKILL_PACKS.map((pack) => ({
+        pack,
+        ...resolveSkillPackCommand(pack, initialSkills.skills, initialSkills.repo),
+      })),
+    [initialSkills.skills, initialSkills.repo],
+  );
+
+  const handleQuickCopy = async (skill: SkillSummary, e?: React.MouseEvent) => {
     e?.preventDefault();
     e?.stopPropagation();
-    const cmd = `npx skills add ${initialSkills.repo} --skill ${slug}`;
+    const cmd = buildBatchInstallCommand(initialSkills.repo, [skill.name || skill.slug]);
     try {
       await navigator.clipboard.writeText(cmd);
-      setCopiedSlug(slug);
+      setCopiedSlug(skill.slug);
       setTimeout(() => setCopiedSlug(null), 1600);
-      void fetch(`/api/skills/${encodeURIComponent(slug)}/track`, {
+      void fetch(`/api/skills/${encodeURIComponent(skill.slug)}/track`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "copy" }),
       }).catch(() => {});
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleCopyPack = async (packId: string, command: string) => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopiedPackId(packId);
+      setTimeout(() => setCopiedPackId(null), 1800);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleCopyMcp = async () => {
+    try {
+      await navigator.clipboard.writeText(mcpCommand);
+      setCopiedMcp(true);
+      setTimeout(() => setCopiedMcp(false), 1800);
     } catch {
       // ignore
     }
@@ -260,7 +300,7 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
                       </span>
                       <button
                         type="button"
-                        onClick={(e) => handleQuickCopy(skill.slug, e)}
+                        onClick={(e) => handleQuickCopy(skill, e)}
                         aria-label={isZh ? `复制 ${skill.name} 安装命令` : `Copy ${skill.name}`}
                         title={isZh ? "复制 npx 安装命令" : "Copy npx install command"}
                         className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
@@ -313,7 +353,7 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
                           </span>
                           <button
                             type="button"
-                            onClick={(e) => handleQuickCopy(skill.slug, e)}
+                            onClick={(e) => handleQuickCopy(skill, e)}
                             aria-label={isZh ? `复制 ${skill.name} 安装命令` : `Copy ${skill.name}`}
                             title={isZh ? "复制 npx 安装命令" : "Copy npx install command"}
                             className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
@@ -331,13 +371,113 @@ export function HomeClient({ initialSkills }: { initialSkills: ListSkillsResult 
                           {skill.name}
                         </h3>
                         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                          {skill.description}
+                          {isZh && skill.descriptionZh ? skill.descriptionZh : skill.description}
                         </p>
                       </Link>
                     </div>
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 Starter Packs & Zero-Install Remote MCP */}
+      <section className="border-t border-[var(--border-hairline)] py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Package className="h-5 w-5 text-[var(--accent)]" />
+              <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                {isZh ? "场景组合包与零安装 MCP 直连" : "Starter Packs & Remote MCP"}
+              </h2>
+            </div>
+            <Link
+              href="/skills"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              <span>{isZh ? "自定义多选安装" : "Custom batch select"}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-4">
+            {resolvedPacks.map(({ pack, matched, command }) => {
+              const copied = copiedPackId === pack.id;
+              return (
+                <div
+                  key={pack.id}
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 hover:border-[var(--border-strong)] transition-colors duration-150"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                        {pack.title[locale]}
+                      </h3>
+                      <span className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+                        {matched.length}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {pack.subtitle[locale]}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyPack(pack.id, command)}
+                    className="mt-4 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--border-hairline)] transition-colors duration-150"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        <span>{isZh ? "已复制整包命令" : "Copied Pack Cmd"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Terminal className="h-3.5 w-3.5" />
+                        <span>{isZh ? "一键复制组合包" : "Copy Pack Command"}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Remote Streamable HTTP MCP Strip */}
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 lg:flex-row lg:items-center">
+            <div className="min-w-0 space-y-1">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">
+                {isZh
+                  ? "零安装 Remote HTTP MCP（按需检索，不撑爆本地上下文）"
+                  : "Zero-Install Remote HTTP MCP (On-demand skill lookup, zero context bloat)"}
+              </h3>
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                {isZh
+                  ? "无需在本地塞满 214 个目录。一行命令接入 Claude Code / Cursor / Codex，让 Agent 遇到难题时按需调用 search_skills 与 get_skill 实时拉取全文与脚本。"
+                  : "Connect Claude Code, Cursor, or Codex in one line so your agent searches and fetches SKILL.md + bundled references on demand."}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2">
+              <code className="max-w-[260px] truncate font-mono text-xs text-[var(--text-primary)] sm:max-w-[400px]">
+                {mcpCommand}
+              </code>
+              <button
+                type="button"
+                onClick={handleCopyMcp}
+                aria-label={isZh ? "复制 MCP 接入命令" : "Copy MCP command"}
+                title={isZh ? "复制 MCP 命令" : "Copy MCP command"}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[var(--border-hairline)] transition-colors"
+              >
+                {copiedMcp ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-500" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+              </button>
             </div>
           </div>
         </div>

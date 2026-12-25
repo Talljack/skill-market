@@ -234,3 +234,215 @@ test("extractMarkdownHeadings strips inline markdown and deduplicates repeated h
     { id: "links", text: "Links", level: 2 },
   ]);
 });
+
+test("buildBatchInstallCommand quotes skill names with spaces and deduplicates entries", async () => {
+  const { buildBatchInstallCommand } = await import("../src/lib/skills/parser.ts");
+  const cmd = buildBatchInstallCommand("Talljack/skill-market", [
+    "archify",
+    "First Principles Thinking",
+    "archify",
+    "vite",
+  ]);
+  assert.equal(
+    cmd,
+    'npx skills add Talljack/skill-market --skill archify "First Principles Thinking" vite',
+  );
+});
+
+test("SKILL_PACKS resolve valid skills and Chinese summaries + sort:new work", async () => {
+  const { SKILL_PACKS, resolveSkillPackCommand } = await import("../src/lib/skills/packs.ts");
+  const res = await listSkills({ sort: "new" });
+  assert.ok(res.skills.length >= 200);
+
+  const fp = res.skills.find((s) => s.slug === "first-principles");
+  assert.ok(fp, "first-principles should exist");
+  assert.ok(fp.descriptionZh && fp.descriptionZh.length >= 10, "descriptionZh should be populated");
+  assert.ok(fp.addedAt, "addedAt timestamp should be populated");
+
+  const zhSearch = await listSkills({ q: "第一性原理" });
+  assert.ok(zhSearch.skills.some((s) => s.slug === "first-principles"));
+
+  for (const pack of SKILL_PACKS) {
+    const resolved = resolveSkillPackCommand(pack, res.skills, res.repo);
+    assert.ok(resolved.matched.length >= 5, `pack ${pack.id} should match >= 5 skills`);
+    assert.ok(resolved.command.startsWith("npx skills add "));
+  }
+});
+
+test("parseGitHubSkillDirectory and bundled files reader handle nested files safely", async () => {
+  const { parseGitHubSkillDirectory } = await import("../src/lib/skills/directory-sync.ts");
+  const { isPreviewableSkillFile, listSkillBundledFiles, readSkillBundledFile } = await import(
+    "../src/lib/skills/bundled-files.ts"
+  );
+
+  const loc = parseGitHubSkillDirectory(
+    "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+  );
+  assert.deepEqual(loc, {
+    owner: "vercel-labs",
+    repo: "agent-skills",
+    branch: "main",
+    dirPath: "skills/react-best-practices",
+  });
+
+  assert.equal(isPreviewableSkillFile("SKILL.md"), true);
+  assert.equal(isPreviewableSkillFile("references/elon-algorithm.md"), true);
+  assert.equal(isPreviewableSkillFile("../secret.env"), false);
+  assert.equal(isPreviewableSkillFile(".env"), false);
+
+  const files = await listSkillBundledFiles("first-principles");
+  assert.ok(files.includes("SKILL.md"));
+  assert.ok(files.length > 1, "first-principles should list bundled reference files");
+
+  const subFile = files.find((f) => f !== "SKILL.md");
+  assert.ok(subFile);
+  const content = await readSkillBundledFile("first-principles", subFile);
+  assert.ok(content && content.content.length > 20);
+});
+
+test("handleMcpJsonRpc implements MCP Streamable HTTP JSON-RPC 2.0 protocol and tools", async () => {
+  const { handleMcpJsonRpc } = await import("../src/lib/skills/mcp.ts");
+
+  const initRes = await handleMcpJsonRpc({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: "2025-03-26" },
+  });
+  assert.equal(initRes.status, 200);
+  assert.ok(!Array.isArray(initRes.body) && initRes.body?.result);
+
+  const notifRes = await handleMcpJsonRpc({
+    jsonrpc: "2.0",
+    method: "notifications/initialized",
+  });
+  assert.equal(notifRes.status, 202);
+  assert.equal(notifRes.body, null);
+
+  const toolsRes = await handleMcpJsonRpc({
+    jsonrpc: "2.0",
+    id: 2,
+    method: "tools/list",
+  });
+  assert.equal(toolsRes.status, 200);
+  const toolsBody = toolsRes.body as { result?: { tools?: Array<{ name: string }> } };
+  assert.deepEqual(
+    toolsBody.result?.tools?.map((t) => t.name),
+    ["search_skills", "get_skill", "list_skill_packs"],
+  );
+
+  const searchCall = await handleMcpJsonRpc({
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: { name: "search_skills", arguments: { query: "第一性原理", limit: 3 } },
+  });
+  assert.equal(searchCall.status, 200);
+  const searchText = (searchCall.body as { result?: { content?: Array<{ text: string }> } }).result
+    ?.content?.[0]?.text;
+  assert.ok(searchText?.includes("first-principles"));
+
+  const getCall = await handleMcpJsonRpc({
+    jsonrpc: "2.0",
+    id: 4,
+    method: "tools/call",
+    params: { name: "get_skill", arguments: { slug: "first-principles" } },
+  });
+  assert.equal(getCall.status, 200);
+  const getText = (getCall.body as { result?: { content?: Array<{ text: string }> } }).result
+    ?.content?.[0]?.text;
+  assert.ok(getText?.includes("First Principles"));
+  assert.ok(getText?.includes("npx skills add"));
+
+  const packsCall = await handleMcpJsonRpc({
+    jsonrpc: "2.0",
+    id: 5,
+    method: "tools/call",
+    params: { name: "list_skill_packs", arguments: { packId: "architecture-mastery" } },
+  });
+  assert.equal(packsCall.status, 200);
+  const packsText = (packsCall.body as { result?: { content?: Array<{ text: string }> } }).result
+    ?.content?.[0]?.text;
+  assert.ok(packsText?.includes("First-Principles Architecture Pack"));
+
+  const prevAdminToken = process.env.SKILL_MARKET_ADMIN_TOKEN;
+  process.env.SKILL_MARKET_ADMIN_TOKEN = "mcp-admin-secret-999";
+  try {
+    const pubTools = await handleMcpJsonRpc({ jsonrpc: "2.0", id: 6, method: "tools/list" });
+    const pubToolNames = (
+      pubTools.body as { result?: { tools?: Array<{ name: string }> } }
+    ).result?.tools?.map((t) => t.name);
+    assert.deepEqual(pubToolNames, ["search_skills", "get_skill", "list_skill_packs"]);
+
+    const unauthAdminCall = await handleMcpJsonRpc({
+      jsonrpc: "2.0",
+      id: 7,
+      method: "tools/call",
+      params: { name: "admin_list_candidates", arguments: {} },
+    });
+    const unauthResult = (
+      unauthAdminCall.body as { result?: { isError?: boolean; content?: Array<{ text: string }> } }
+    ).result;
+    assert.equal(unauthResult?.isError, true);
+    assert.ok(unauthResult?.content?.[0]?.text.includes("Unauthorized"));
+
+    const adminTools = await handleMcpJsonRpc(
+      { jsonrpc: "2.0", id: 8, method: "tools/list" },
+      { adminToken: "mcp-admin-secret-999" },
+    );
+    const adminToolNames = (
+      adminTools.body as { result?: { tools?: Array<{ name: string }> } }
+    ).result?.tools?.map((t) => t.name);
+    assert.deepEqual(adminToolNames, [
+      "search_skills",
+      "get_skill",
+      "list_skill_packs",
+      "admin_quick_add_skill",
+      "admin_list_candidates",
+      "admin_review_candidate",
+      "admin_delete_skill",
+      "admin_list_mcp_candidates",
+    ]);
+
+    const authCandidatesCall = await handleMcpJsonRpc(
+      {
+        jsonrpc: "2.0",
+        id: 9,
+        method: "tools/call",
+        params: { name: "admin_list_candidates", arguments: { status: "pending" } },
+      },
+      { adminToken: "mcp-admin-secret-999" },
+    );
+    const authCandidatesRes = (
+      authCandidatesCall.body as {
+        result?: { isError?: boolean; content?: Array<{ text: string }> };
+      }
+    ).result;
+    assert.ok(!authCandidatesRes?.isError);
+    assert.ok(authCandidatesRes?.content?.[0]?.text.includes("Candidate Queue"));
+
+    const mismatchDelete = await handleMcpJsonRpc(
+      {
+        jsonrpc: "2.0",
+        id: 10,
+        method: "tools/call",
+        params: {
+          name: "admin_delete_skill",
+          arguments: { slug: "first-principles", confirmSlug: "wrong" },
+        },
+      },
+      { adminToken: "mcp-admin-secret-999" },
+    );
+    const mismatchRes = (
+      mismatchDelete.body as { result?: { isError?: boolean; content?: Array<{ text: string }> } }
+    ).result;
+    assert.equal(mismatchRes?.isError, true);
+    assert.ok(mismatchRes?.content?.[0]?.text.includes("confirmSlug"));
+  } finally {
+    if (prevAdminToken === undefined) {
+      delete process.env.SKILL_MARKET_ADMIN_TOKEN;
+    } else {
+      process.env.SKILL_MARKET_ADMIN_TOKEN = prevAdminToken;
+    }
+  }
+});

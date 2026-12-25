@@ -86,6 +86,7 @@ export interface SkillSummary {
   slug: string;
   name: string;
   description: string;
+  descriptionZh?: string;
   category: SkillCategory;
   tags: string[];
   version: string;
@@ -102,6 +103,7 @@ export interface SkillSummary {
   githubUrl: string;
   rawPath: string;
   updatedAt: string;
+  addedAt?: string;
 }
 
 export interface SkillDetail extends SkillSummary {
@@ -177,7 +179,7 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "cloud-devops";
   }
   if (
-    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral|expo-native-ui|tailwind/.test(
+    /ui-ux|design-system|web-design|taste-skill|taste-image|impeccable|unslop|happy-path|unhappy-paths|accessibility-audit|design-review|design-motion|og-viral|expo-native-ui|tailwind/.test(
       slug,
     )
   ) {
@@ -233,7 +235,7 @@ function inferCategoryFromSlug(slug: string): SkillCategory {
     return "growth-seo";
   }
   if (
-    /readme|analogy|indie-|humanizer|taste-copywriting|copywriting|content-strategy|unslop|md2wechat/.test(
+    /readme|analogy|indie-|humanizer|taste-copywriting|copywriting|content-strategy|md2wechat/.test(
       slug,
     )
   ) {
@@ -579,21 +581,48 @@ export function buildSkillMarkdown(input: PublishSkillInput): string {
   ].join("\n");
 }
 
+export function formatCliSkillArg(nameOrSlug: string): string {
+  const clean = nameOrSlug.trim().replace(/"/g, '\\"');
+  return /[\s"'$&|;<>()`]/.test(clean) ? `"${clean}"` : clean;
+}
+
+export function matchesSkillSearchQuery(haystack: string, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  const hay = haystack.toLowerCase();
+  if (hay.includes(q)) return true;
+  const compactQ = q.replace(/\s+/g, "");
+  if (compactQ.length >= 2 && hay.replace(/\s+/g, "").includes(compactQ)) {
+    return true;
+  }
+  const tokens = q.split(/\s+/).filter(Boolean);
+  return tokens.length > 1 && tokens.every((tok) => hay.includes(tok));
+}
+
+export function buildBatchInstallCommand(githubRepo: string, namesOrSlugs: string[]): string {
+  const unique = Array.from(new Set(namesOrSlugs.map((s) => s.trim()).filter(Boolean)));
+  if (unique.length === 0) return `npx skills add ${githubRepo}`;
+  const args = unique.map(formatCliSkillArg).join(" ");
+  return `npx skills add ${githubRepo} --skill ${args}`;
+}
+
 export function buildInstallCommands(params: {
   slug: string;
+  skillName?: string;
   githubRepo: string;
   branch: string;
   skillsPath: string;
   appUrl: string;
 }): SkillInstallCommands {
-  const { slug, githubRepo, branch, skillsPath, appUrl } = params;
+  const { slug, skillName, githubRepo, branch, skillsPath, appUrl } = params;
   const cleanAppUrl = appUrl.replace(/\/+$/, "");
   const rawUrl = `${cleanAppUrl}/api/skills/${slug}/raw`;
   const githubRawUrl = `https://raw.githubusercontent.com/${githubRepo}/${branch}/${skillsPath}/${slug}/SKILL.md`;
+  const cliTarget = formatCliSkillArg(skillName || slug);
 
   return {
     curlLocal: `mkdir -p ~/.agents/skills/${slug} && curl -fsSL "${githubRawUrl}" -o ~/.agents/skills/${slug}/SKILL.md`,
-    npxSkills: `npx skills add ${githubRepo} --skill ${slug}`,
+    npxSkills: `npx skills add ${githubRepo} --skill ${cliTarget}`,
     rawUrl,
     gitSparse: `git clone --depth 1 --filter=blob:none --sparse https://github.com/${githubRepo}.git /tmp/skill-market && cd /tmp/skill-market && git sparse-checkout set ${skillsPath}/${slug}`,
   };

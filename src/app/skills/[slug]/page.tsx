@@ -2,10 +2,8 @@ import {
   ArrowLeft,
   ArrowUpRight,
   ExternalLink,
-  FileCode2,
   FileText,
   Flame,
-  Folder,
   GitBranch,
   Star,
   Tag,
@@ -14,10 +12,11 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MarkdownView } from "@/components/markdown-view";
 import { SkillDetailActions } from "@/components/skill-detail-actions";
+import { SidebarBundledFilesList, SkillFilesViewer } from "@/components/skill-files-viewer";
 import { SkillInstallBox } from "@/components/skill-install-box";
 import { LOCALE_COOKIE, normalizeLocale } from "@/lib/i18n";
+import { listSkillBundledFiles } from "@/lib/skills/bundled-files";
 import { CATEGORY_LABELS } from "@/lib/skills/parser";
 import { getSkillBySlug, listSkills } from "@/lib/skills/registry";
 
@@ -33,9 +32,21 @@ export async function generateMetadata({
   if (!skill) {
     return { title: "Skill Not Found" };
   }
+  const metaDesc = skill.descriptionZh
+    ? `${skill.descriptionZh} | ${skill.description}`
+    : skill.description;
   return {
     title: skill.name,
-    description: skill.description,
+    description: metaDesc,
+    openGraph: {
+      title: `${skill.name} · AI Agent Skill`,
+      description: metaDesc,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${skill.name} · AI Agent Skill`,
+      description: metaDesc,
+    },
   };
 }
 
@@ -49,9 +60,18 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
   const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
   const isZh = locale === "zh";
 
-  const relatedResult = await listSkills({ category: skill.category, sort: "hot" });
+  const [relatedResult, bundledFiles] = await Promise.all([
+    listSkills({ category: skill.category, sort: "hot" }),
+    listSkillBundledFiles(skill.slug),
+  ]);
   const relatedSkills = relatedResult.skills.filter((s) => s.slug !== skill.slug).slice(0, 3);
   const distinctSlug = skill.name.trim().toLowerCase() !== skill.slug.toLowerCase();
+  const effectiveFiles = bundledFiles.length > 0 ? bundledFiles : skill.files;
+  const primarySummary = isZh && skill.descriptionZh ? skill.descriptionZh : skill.description;
+  const showEnglishTrigger =
+    isZh &&
+    Boolean(skill.descriptionZh) &&
+    skill.descriptionZh?.trim() !== skill.description.trim();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
@@ -101,10 +121,22 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
                 <span>{skill.slug}</span>
               </>
             )}
+            <span aria-hidden="true">·</span>
+            <span>
+              {effectiveFiles.length}{" "}
+              {isZh ? "个文件" : effectiveFiles.length === 1 ? "file" : "files"}
+            </span>
           </p>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-            {skill.description}
+
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-primary)]">
+            {primarySummary}
           </p>
+          {showEnglishTrigger && (
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)]">
+              <span className="font-semibold">Trigger: </span>
+              {skill.description}
+            </p>
+          )}
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {skill.tags.map((tag) => (
@@ -142,16 +174,20 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
         </div>
       </div>
 
-      {/* Install Commands */}
+      {/* Install Commands + Remote MCP */}
       <div className="mt-6">
         <SkillInstallBox install={skill.install} slug={skill.slug} />
       </div>
 
-      {/* Body + Sticky Sidebar */}
+      {/* Body + Bundled Files Explorer + Sticky Sidebar */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_272px]">
-        <article className="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
-          <MarkdownView content={skill.body} />
-        </article>
+        <SkillFilesViewer
+          slug={skill.slug}
+          skillBody={skill.body}
+          rawMarkdown={skill.rawMarkdown}
+          bundledFiles={effectiveFiles}
+          githubUrl={skill.githubUrl}
+        />
 
         <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
           {skill.headings.length > 0 && (
@@ -159,7 +195,7 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
               <h2 className="text-xs font-bold tracking-wide text-[var(--text-secondary)]">
                 {isZh ? "文档目录" : "On This Page"}
               </h2>
-              <ul className="mt-3 max-h-[42vh] space-y-2 overflow-y-auto pr-1 text-sm">
+              <ul className="mt-3 max-h-[38vh] space-y-2 overflow-y-auto pr-1 text-sm">
                 {skill.headings.map((h) => (
                   <li key={h.id} className={h.level === 3 ? "pl-3 text-xs" : ""}>
                     <a
@@ -210,33 +246,10 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
             <div className="pt-2 border-t border-[var(--border-hairline)]">
               <p className="mb-1.5 text-[var(--text-secondary)]">
                 {isZh
-                  ? `包含文件 (${skill.files.length})`
-                  : `Bundled Files (${skill.files.length})`}
+                  ? `目录文件 (${effectiveFiles.length} · 点击直接预览)`
+                  : `Bundled Files (${effectiveFiles.length} · Click to preview)`}
               </p>
-              <ul className="max-h-44 space-y-1.5 overflow-y-auto font-mono text-[11px] text-[var(--text-primary)]">
-                {skill.files.map((f) => {
-                  const isLikelyFolder = !f.includes(".") && f !== "LICENSE" && f !== "NOTICE";
-                  const fileUrl = `${skill.githubUrl}/${encodeURIComponent(f)}`;
-                  return (
-                    <li key={f}>
-                      <a
-                        href={fileUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] hover:underline transition-colors"
-                      >
-                        {isLikelyFolder ? (
-                          <Folder className="h-3.5 w-3.5 text-[var(--accent)] shrink-0" />
-                        ) : (
-                          <FileCode2 className="h-3.5 w-3.5 text-[var(--text-secondary)] shrink-0" />
-                        )}
-                        <span className="truncate">{isLikelyFolder ? `${f}/` : f}</span>
-                        <ExternalLink className="h-2.5 w-2.5 opacity-60 shrink-0" />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+              <SidebarBundledFilesList files={effectiveFiles} githubUrl={skill.githubUrl} />
             </div>
           </div>
         </aside>
@@ -281,7 +294,7 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
                     {rel.name}
                   </h3>
                   <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {rel.description}
+                    {isZh && rel.descriptionZh ? rel.descriptionZh : rel.description}
                   </p>
                 </div>
               </Link>

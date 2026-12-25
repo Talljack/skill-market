@@ -22,7 +22,7 @@ import { CATEGORY_LABELS } from "@/components/skill-catalog";
 import { siteConfig } from "@/config/site";
 import { OPEN_COMMAND_EVENT } from "@/lib/auth/events";
 import { useI18n } from "@/lib/i18n/provider";
-import type { SkillSummary } from "@/lib/skills/parser";
+import { buildBatchInstallCommand, type SkillSummary } from "@/lib/skills/parser";
 import type { ListSkillsResult } from "@/lib/skills/registry";
 import { THEME_PRESETS, useTheme } from "@/lib/theme/provider";
 import { cn } from "@/lib/utils";
@@ -38,6 +38,7 @@ interface PaletteItem {
   hotScore?: number;
   featured?: boolean;
   slug?: string;
+  cliTarget?: string;
   icon?: React.ComponentType<{ className?: string }>;
   run: () => void;
 }
@@ -125,10 +126,10 @@ export default function CommandPalette() {
     };
   }, [open]);
 
-  const handleCopySkill = async (e: React.MouseEvent, slug: string) => {
+  const handleCopySkill = async (e: React.MouseEvent, slug: string, cliTarget?: string) => {
     e.stopPropagation();
     const repo = skillsData?.repo || siteConfig.skillMarket.githubRepo;
-    const cmd = `npx skills add ${repo} --skill ${slug}`;
+    const cmd = buildBatchInstallCommand(repo, [cliTarget || slug]);
     try {
       await navigator.clipboard.writeText(cmd);
       setCopiedSlug(slug);
@@ -162,6 +163,7 @@ export default function CommandPalette() {
               if (catLabel.toLowerCase().includes(q) || s.category.toLowerCase().includes(q))
                 score += 30;
               if (s.tags.some((t) => t.toLowerCase().includes(q))) score += 28;
+              if (s.descriptionZh?.toLowerCase().includes(q)) score += 24;
               if (s.description.toLowerCase().includes(q)) score += 15;
               return { skill: s, score };
             })
@@ -182,10 +184,14 @@ export default function CommandPalette() {
             ? "热门 Skills"
             : "Hot Skills",
         label: s.name,
-        subtitle: `${CATEGORY_LABELS[s.category]?.[locale] || s.category} · ${s.author}`,
+        subtitle:
+          isZh && s.descriptionZh
+            ? `${CATEGORY_LABELS[s.category]?.zh || s.category} · ${s.descriptionZh}`
+            : `${CATEGORY_LABELS[s.category]?.[locale] || s.category} · ${s.author}`,
         hotScore: s.hotScore,
         featured: s.featured,
         slug: s.slug,
+        cliTarget: s.name || s.slug,
         run: () => router.push(`/skills/${s.slug}`),
       }),
     );
@@ -417,7 +423,9 @@ export default function CommandPalette() {
                             {item.slug && (
                               <button
                                 type="button"
-                                onClick={(e) => handleCopySkill(e, item.slug as string)}
+                                onClick={(e) =>
+                                  handleCopySkill(e, item.slug as string, item.cliTarget)
+                                }
                                 aria-label={
                                   isZh
                                     ? `复制 ${item.label} 安装命令`

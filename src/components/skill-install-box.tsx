@@ -2,11 +2,12 @@
 
 import { Check, Copy, Terminal } from "lucide-react";
 import { useState } from "react";
+import { siteConfig } from "@/config/site";
 import { useI18n } from "@/lib/i18n/provider";
 import type { SkillInstallCommands } from "@/lib/skills/parser";
 import { cn } from "@/lib/utils";
 
-type InstallTab = "npx" | "curl" | "raw" | "git";
+type InstallTab = "npx" | "mcp" | "curl" | "raw" | "git";
 
 export function SkillInstallBox({
   install,
@@ -20,11 +21,29 @@ export function SkillInstallBox({
   const [tab, setTab] = useState<InstallTab>("npx");
   const [copied, setCopied] = useState(false);
 
-  const tabs: { id: InstallTab; label: string; command: string }[] = [
+  let mcpUrl = `${siteConfig.brand.domain}/api/mcp`;
+  try {
+    const parsedOrigin = new URL(install.rawUrl).origin;
+    if (parsedOrigin && parsedOrigin !== "null") {
+      mcpUrl = `${parsedOrigin}/api/mcp`;
+    }
+  } catch {
+    // keep default production domain
+  }
+
+  const tabs: { id: InstallTab; label: string; command: string; hint?: string }[] = [
     {
       id: "npx",
       label: isZh ? "npx skills（推荐，含全部附件）" : "npx skills (Recommended)",
       command: install.npxSkills,
+    },
+    {
+      id: "mcp",
+      label: isZh ? "MCP 直连（零安装按需拉取）" : "Remote MCP (Zero-install)",
+      command: `claude mcp add --transport http skill-market ${mcpUrl}`,
+      hint: isZh
+        ? `Cursor / Windsurf mcp.json 填 { "mcpServers": { "skill-market": { "url": "${mcpUrl}" } } }，Agent 可按需调用 get_skill("${slug || "first-principles"}")`
+        : `Cursor / Windsurf mcp.json: { "mcpServers": { "skill-market": { "url": "${mcpUrl}" } } }`,
     },
     {
       id: "curl",
@@ -98,6 +117,12 @@ export function SkillInstallBox({
       <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
         <code>{activeTab.command}</code>
       </pre>
+
+      {activeTab.hint && (
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-4 py-2 text-xs text-[var(--text-secondary)]">
+          {activeTab.hint}
+        </div>
+      )}
     </div>
   );
 }
