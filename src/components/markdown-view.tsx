@@ -2,13 +2,20 @@
 
 import { Check, Copy } from "lucide-react";
 import React, { useState } from "react";
+import { slugifyHeading } from "@/lib/skills/parser";
+
+interface ListItem {
+  text: string;
+  children: string[];
+}
 
 interface Block {
   type: "code" | "heading" | "list" | "ordered-list" | "blockquote" | "table" | "hr" | "paragraph";
   lang?: string;
   level?: number;
+  id?: string;
   content: string;
-  items?: string[];
+  listItems?: ListItem[];
   headers?: string[];
   rows?: string[][];
 }
@@ -35,6 +42,7 @@ function splitTableRow(line: string): string[] {
 
 function parseMarkdown(source: string): Block[] {
   const blocks: Block[] = [];
+  const seenHeadings = new Map<string, number>();
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   let i = 0;
 
@@ -51,31 +59,39 @@ function parseMarkdown(source: string): Block[] {
         codeLines.push(lines[i]);
         i += 1;
       }
-      i += 1; // skip closing fence
+      i += 1;
       blocks.push({ type: "code", lang, content: codeLines.join("\n") });
       continue;
     }
 
-    // Empty line
     if (!trimmed) {
       i += 1;
       continue;
     }
 
-    // Horizontal rule
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
       blocks.push({ type: "hr", content: "" });
       i += 1;
       continue;
     }
 
-    // Heading
+    // Heading (tracks duplicate IDs identically to extractMarkdownHeadings)
     const headingMatch = line.match(/^(#{1,4})\s+(.*)$/);
     if (headingMatch) {
+      const level = headingMatch[1].length;
+      const content = headingMatch[2].trim();
+      const baseId = slugifyHeading(content);
+      let id: string | undefined;
+      if (baseId) {
+        const count = (seenHeadings.get(baseId) ?? 0) + 1;
+        seenHeadings.set(baseId, count);
+        id = count === 1 ? baseId : `${baseId}-${count}`;
+      }
       blocks.push({
         type: "heading",
-        level: headingMatch[1].length,
-        content: headingMatch[2].trim(),
+        level,
+        id,
+        content,
       });
       i += 1;
       continue;
@@ -84,7 +100,7 @@ function parseMarkdown(source: string): Block[] {
     // GFM Table
     if (trimmed.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
       const headers = splitTableRow(trimmed);
-      i += 2; // skip header + separator
+      i += 2;
       const rows: string[][] = [];
       while (
         i < lines.length &&
@@ -109,25 +125,41 @@ function parseMarkdown(source: string): Block[] {
       continue;
     }
 
-    // Unordered list
+    // Unordered list (supports 1-level indented nested bullets)
     if (/^[-*]\s+/.test(trimmed)) {
-      const items: string[] = [];
-      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
+      const listItems: ListItem[] = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const raw = lines[i];
+        const indent = raw.match(/^(\s*)/)?.[1].length ?? 0;
+        const text = raw.trim().replace(/^[-*]\s+/, "");
+        if (indent >= 2 && listItems.length > 0) {
+          listItems[listItems.length - 1].children.push(text);
+        } else {
+          listItems.push({ text, children: [] });
+        }
         i += 1;
       }
-      blocks.push({ type: "list", content: "", items });
+      blocks.push({ type: "list", content: "", listItems });
       continue;
     }
 
-    // Ordered list
+    // Ordered list (supports indented sub-bullets under numbered steps)
     if (/^\d+\.\s+/.test(trimmed)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+      const listItems: ListItem[] = [];
+      while (
+        i < lines.length &&
+        (/^\s*\d+\.\s+/.test(lines[i]) || (listItems.length > 0 && /^\s{2,}[-*]\s+/.test(lines[i])))
+      ) {
+        const raw = lines[i];
+        const indent = raw.match(/^(\s*)/)?.[1].length ?? 0;
+        if (indent >= 2 && /^\s*[-*]\s+/.test(raw) && listItems.length > 0) {
+          listItems[listItems.length - 1].children.push(raw.trim().replace(/^[-*]\s+/, ""));
+        } else {
+          listItems.push({ text: raw.trim().replace(/^\d+\.\s+/, ""), children: [] });
+        }
         i += 1;
       }
-      blocks.push({ type: "ordered-list", content: "", items });
+      blocks.push({ type: "ordered-list", content: "", listItems });
       continue;
     }
 
@@ -140,7 +172,7 @@ function parseMarkdown(source: string): Block[] {
       !/^(-{3,}|\*{3,}|_{3,})$/.test(lines[i].trim()) &&
       !/^#{1,4}\s+/.test(lines[i]) &&
       !lines[i].trim().startsWith(">") &&
-      !/^[-*]\s+/.test(lines[i].trim()) &&
+      !/^\s*[-*]\s+/.test(lines[i]) &&
       !/^\d+\.\s+/.test(lines[i].trim()) &&
       !(lines[i].trim().includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
     ) {
@@ -160,7 +192,9 @@ function isSafeHref(href: string): boolean {
 }
 
 function renderInline(text: string): React.ReactNode[] {
-  const tokens = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokens = text.split(
+    /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*[^*\s]\*|\*[^*\s]\*)/g,
+  );
   return tokens.map((token, idx) => {
     const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
@@ -192,10 +226,17 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="break-words rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--text-primary)]"
+          className="break-words rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--text-primary)]"
         >
           {token.slice(1, -1)}
         </code>
+      );
+    }
+    if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+      return (
+        <em key={idx} className="italic text-[var(--text-primary)]">
+          {token.slice(1, -1)}
+        </em>
       );
     }
     return <React.Fragment key={idx}>{token}</React.Fragment>;
@@ -232,7 +273,7 @@ function CodeBlock({ lang, content }: { lang: string; content: string }) {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+      <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
         <code>{content}</code>
       </pre>
     </div>
@@ -249,29 +290,45 @@ export function MarkdownView({
   const blocks = parseMarkdown(content);
 
   return (
-    <div className="space-y-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+    <div className="space-y-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">
       {blocks.map((block, idx) => {
         if (block.type === "code") {
           return <CodeBlock key={idx} lang={block.lang || "text"} content={block.content} />;
         }
         if (block.type === "hr") {
-          return <hr key={idx} className="my-5 border-[var(--border-hairline)]" />;
+          return <hr key={idx} className="my-6 border-[var(--border-hairline)]" />;
         }
         if (block.type === "heading") {
-          const slugId = block.content
-            .toLowerCase()
-            .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
-            .replace(/^-|-$/g, "");
-          const sizeCls =
-            block.level === 1
-              ? "pt-1 text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl"
-              : block.level === 2
-                ? "pt-2 text-lg font-bold tracking-tight text-[var(--text-primary)]"
-                : "pt-1 text-base font-bold tracking-tight text-[var(--text-primary)]";
+          if (block.level === 1) {
+            return (
+              <h2
+                key={idx}
+                id={block.id}
+                className="scroll-mt-24 pt-1 text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+              >
+                {renderInline(block.content)}
+              </h2>
+            );
+          }
+          if (block.level === 2) {
+            return (
+              <h2
+                key={idx}
+                id={block.id}
+                className="scroll-mt-24 border-t border-[var(--border-hairline)] pt-5 mt-6 first:border-t-0 first:pt-0 first:mt-0 text-lg font-bold tracking-tight text-[var(--text-primary)]"
+              >
+                {renderInline(block.content)}
+              </h2>
+            );
+          }
           return (
-            <h4 key={idx} id={slugId || undefined} className={`scroll-mt-24 ${sizeCls}`}>
+            <h3
+              key={idx}
+              id={block.id}
+              className="scroll-mt-24 pt-2 text-base font-bold tracking-tight text-[var(--text-primary)]"
+            >
               {renderInline(block.content)}
-            </h4>
+            </h3>
           );
         }
         if (block.type === "table" && block.headers) {
@@ -315,36 +372,56 @@ export function MarkdownView({
           return (
             <blockquote
               key={idx}
-              className="rounded-r-xl border-l-2 border-[var(--accent)] bg-[var(--bg-subtle)]/60 px-4 py-2.5 text-sm text-[var(--text-primary)]"
+              className="rounded-r-xl border-l-2 border-[var(--accent)] bg-[var(--bg-subtle)]/70 px-4 py-3 text-sm text-[var(--text-primary)]"
             >
               {renderInline(block.content)}
             </blockquote>
           );
         }
-        if (block.type === "list" && block.items) {
+        if (block.type === "list" && block.listItems) {
           return (
-            <ul key={idx} className="space-y-1.5 pl-5 list-disc marker:text-[var(--accent)]">
-              {block.items.map((item, itemIdx) => (
-                <li key={itemIdx} className="text-[var(--text-primary)]">
-                  {renderInline(item)}
+            <ul
+              key={idx}
+              className="space-y-1.5 pl-5 list-disc marker:text-[var(--text-secondary)]"
+            >
+              {block.listItems.map((item, itemIdx) => (
+                <li key={itemIdx} className="text-[var(--text-primary)]/90">
+                  {renderInline(item.text)}
+                  {item.children.length > 0 && (
+                    <ul className="mt-1.5 space-y-1 pl-5 list-circle text-sm text-[var(--text-secondary)]">
+                      {item.children.map((sub, subIdx) => (
+                        <li key={subIdx}>{renderInline(sub)}</li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
           );
         }
-        if (block.type === "ordered-list" && block.items) {
+        if (block.type === "ordered-list" && block.listItems) {
           return (
-            <ol key={idx} className="space-y-1.5 pl-5 list-decimal marker:text-[var(--accent)]">
-              {block.items.map((item, itemIdx) => (
-                <li key={itemIdx} className="text-[var(--text-primary)]">
-                  {renderInline(item)}
+            <ol
+              key={idx}
+              className="space-y-1.5 pl-5 list-decimal marker:font-semibold marker:text-[var(--text-secondary)]"
+            >
+              {block.listItems.map((item, itemIdx) => (
+                <li key={itemIdx} className="text-[var(--text-primary)]/90">
+                  {renderInline(item.text)}
+                  {item.children.length > 0 && (
+                    <ul className="mt-1.5 space-y-1 pl-5 list-disc text-sm text-[var(--text-secondary)]">
+                      {item.children.map((sub, subIdx) => (
+                        <li key={subIdx}>{renderInline(sub)}</li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ol>
           );
         }
         return (
-          <p key={idx} className="text-[var(--text-primary)]">
+          <p key={idx} className="text-[var(--text-primary)]/90">
             {renderInline(block.content)}
           </p>
         );

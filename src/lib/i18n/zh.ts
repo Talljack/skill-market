@@ -242,8 +242,8 @@ export const zh: Dictionary = {
     close: "关闭",
   },
   command: {
-    placeholder: "跳转到页面或执行快捷操作…",
-    noResults: "未找到匹配项。",
+    placeholder: "搜索 Skills（名称、标签、作者）或快捷操作…",
+    noResults: "未找到匹配的 Skill 或操作。",
     groupPages: "页面导航",
     groupActions: "快捷操作",
     openStudio: "打开 AI 工作台",

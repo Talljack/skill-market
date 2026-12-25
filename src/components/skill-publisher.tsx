@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import { MarkdownView } from "@/components/markdown-view";
+import { CATEGORY_LABELS } from "@/components/skill-catalog";
 import { siteConfig } from "@/config/site";
 import { useI18n } from "@/lib/i18n/provider";
 import {
@@ -430,7 +431,7 @@ export function SkillPublisher({ githubRepo }: { githubRepo: string }) {
             >
               {SKILL_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {CATEGORY_LABELS[c]?.[locale] || c}
                 </option>
               ))}
             </select>

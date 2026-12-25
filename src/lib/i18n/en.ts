@@ -246,8 +246,8 @@ export const en = {
     close: "Close",
   },
   command: {
-    placeholder: "Jump to a page or action...",
-    noResults: "No matching destinations.",
+    placeholder: "Search skills by name, tag, author, or action...",
+    noResults: "No matching skills or actions.",
     groupPages: "Pages",
     groupActions: "Actions",
     openStudio: "Open AI Studio",

@@ -3,12 +3,24 @@ import { type NextRequest, NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
 
 function isDisabledRoute(pathname: string): boolean {
-  if (!siteConfig.features.aiStudio && (pathname === "/app" || pathname.startsWith("/app/"))) {
+  if (
+    !siteConfig.features.aiStudio &&
+    (pathname === "/app" ||
+      pathname.startsWith("/app/") ||
+      pathname.startsWith("/api/ai/generate") ||
+      pathname.startsWith("/api/v1/generate") ||
+      pathname.startsWith("/api/generations"))
+  ) {
+    return true;
+  }
+  if (!siteConfig.features.floatingAgentChat && pathname.startsWith("/api/ai/chat")) {
     return true;
   }
   if (
     !siteConfig.features.agentSearch &&
-    (pathname === "/search" || pathname.startsWith("/search/"))
+    (pathname === "/search" ||
+      pathname.startsWith("/search/") ||
+      pathname.startsWith("/api/ai/agent-search"))
   ) {
     return true;
   }
@@ -17,7 +29,12 @@ function isDisabledRoute(pathname: string): boolean {
     (pathname === "/pricing" ||
       pathname.startsWith("/pricing/") ||
       pathname === "/refund" ||
-      pathname.startsWith("/refund/"))
+      pathname.startsWith("/refund/") ||
+      pathname.startsWith("/api/checkout") ||
+      pathname.startsWith("/api/billing/") ||
+      pathname.startsWith("/api/webhooks/") ||
+      pathname.startsWith("/api/credits") ||
+      pathname.startsWith("/api/cron/"))
   ) {
     return true;
   }
@@ -26,13 +43,25 @@ function isDisabledRoute(pathname: string): boolean {
     (pathname === "/login" ||
       pathname.startsWith("/login/") ||
       pathname === "/dashboard" ||
-      pathname.startsWith("/dashboard/"))
+      pathname.startsWith("/dashboard/") ||
+      pathname.startsWith("/auth/") ||
+      pathname.startsWith("/api/account/") ||
+      pathname.startsWith("/api/admin/overview"))
   ) {
+    return true;
+  }
+  if (!siteConfig.features.apiKeys && pathname.startsWith("/api/keys")) {
+    return true;
+  }
+  if (!siteConfig.features.storageUploads && pathname.startsWith("/api/storage/")) {
+    return true;
+  }
+  if (!siteConfig.features.newsletter && pathname.startsWith("/api/newsletter")) {
     return true;
   }
   if (
     !siteConfig.features.adminConsole &&
-    (pathname === "/admin" || pathname.startsWith("/admin/"))
+    (pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/admin/"))
   ) {
     return true;
   }

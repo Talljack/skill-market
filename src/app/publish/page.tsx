@@ -19,10 +19,7 @@ export default async function PublishSkillPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-          {isZh ? "社区投稿与仓库发布" : "Community PR & Registry Publisher"}
-        </p>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           {isZh ? "提交 / 发布 Skill" : "Submit / Publish Skill"}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">

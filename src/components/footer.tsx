@@ -160,7 +160,14 @@ export function Footer() {
           <p>
             © {year} {siteConfig.brand.name}. {dict.footer.rights}
           </p>
-          <p className="font-mono text-xs text-[var(--text-secondary)]">{siteConfig.brand.slug}</p>
+          {siteConfig.features.adminConsole && (
+            <Link
+              href="/admin"
+              className="text-xs text-[var(--text-secondary)]/70 hover:text-[var(--text-primary)] transition-colors"
+            >
+              {locale === "zh" ? "管理后台" : "Admin"}
+            </Link>
+          )}
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Command, Globe, Menu, Moon, Palette, Sun, User, X } from "lucide-react";
+import { Check, Globe, Menu, Moon, Palette, Search, Sun, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -81,7 +81,10 @@ export function Navbar() {
 
           <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
             {navItems.map((item) => {
-              const active = pathname === item.href;
+              const active =
+                item.href === "/skills"
+                  ? pathname === "/skills" || pathname.startsWith("/skills/")
+                  : pathname === item.href;
               return (
                 <Link
                   key={item.href}
@@ -89,7 +92,7 @@ export function Navbar() {
                   className={cn(
                     "text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150",
                     active
-                      ? "text-[var(--text-primary)]"
+                      ? "text-[var(--text-primary)] font-semibold"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                   )}
                 >
@@ -106,9 +109,15 @@ export function Navbar() {
             onClick={() => openCommandPalette()}
             aria-label={dict.nav.searchHint}
             title={`${dict.nav.searchHint} (⌘K)`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors duration-150"
+            className="inline-flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-2 rounded-xl border border-transparent sm:border-[var(--border-hairline)] sm:bg-[var(--bg-surface)]/80 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] transition-colors duration-150"
           >
-            <Command className="h-4 w-4" />
+            <Search className="h-4 w-4 shrink-0" />
+            <span className="hidden sm:inline text-xs font-medium">
+              {locale === "zh" ? "搜索 Skills…" : "Search skills..."}
+            </span>
+            <kbd className="hidden lg:inline-flex items-center rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+              ⌘K
+            </kbd>
           </button>
 
           {siteConfig.i18n.enabled && (
@@ -158,7 +167,7 @@ export function Navbar() {
                       >
                         <span className="flex items-center gap-2">
                           <span
-                            className="h-3.5 w-3.5 rounded-full border border-white/20 shrink-0"
+                            className="h-3.5 w-3.5 rounded-full ring-1 ring-[var(--border-strong)] shrink-0"
                             style={{ backgroundColor: item.swatch }}
                           />
                           <span>{item.label[locale]}</span>

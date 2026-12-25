@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type React from "react";
+import { siteConfig } from "@/config/site";
 import { AuthProvider } from "@/lib/auth/provider";
 import type { Locale } from "@/lib/i18n";
 import { I18nProvider } from "@/lib/i18n/provider";
@@ -24,10 +25,10 @@ export function AppProviders({
       <I18nProvider initialLocale={initialLocale}>
         <AuthProvider>
           {children}
-          <AuthModal />
           <CommandPalette />
-          <FloatingAgentChat />
-          <CookieBanner />
+          {siteConfig.auth.enabled && <AuthModal />}
+          {siteConfig.features.floatingAgentChat && <FloatingAgentChat />}
+          {siteConfig.features.cookieConsent && <CookieBanner />}
         </AuthProvider>
       </I18nProvider>
     </ThemeProvider>
