@@ -6,7 +6,9 @@ import {
   buildInstallCommands,
   buildSkillMarkdown,
   buildSubmissionPrPayload,
+  CATEGORY_LABELS,
   computeSkillHotScore,
+  matchesSkillSearchQuery,
   type PublishSkillInput,
   parseSkillMarkdown,
   SKILL_SLUG_REGEX,
@@ -34,6 +36,54 @@ interface CacheEntry {
 
 const CACHE_TTL_MS = 60 * 60 * 1000;
 let registryCache: CacheEntry | null = null;
+
+let cachedZhSummaries: Record<string, string> | null = null;
+let cachedTimestamps: Record<string, string> | null = null;
+
+function getZhSummariesMap(): Record<string, string> {
+  if (cachedZhSummaries) return cachedZhSummaries;
+  const p = path.join(process.cwd(), "data", "skill-summaries-zh.json");
+  if (fs.existsSync(p)) {
+    try {
+      cachedZhSummaries = JSON.parse(fs.readFileSync(p, "utf8")) as Record<string, string>;
+      return cachedZhSummaries;
+    } catch {
+      // ignore
+    }
+  }
+  cachedZhSummaries = {};
+  return cachedZhSummaries;
+}
+
+function getTimestampsMap(): Record<string, string> {
+  if (cachedTimestamps) return cachedTimestamps;
+  const p = path.join(process.cwd(), "data", "skill-timestamps.json");
+  if (fs.existsSync(p)) {
+    try {
+      cachedTimestamps = JSON.parse(fs.readFileSync(p, "utf8")) as Record<string, string>;
+      return cachedTimestamps;
+    } catch {
+      // ignore
+    }
+  }
+  cachedTimestamps = {};
+  return cachedTimestamps;
+}
+
+export function registerRuntimeSkillMeta(
+  slug: string,
+  meta: { summaryZh?: string; addedAt?: string },
+): { summaries: Record<string, string>; timestamps: Record<string, string> } {
+  const summaries = getZhSummariesMap();
+  const timestamps = getTimestampsMap();
+  if (meta.summaryZh?.trim()) {
+    summaries[slug] = meta.summaryZh.trim();
+  }
+  if (meta.addedAt) {
+    timestamps[slug] = meta.addedAt;
+  }
+  return { summaries, timestamps };
+}
 
 interface EngagementCounter {
   installCopies: number;
@@ -110,6 +160,20 @@ function getLocalSkillsRoot(): string {
   return path.join(process.cwd(), "skills");
 }
 
+function countNestedFilesLocal(dir: string, depth = 0): number {
+  if (depth > 3 || !fs.existsSync(dir)) return 0;
+  let total = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    if (entry.isDirectory()) {
+      total += countNestedFilesLocal(path.join(dir, entry.name), depth + 1);
+    } else if (entry.isFile()) {
+      total += 1;
+    }
+  }
+  return total;
+}
+
 function loadLocalSkills(): SkillDetail[] {
   const root = getLocalSkillsRoot();
   if (!fs.existsSync(root)) return [];
@@ -137,12 +201,16 @@ function loadLocalSkills(): SkillDetail[] {
 
     const engagement = getEngagement(slug);
     const featured = isFeaturedSkill(slug);
-    const fileCount = files.length;
+    const fileCount = Math.max(files.length, countNestedFilesLocal(skillDir));
+    const zhMap = getZhSummariesMap();
+    const tsMap = getTimestampsMap();
+    const addedAt = tsMap[slug] || stat.mtime.toISOString();
 
     results.push({
       slug,
       name: parsed.name,
       description: parsed.description,
+      descriptionZh: zhMap[slug],
       category: parsed.category,
       tags: parsed.tags,
       version: parsed.version,
@@ -164,13 +232,15 @@ function loadLocalSkills(): SkillDetail[] {
       source: "local",
       githubUrl: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${slug}`,
       rawPath: `/api/skills/${slug}/raw`,
-      updatedAt: stat.mtime.toISOString(),
+      updatedAt: addedAt,
+      addedAt,
       rawMarkdown,
       body: parsed.body,
       headings: parsed.headings,
       files,
       install: buildInstallCommands({
         slug,
+        skillName: parsed.name,
         githubRepo: cfg.githubRepo,
         branch: cfg.branch,
         skillsPath: cfg.skillsPath,
@@ -233,6 +303,7 @@ async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
 
   const prefix = `${cfg.skillsPath.replace(/^\/+|\/+$/g, "")}/`;
   const filesBySlug = new Map<string, Set<string>>();
+  const blobCountBySlug = new Map<string, number>();
   const slugsWithSkillMd = new Set<string>();
 
   for (const item of treeData.tree) {
@@ -251,6 +322,9 @@ async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
       filesBySlug.set(slug, set);
     }
     set.add(topEntry);
+    if (item.type === "blob" && !parts.some((seg) => seg.startsWith("."))) {
+      blobCountBySlug.set(slug, (blobCountBySlug.get(slug) ?? 0) + 1);
+    }
     if (parts.length === 2 && topEntry === "SKILL.md" && item.type === "blob") {
       slugsWithSkillMd.add(slug);
     }
@@ -275,12 +349,16 @@ async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
         const files = Array.from(filesBySlug.get(slug) ?? ["SKILL.md"]).sort();
         const engagement = getEngagement(slug);
         const featured = isFeaturedSkill(slug);
-        const fileCount = files.length;
+        const fileCount = Math.max(files.length, blobCountBySlug.get(slug) ?? files.length);
+        const zhMap = getZhSummariesMap();
+        const tsMap = getTimestampsMap();
+        const addedAt = tsMap[slug] || nowIso;
 
         return {
           slug,
           name: parsed.name,
           description: parsed.description,
+          descriptionZh: zhMap[slug],
           category: parsed.category,
           tags: parsed.tags,
           version: parsed.version,
@@ -302,13 +380,15 @@ async function loadGitHubSkills(): Promise<SkillDetail[] | null> {
           source: "github",
           githubUrl: `https://github.com/${cfg.githubRepo}/tree/${cfg.branch}/${cfg.skillsPath}/${slug}`,
           rawPath: `/api/skills/${slug}/raw`,
-          updatedAt: nowIso,
+          updatedAt: addedAt,
+          addedAt,
           rawMarkdown,
           body: parsed.body,
           headings: parsed.headings,
           files,
           install: buildInstallCommands({
             slug,
+            skillName: parsed.name,
             githubRepo: cfg.githubRepo,
             branch: cfg.branch,
             skillsPath: cfg.skillsPath,
@@ -361,7 +441,7 @@ export interface ListSkillsOptions {
   category?: string;
   tag?: string;
   featured?: boolean;
-  sort?: "hot" | "recommended" | "name";
+  sort?: "hot" | "recommended" | "new" | "name";
   refresh?: boolean;
 }
 
@@ -417,9 +497,10 @@ export async function listSkills(options: ListSkillsOptions = {}): Promise<ListS
     if (category && category !== "all" && skill.category !== category) return false;
     if (tag && !skill.tags.some((t) => t.toLowerCase() === tag)) return false;
     if (q) {
-      const hay =
-        `${skill.slug} ${skill.name} ${skill.description} ${skill.tags.join(" ")} ${skill.category}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+      const catZh = CATEGORY_LABELS[skill.category]?.zh || "";
+      const catEn = CATEGORY_LABELS[skill.category]?.en || "";
+      const hay = `${skill.slug} ${skill.name} ${skill.author} ${skill.description} ${skill.descriptionZh || ""} ${skill.tags.join(" ")} ${skill.category} ${catZh} ${catEn}`;
+      if (!matchesSkillSearchQuery(hay, q)) return false;
     }
     return true;
   });
@@ -427,6 +508,11 @@ export async function listSkills(options: ListSkillsOptions = {}): Promise<ListS
   const sortMode = options.sort ?? "hot";
   const sorted = [...filtered].sort((a, b) => {
     if (sortMode === "name") return a.name.localeCompare(b.name);
+    if (sortMode === "new") {
+      const ta = Date.parse(a.addedAt || a.updatedAt) || 0;
+      const tb = Date.parse(b.addedAt || b.updatedAt) || 0;
+      return tb - ta || b.hotScore - a.hotScore;
+    }
     if (sortMode === "recommended") {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
       return b.hotScore - a.hotScore || a.name.localeCompare(b.name);

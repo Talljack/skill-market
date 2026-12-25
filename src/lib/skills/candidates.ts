@@ -1,14 +1,9 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  parseSkillMarkdown,
-  resolveSkillImportUrl,
-  SKILL_CATEGORIES,
-  SKILL_SLUG_REGEX,
-  type SkillCategory,
-} from "./parser.ts";
-import { getSkillMarketConfig, publishSkill } from "./registry.ts";
+import { importAndPublishFullSkill } from "./directory-sync.ts";
+import { SKILL_CATEGORIES, SKILL_SLUG_REGEX, type SkillCategory } from "./parser.ts";
+import { getSkillMarketConfig } from "./registry.ts";
 
 export type CandidateStatus = "pending" | "approved" | "rejected";
 
@@ -195,13 +190,23 @@ export async function reviewCandidate(params: {
   ok: boolean;
   status?: CandidateStatus;
   publishedSlug?: string;
+  fileCount?: number;
   url?: string;
   error?: string;
 }> {
   const { store, sha } = await loadCandidateStore();
-  const idx = store.candidates.findIndex((c) => c.id === params.id);
+  const needle = params.id.trim();
+  let idx = store.candidates.findIndex((c) => c.id === needle);
   if (idx === -1) {
-    return { ok: false, error: "Candidate not found" };
+    idx = store.candidates.findIndex(
+      (c) => c.slug.toLowerCase() === needle.toLowerCase() && c.status === "pending",
+    );
+  }
+  if (idx === -1) {
+    idx = store.candidates.findIndex((c) => c.slug.toLowerCase() === needle.toLowerCase());
+  }
+  if (idx === -1) {
+    return { ok: false, error: `Candidate "${needle}" not found` };
   }
 
   const candidate = store.candidates[idx];
@@ -223,12 +228,6 @@ export async function reviewCandidate(params: {
     return { ok: true, status: "rejected" };
   }
 
-  // Approve: SSRF-safe fetch of full SKILL.md -> publish to main -> update candidate store
-  const resolved = resolveSkillImportUrl(candidate.sourceUrl);
-  if (!resolved || resolved.rawUrls.length === 0) {
-    return { ok: false, error: "Blocked or unsupported candidate source URL" };
-  }
-
   const targetSlug = (params.slug?.trim().toLowerCase() || candidate.slug).trim();
   if (!SKILL_SLUG_REGEX.test(targetSlug)) {
     return { ok: false, error: "Invalid skill slug format" };
@@ -239,31 +238,12 @@ export async function reviewCandidate(params: {
       ? params.category
       : candidate.category;
 
-  const res = await fetch(resolved.rawUrls[0], {
-    headers: { "User-Agent": "SkillMarket-Admin-Approve" },
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    return { ok: false, error: `Failed to fetch SKILL.md (${res.status})` };
-  }
-
-  const rawMarkdown = await res.text();
-  if (rawMarkdown.trim().length < 40) {
-    return { ok: false, error: "Fetched SKILL.md is too short or empty" };
-  }
-
-  const parsed = parseSkillMarkdown(rawMarkdown, targetSlug);
-  const publishResult = await publishSkill({
+  const publishResult = await importAndPublishFullSkill({
+    sourceUrl: candidate.sourceUrl,
     slug: targetSlug,
-    name: parsed.name || candidate.name,
-    description: parsed.description || candidate.summaryEn || candidate.summaryZh,
     category: targetCategory,
-    tags: parsed.tags.length > 0 ? parsed.tags : candidate.tags,
-    version: parsed.version || "1.0.0",
-    author: parsed.author && parsed.author !== "Talljack" ? parsed.author : candidate.repo,
-    license: parsed.license || "MIT",
-    compatibility: parsed.compatibility,
-    body: parsed.body.trim().length >= 40 ? parsed.body : rawMarkdown,
+    summaryZh: candidate.summaryZh,
+    fallbackAuthor: candidate.repo,
     commitMessage: `feat(skills): approve candidate ${targetSlug} from ${candidate.repo}`,
   });
 
@@ -290,6 +270,7 @@ export async function reviewCandidate(params: {
       ok: true,
       status: "approved",
       publishedSlug: targetSlug,
+      fileCount: publishResult.fileCount,
       url: `/skills/${targetSlug}`,
       error: `Skill published, but candidate list update failed: ${saved.error}`,
     };
@@ -299,6 +280,7 @@ export async function reviewCandidate(params: {
     ok: true,
     status: "approved",
     publishedSlug: targetSlug,
+    fileCount: publishResult.fileCount,
     url: `/skills/${targetSlug}`,
   };
 }

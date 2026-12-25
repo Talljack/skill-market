@@ -27,7 +27,10 @@ export default async function SkillsPage({
   const isZh = locale === "zh";
 
   const initialCategory = params.category?.trim() || "all";
-  const initialView = params.view === "hot" || params.view === "recommended" ? params.view : "all";
+  const initialView =
+    params.view === "hot" || params.view === "recommended" || params.view === "new"
+      ? params.view
+      : "all";
   const initialQuery = params.q?.trim() || "";
 
   return (
