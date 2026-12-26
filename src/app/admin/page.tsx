@@ -123,7 +123,7 @@ export default function AdminPage() {
     text: string;
   } | null>(null);
   const [mcpRadar, setMcpRadar] = useState<McpCandidatesResponse | null>(null);
-  const [mcpRadarTab, setMcpRadarTab] = useState<McpCandidateStatus>("pending");
+  const [mcpRadarTab, setMcpRadarTab] = useState<McpCandidateStatus | "all">("bookmarked");
   const [mcpBusyId, setMcpBusyId] = useState<string | null>(null);
 
   const mcpEndpoint = useMemo(() => {
@@ -1102,21 +1102,26 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5">
-                {(["pending", "bookmarked", "rejected"] as const).map((st) => {
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(["bookmarked", "pending", "all", "rejected"] as const).map((st) => {
                   const label =
-                    st === "pending"
+                    st === "all"
                       ? isZh
-                        ? "新发现"
-                        : "New"
-                      : st === "bookmarked"
+                        ? "全部"
+                        : "All"
+                      : st === "pending"
                         ? isZh
-                          ? "已收藏"
-                          : "Saved"
-                        : isZh
-                          ? "已忽略"
-                          : "Ignored";
-                  const count = mcpRadar?.counts[st] ?? 0;
+                          ? "新发现"
+                          : "New"
+                        : st === "bookmarked"
+                          ? isZh
+                            ? "已收藏"
+                            : "Saved"
+                          : isZh
+                            ? "已忽略"
+                            : "Ignored";
+                  const count =
+                    st === "all" ? (mcpRadar?.candidates.length ?? 0) : (mcpRadar?.counts[st] ?? 0);
                   return (
                     <button
                       key={st}
@@ -1138,8 +1143,8 @@ export default function AdminPage() {
             </div>
 
             {(() => {
-              const radarItems = (mcpRadar?.candidates || []).filter(
-                (c) => c.status === mcpRadarTab,
+              const radarItems = (mcpRadar?.candidates || []).filter((c) =>
+                mcpRadarTab === "all" ? true : c.status === mcpRadarTab,
               );
               if (radarItems.length === 0) {
                 return (
