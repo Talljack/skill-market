@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/skills`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/mcps`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/publish`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...skillEntries,
     ...(siteConfig.features.aiStudio

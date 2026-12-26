@@ -52,6 +52,7 @@ export function Navbar() {
 
   const navItems = [
     { href: "/skills", label: locale === "zh" ? "Skill 市场" : "Skills" },
+    { href: "/mcps", label: locale === "zh" ? "MCP 目录" : "MCPs" },
     { href: "/publish", label: locale === "zh" ? "发布 Skill" : "Publish" },
     ...(siteConfig.features.aiStudio ? [{ href: "/app", label: dict.nav.studio }] : []),
     ...(siteConfig.features.agentSearch

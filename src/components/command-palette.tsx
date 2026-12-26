@@ -222,6 +222,14 @@ export default function CommandPalette() {
         run: () => router.push("/skills"),
       },
       {
+        id: "mcps",
+        kind: "action",
+        group: dict.command.groupPages,
+        label: isZh ? "浏览精选 MCP 目录 & 导出 mcp.json" : "Browse Curated MCP Directory",
+        icon: ArrowRight,
+        run: () => router.push("/mcps"),
+      },
+      {
         id: "hot-ranking",
         kind: "action",
         group: dict.command.groupPages,
