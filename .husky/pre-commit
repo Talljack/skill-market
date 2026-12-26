@@ -1,1 +1,13 @@
 pnpm exec lint-staged
+
+# >>> KeyBox Secret Guard >>>
+if [ "${KEYBOX_GUARD_SKIP:-0}" != "1" ]; then
+  KB_GUARD_BIN="/Applications/KeyBox.app/Contents/MacOS/kb"
+  if [ ! -x "$KB_GUARD_BIN" ]; then
+    KB_GUARD_BIN="$(command -v kb 2>/dev/null || true)"
+  fi
+  if [ -n "$KB_GUARD_BIN" ] && [ -x "$KB_GUARD_BIN" ]; then
+    "$KB_GUARD_BIN" scan --staged --quiet || exit 1
+  fi
+fi
+# <<< KeyBox Secret Guard <<<

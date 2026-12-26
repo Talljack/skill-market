@@ -12,6 +12,8 @@
     "preinstall": "node -e \"if(!/pnpm/.test(process.env.npm_execpath||'')){console.error('\\nError: This repository uses pnpm exclusively. Run: pnpm install\\n');process.exit(1)}\"",
     "prepare": "husky",
     "dev": "next dev",
+    "dev:kb": "kb run -- next dev",
+    "env:push": "kb push vercel --env prod",
     "build": "next build",
     "start": "next start",
     "lint": "biome check --error-on-warnings .",

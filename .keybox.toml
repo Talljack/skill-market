@@ -1,0 +1,6 @@
+# KeyBox zero-plaintext project config for skill-market
+# Safe to commit to Git — contains only KeyBox vault references, never raw secrets.
+# Run `kb trust` once on this Mac, then `kb run -- pnpm dev` or `kb push vercel --env prod`.
+
+[env]
+SKILL_MARKET_ADMIN_TOKEN = "skill-market-admin/skill-market"
