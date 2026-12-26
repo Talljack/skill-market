@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:23:36.285Z",
+  "updatedAt": "2026-12-26T02:06:50.734Z",
   "candidates": [
     {
       "id": "arabic-text-doctor-my379nx9",
@@ -43,8 +43,10 @@
         "publishing"
       ],
       "rawPreview": "---\nname: first-reader\ndescription: Beta readers for any draft, run by simulating how a real reader experiences it, moment by moment. A skim gate, a no-lookahead timed read producing an attention transcript with quit points, a recall test of what a reader remembers the next day, and a trust ledger of the implied author. Use when the user asks for a beta read, beta readers, test readers, human review, reader review, to read something like a human, to be a first reader, whether a piece holds attention or will actually get read, for a quick read of whether a busy skimmer would even open a post, what readers will remember or take away tomorrow, where readers stop reading or bounce, or why a draf",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:36.285Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-25T16:23:36.285Z",
+      "reviewedAt": "2026-12-26T02:06:46.584Z",
+      "publishedSlug": "first-reader"
     },
     {
       "id": "data-picture-my379nx9",
@@ -65,8 +67,10 @@
         "ui"
       ],
       "rawPreview": "---\nname: taste-data-picture\ndescription: Make a page claim visible as a time trace, comparison, range, schedule or meter. Use it when the reader needs to see a relationship between quantities or events.\n---\n\n# Data picture\n\n1. Finish “in one second I should see …” with a change, difference, span or limit. Place the figure beside the decision it supports. Use ordinary text for one isolated number. Keep exact lookup in a table.\n2. Pick the geometry from that sentence. Put releases and rollbacks on the same clock as a latency line, with a horizontal budget. For sequence alone, place events on one time rail. Compare the same room, dates, fees and terms with bars from zero on one scale. Put each",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:36.285Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-25T16:23:36.285Z",
+      "reviewedAt": "2026-12-26T02:06:48.048Z",
+      "publishedSlug": "taste-data-picture"
     },
     {
       "id": "diagnosing-superpowers-my379nx9",
@@ -109,8 +113,10 @@
         "interface-contracts"
       ],
       "rawPreview": "---\nname: parallel-feature-development\ndescription: Coordinate parallel feature development with file ownership strategies, conflict avoidance rules, and integration patterns for multi-agent implementation. Use this skill when decomposing a large feature into independent work streams, when two or more agents need to implement different layers of the same system simultaneously, when establishing file ownership to prevent merge conflicts in a shared codebase, when designing interface contracts so parallel implementers can build against each other's APIs before they are ready, or when deciding whether to use vertical slices versus horizontal layers for a full-stack feature.\nversion: 1.0.2\n---\n\n",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-26T02:06:48.971Z",
+      "publishedSlug": "parallel-feature-development"
     },
     {
       "id": "wcag-audit-patterns-my2o2ejl",
@@ -173,8 +179,10 @@
         "parallel-agents"
       ],
       "rawPreview": "---\nname: parallel-debugging\ndescription: Debug complex issues using competing hypotheses with parallel investigation, evidence collection, and root cause arbitration. Use this skill when debugging bugs with multiple potential causes, performing root cause analysis, or organizing parallel investigation workflows.\nversion: 1.0.2\n---\n\n# Parallel Debugging\n\nFramework for debugging complex issues using the Analysis of Competing Hypotheses (ACH) methodology with parallel agent investigation.\n\n## When to Use This Skill\n\n- Bug has multiple plausible root causes\n- Initial debugging attempts haven't identified the issue\n- Issue spans multiple modules or components\n- Need systematic root cause analysi",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-26T02:06:49.935Z",
+      "publishedSlug": "parallel-debugging"
     },
     {
       "id": "13c-metabolic-flux-my2o2ejl",
@@ -370,8 +378,10 @@
         "safety"
       ],
       "rawPreview": "---\nname: finishing-a-development-branch\ndescription: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work\n---\n\n# Finishing a Development Branch\n\n## Overview\n\n**Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.\n\n**Announce at start:** \"I'm using the finishing-a-development-branch skill to complete this work.\"\n\n## Never-committed files are not yours to delete\n\nA file in a worktree that was never committed (anything `git status\n--porcelain` lists) exists nowhere else: not on any branch, not in git\nhistory, not recoverable. Do not delete it yourself, by any route: no\n`rm`, no `git clean`, no `git s",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-26T02:06:42.803Z",
+      "publishedSlug": "finishing-a-development-branch"
     },
     {
       "id": "accesslint-diff-my17uhgm",
@@ -545,8 +555,10 @@
         "anti-hallucination"
       ],
       "rawPreview": "---\nname: notary\ndescription: >\n  Makes every number in a report traceable. Before stating results, metrics,\n  counts, timings or any other figure, the agent writes a receipt for each one\n  (the file and exact quote, the logged command output, the calculation, or the\n  user's words) and a checker verifies them against the real files and tool\n  output. Unmeasured values are written N/A, never 0. Use when reporting\n  experiment results, benchmarks, metrics, data analysis, test counts, costs or\n  any summary full of numbers, and when the user says \"notary\", \"receipts\", \"show your\n  sources\", \"where does this number come from\", \"don't make up numbers\".\nlicense: Apache-2.0\nmetadata:\n  author: rui",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-26T02:06:44.862Z",
+      "publishedSlug": "notary"
     },
     {
       "id": "advisor-orchestrator-worker-my0dt7ui",
@@ -612,8 +624,10 @@
         "feedback-cost"
       ],
       "rawPreview": "---\nname: test-value\ndescription: Improve test value and feedback cost when auditing slow, flaky, redundant or brittle tests; choosing tests during implementation; or reviewing test changes before a commit or PR. Keep ordinary implementation and pre-commit use scoped to the affected behavior, not a repository-wide audit.\nmetadata:\n  internal: true\n---\n\n# Test Value\n\nProtect outcomes worth preserving at a cost proportionate to their risk. Test counts, coverage percentages and green runs are evidence, not substitutes for product judgment. When an AI writes both implementation and tests, check whether they share the same mistaken assumption.\n\n## Choose the scope\n\nPreserve the user's existing au",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-26T02:06:50.734Z",
+      "publishedSlug": "test-value"
     }
   ]
 }
