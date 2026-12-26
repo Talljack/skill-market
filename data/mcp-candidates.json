@@ -1,6 +1,126 @@
 {
-  "updatedAt": "2026-12-26T02:16:00.000Z",
+  "updatedAt": "2026-12-26T07:00:06.573Z",
   "candidates": [
+    {
+      "id": "mcp-gemini-cli-my42kuul",
+      "slug": "gemini-cli",
+      "name": "gemini-cli",
+      "repo": "google-gemini/gemini-cli",
+      "repoUrl": "https://github.com/google-gemini/gemini-cli",
+      "stars": 110274,
+      "transport": "stdio",
+      "installCmd": "npx -y @google/gemini-cli",
+      "qualityScore": 92,
+      "summaryZh": "Google 官方开源终端 AI Agent，内置 MCP 客户端，可直接调用外部 MCP 工具完成代码生成、文件操作与终端任务。",
+      "summaryEn": "Google's official open-source terminal AI agent with built-in MCP client support for code generation and tool use.",
+      "tags": [
+        "ai-agent",
+        "cli",
+        "mcp-client"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-26T07:00:06.573Z"
+    },
+    {
+      "id": "mcp-registry-my42kuum",
+      "slug": "registry",
+      "name": "registry",
+      "repo": "modelcontextprotocol/registry",
+      "repoUrl": "https://github.com/modelcontextprotocol/registry",
+      "stars": 7604,
+      "transport": "http",
+      "installCmd": "docker compose up -d",
+      "qualityScore": 88,
+      "summaryZh": "MCP 官方社区注册表服务，为 MCP 客户端提供服务器发现与列表 API，是构建 MCP 生态工具链的基础设施。",
+      "summaryEn": "Official community-driven MCP registry service providing server discovery and listing APIs for MCP clients.",
+      "tags": [
+        "registry",
+        "mcp",
+        "infrastructure"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-26T07:00:06.573Z"
+    },
+    {
+      "id": "mcp-obsidian-local-rest-api-my42kuum",
+      "slug": "obsidian-local-rest-api",
+      "name": "obsidian-local-rest-api",
+      "repo": "coddingtonbear/obsidian-local-rest-api",
+      "repoUrl": "https://github.com/coddingtonbear/obsidian-local-rest-api",
+      "stars": 3324,
+      "transport": "http",
+      "installCmd": "obsidian://show-plugin?id=obsidian-local-rest-api",
+      "qualityScore": 86,
+      "summaryZh": "为 Obsidian 仓库提供安全 REST API 与 MCP 服务器，让 AI Agent 直接读写笔记、搜索内容并执行条件写入。",
+      "summaryEn": "Secure REST API and MCP server for Obsidian vaults, enabling agents to read, write, and search notes.",
+      "tags": [
+        "obsidian",
+        "notes",
+        "rest-api"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-26T07:00:06.573Z"
+    },
+    {
+      "id": "mcp-mcp-chrome-my42kuum",
+      "slug": "mcp-chrome",
+      "name": "mcp-chrome",
+      "repo": "hangwin/mcp-chrome",
+      "repoUrl": "https://github.com/hangwin/mcp-chrome",
+      "stars": 12602,
+      "transport": "http",
+      "installCmd": "npx -y mcp-chrome-bridge",
+      "qualityScore": 85,
+      "summaryZh": "基于 Chrome 扩展的 MCP 服务器，将浏览器功能暴露给 AI 助手，支持复杂浏览器自动化、内容分析与语义搜索。",
+      "summaryEn": "Chrome extension-based MCP server exposing browser automation, content analysis, and semantic search to AI assistants.",
+      "tags": [
+        "browser",
+        "automation",
+        "chrome"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-26T07:00:06.573Z"
+    },
+    {
+      "id": "mcp-mobilebuildmcp-my42kuum",
+      "slug": "mobilebuildmcp",
+      "name": "MobileBuildMCP",
+      "repo": "getsentry/MobileBuildMCP",
+      "repoUrl": "https://github.com/getsentry/MobileBuildMCP",
+      "stars": 6692,
+      "transport": "stdio",
+      "installCmd": "npx -y mobilebuildmcp",
+      "qualityScore": 84,
+      "summaryZh": "Sentry 出品的 MCP 服务器与 CLI，为 AI Agent 提供 iOS 与 macOS 项目的构建、模拟器与 Xcode 工具能力。",
+      "summaryEn": "Sentry's MCP server and CLI providing iOS and macOS build, simulator, and Xcode tools for AI agents.",
+      "tags": [
+        "ios",
+        "xcode",
+        "mobile-build"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-26T07:00:06.573Z"
+    },
+    {
+      "id": "mcp-kicad-mcp-server-my42kuum",
+      "slug": "kicad-mcp-server",
+      "name": "KiCAD-MCP-Server",
+      "repo": "mixelpixx/KiCAD-MCP-Server",
+      "repoUrl": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+      "stars": 4139,
+      "transport": "stdio",
+      "installCmd": "pip install kicad-mcp-server",
+      "qualityScore": 83,
+      "summaryZh": "KiCAD MCP 服务器，让 AI 助手直接操作 PCB 设计软件，实现原理图与电路板设计的自动化工作流。",
+      "summaryEn": "KiCAD MCP server enabling AI assistants to automate PCB and schematic design workflows directly.",
+      "tags": [
+        "kicad",
+        "eda",
+        "pcb-design"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-26T07:00:06.573Z"
+    },
     {
       "id": "mcp-github-mcp-server-my379wdi",
       "slug": "github-mcp-server",
@@ -13,7 +133,12 @@
       "qualityScore": 95,
       "summaryZh": "GitHub 官方 MCP 服务器，让 AI Agent 直接连接 GitHub 平台，读取仓库和代码、管理 Issue 和 PR、分析 CI/CD 工作流。",
       "summaryEn": "Official GitHub MCP server connecting AI agents to GitHub for repository management, issue/PR automation, and CI/CD intelligence.",
-      "tags": ["github", "mcp", "devops", "code-analysis"],
+      "tags": [
+        "github",
+        "mcp",
+        "devops",
+        "code-analysis"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-25T16:23:47.238Z",
       "reviewedAt": "2026-12-26T02:06:51.786Z"
@@ -30,7 +155,12 @@
       "qualityScore": 95,
       "summaryZh": "微软官方 Playwright MCP：基于无障碍快照树驱动真实浏览器，无需像素截图即可稳定完成表单填写、页面点击与 E2E 自动化测试。",
       "summaryEn": "Official Microsoft Playwright MCP server driving real browsers via accessibility snapshots for reliable web automation and E2E testing.",
-      "tags": ["browser", "playwright", "testing", "mcp"],
+      "tags": [
+        "browser",
+        "playwright",
+        "testing",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -47,7 +177,12 @@
       "qualityScore": 94,
       "summaryZh": "MCP 官方参考实现中的结构化分步推理工具，支持动态修正思路、假设分支与复杂架构/排障问题的深度链式思考。",
       "summaryEn": "Official MCP reference server for structured, reflective step-by-step problem solving with branching and revision.",
-      "tags": ["reasoning", "official", "workflow", "mcp"],
+      "tags": [
+        "reasoning",
+        "official",
+        "workflow",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -64,7 +199,12 @@
       "qualityScore": 92,
       "summaryZh": "Chrome DevTools 官方 MCP：让编码 Agent 直接控制和检查实时 Chrome 浏览器，支持性能剖析、网络请求抓包、截图与控制台报错检查。",
       "summaryEn": "Official Chrome DevTools MCP letting coding agents inspect live Chrome browsers for performance, network, screenshots, and console logs.",
-      "tags": ["browser", "chrome-devtools", "debugging", "mcp"],
+      "tags": [
+        "browser",
+        "chrome-devtools",
+        "debugging",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-25T16:23:47.238Z",
       "reviewedAt": "2026-12-26T02:06:51.787Z"
@@ -81,7 +221,12 @@
       "qualityScore": 92,
       "summaryZh": "为 AI Agent 提供 IDE 级语义代码检索与符号级精准编辑能力（基于 LSP），大幅降低大型代码库重构时的 Token 消耗与误改率。",
       "summaryEn": "Powerful LSP-backed coding MCP toolkit giving agents semantic symbol retrieval and precision code editing across large repositories.",
-      "tags": ["lsp", "code-intelligence", "refactoring", "mcp"],
+      "tags": [
+        "lsp",
+        "code-intelligence",
+        "refactoring",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -98,7 +243,12 @@
       "qualityScore": 92,
       "summaryZh": "Supabase 官方远程 MCP：直接管理数据库表结构、执行 SQL 迁移、检查 RLS 安全顾问、查看线上日志与部署 Edge Functions。",
       "summaryEn": "Official Supabase MCP server to manage schemas, run migrations, check security advisors, inspect logs, and deploy Edge Functions.",
-      "tags": ["supabase", "postgres", "database", "mcp"],
+      "tags": [
+        "supabase",
+        "postgres",
+        "database",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -115,7 +265,12 @@
       "qualityScore": 91,
       "summaryZh": "Framelink Figma MCP：直接提取 Figma 设计稿的精准布局、间距、字体与样式结构喂给 Cursor / Claude，大幅提升设计稿还原度。",
       "summaryEn": "Provides compressed, structured Figma layout and style context directly to AI coding agents for high-fidelity UI implementation.",
-      "tags": ["figma", "design", "frontend", "mcp"],
+      "tags": [
+        "figma",
+        "design",
+        "frontend",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -132,7 +287,12 @@
       "qualityScore": 91,
       "summaryZh": "Cloudflare 官方系列远程 MCP：覆盖 Workers、D1、R2、KV、Observability 日志与官方文档检索，边缘全栈开发必备。",
       "summaryEn": "Official Cloudflare remote MCP servers covering Workers, D1, R2, KV, observability logs, and live documentation.",
-      "tags": ["cloudflare", "workers", "cloud", "mcp"],
+      "tags": [
+        "cloudflare",
+        "workers",
+        "cloud",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -149,7 +309,12 @@
       "qualityScore": 90,
       "summaryZh": "Context7 远程文档 MCP：实时拉取各主流开源库最新版本官方文档与代码示例，彻底解决大模型 API 幻觉与版本过时问题。",
       "summaryEn": "Provides up-to-date, version-specific documentation context for AI agents via MCP, eliminating stale API hallucinations.",
-      "tags": ["docs", "mcp", "llm", "vibe-coding"],
+      "tags": [
+        "docs",
+        "mcp",
+        "llm",
+        "vibe-coding"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-25T16:23:47.238Z",
       "reviewedAt": "2026-12-26T02:06:51.787Z"
@@ -166,7 +331,12 @@
       "qualityScore": 90,
       "summaryZh": "Postgres MCP Pro：支持只读/受限模式安全连接 PostgreSQL，自动执行 EXPLAIN 分析、索引调优建议与数据库健康度体检。",
       "summaryEn": "Postgres MCP Pro offering safe restricted/read-only access, index tuning, EXPLAIN analysis, and database health checks.",
-      "tags": ["postgres", "sql", "database", "mcp"],
+      "tags": [
+        "postgres",
+        "sql",
+        "database",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -183,7 +353,12 @@
       "qualityScore": 90,
       "summaryZh": "Firecrawl 官方 MCP：把任意网页、JS 动态渲染站或整站文档一键转为干净 Markdown 与结构化 JSON，适合深度调研与竞品抓取。",
       "summaryEn": "Official Firecrawl MCP server for web search, JS-rendered scraping, crawling, and clean Markdown extraction for AI agents.",
-      "tags": ["scraping", "search", "web", "mcp"],
+      "tags": [
+        "scraping",
+        "search",
+        "web",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -200,7 +375,12 @@
       "qualityScore": 89,
       "summaryZh": "零安装远程 GitMCP：把任意 GitHub 开源仓库 URL 换成 gitmcp.io 即可秒变专属文档与代码检索 MCP，消灭陌生库幻觉。",
       "summaryEn": "Free open-source remote MCP server turning any GitHub repository into a live searchable docs and code endpoint.",
-      "tags": ["github", "docs", "remote-mcp", "mcp"],
+      "tags": [
+        "github",
+        "docs",
+        "remote-mcp",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -217,7 +397,12 @@
       "qualityScore": 89,
       "summaryZh": "Exa 语义搜索 MCP：专为 AI Agent 设计的高信噪比全网实时搜索、代码上下文检索与公司/论文调研工具。",
       "summaryEn": "Official Exa MCP server providing real-time neural web search, code context lookup, and deep research for AI agents.",
-      "tags": ["search", "research", "web", "mcp"],
+      "tags": [
+        "search",
+        "research",
+        "web",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -234,7 +419,12 @@
       "qualityScore": 89,
       "summaryZh": "Notion 官方 MCP Server：让 Agent 直接读写 Notion 页面、查询 Database 表格与同步技术文档/知识库。",
       "summaryEn": "Official Notion MCP server enabling agents to search, read, create, and update Notion pages and databases.",
-      "tags": ["notion", "docs", "productivity", "mcp"],
+      "tags": [
+        "notion",
+        "docs",
+        "productivity",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -251,7 +441,12 @@
       "qualityScore": 89,
       "summaryZh": "Sentry 官方远程 MCP：直接把线上报错堆栈、Issue 影响范围与 Seer 根因分析拉进编程会话，排障闭环一步到位。",
       "summaryEn": "Official Sentry MCP server bringing live production error traces, issues, and root-cause context into coding agents.",
-      "tags": ["sentry", "observability", "debugging", "mcp"],
+      "tags": [
+        "sentry",
+        "observability",
+        "debugging",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -268,7 +463,12 @@
       "qualityScore": 89,
       "summaryZh": "Stripe 官方远程 MCP：直接查询客户、订阅、价格 SKU、发票状态并检索最新 Stripe API 文档，独立 SaaS 支付联调利器。",
       "summaryEn": "Official Stripe MCP server for querying customers, subscriptions, products, invoices, and Stripe documentation.",
-      "tags": ["stripe", "payments", "saas", "mcp"],
+      "tags": [
+        "stripe",
+        "payments",
+        "saas",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -285,7 +485,12 @@
       "qualityScore": 88,
       "summaryZh": "AWS 官方开源 MCP 套件：覆盖 AWS 文档、CDK、CloudFormation、Cost Explorer 账单分析与 ECS/EKS 云原生运维。",
       "summaryEn": "Official AWS Labs MCP server suite for AWS documentation, CDK, cost analysis, and cloud infrastructure operations.",
-      "tags": ["aws", "cloud", "devops", "mcp"],
+      "tags": [
+        "aws",
+        "cloud",
+        "devops",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -302,7 +507,12 @@
       "qualityScore": 88,
       "summaryZh": "Grafana 官方 MCP：让 Agent 直接查询 Prometheus 指标、Loki 日志、仪表盘与告警状态，快速定位生产性能抖动。",
       "summaryEn": "Official Grafana MCP server to query Prometheus metrics, Loki logs, dashboards, and incident alerts directly from AI agents.",
-      "tags": ["grafana", "observability", "monitoring", "mcp"],
+      "tags": [
+        "grafana",
+        "observability",
+        "monitoring",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -319,7 +529,12 @@
       "qualityScore": 88,
       "summaryZh": "为 Claude Desktop 等客户端赋予本机终端执行、长驻进程管理、文件搜索与精准 Diff 代码编辑能力。",
       "summaryEn": "Gives desktop AI clients terminal control, background process management, fast file search, and diff-based file editing.",
-      "tags": ["terminal", "desktop", "filesystem", "mcp"],
+      "tags": [
+        "terminal",
+        "desktop",
+        "filesystem",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -336,7 +551,12 @@
       "qualityScore": 88,
       "summaryZh": "Apify 官方 MCP：将数千个现成网页爬虫与社媒/电商/地图数据提取 Actor 暴露为标准 MCP 工具，即插即用。",
       "summaryEn": "Official Apify MCP server exposing thousands of ready-made web scrapers and data extraction Actors as MCP tools.",
-      "tags": ["scraping", "data", "automation", "mcp"],
+      "tags": [
+        "scraping",
+        "data",
+        "automation",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -353,7 +573,11 @@
       "qualityScore": 87,
       "summaryZh": "Tavily 官方实时搜索 MCP：提供面向大模型的低噪音网页搜索、正文抽取与整站地图抓取能力。",
       "summaryEn": "Official Tavily MCP server with real-time web search, content extraction, site mapping, and crawling for AI agents.",
-      "tags": ["search", "research", "mcp"],
+      "tags": [
+        "search",
+        "research",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -370,7 +594,12 @@
       "qualityScore": 87,
       "summaryZh": "本地代码智能图谱 MCP：将代码、文档和基础设施连接成持久图谱，支持 165 种语言和 17 个工具，强化跨文件代码理解。",
       "summaryEn": "Local code intelligence MCP server connecting code, docs, and infrastructure in a persistent graph across 165 languages.",
-      "tags": ["code-intelligence", "mcp", "ast", "code-analysis"],
+      "tags": [
+        "code-intelligence",
+        "mcp",
+        "ast",
+        "code-analysis"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-25T16:23:47.238Z",
       "reviewedAt": "2026-12-26T02:06:51.787Z"
@@ -387,7 +616,12 @@
       "qualityScore": 87,
       "summaryZh": "Docker 官方 MCP 网关与容器沙箱管理工具：用隔离容器统一托管本地多个 MCP Server、密钥与权限边界。",
       "summaryEn": "Official Docker MCP CLI plugin and gateway for running containerized, secret-isolated MCP servers safely.",
-      "tags": ["docker", "security", "gateway", "mcp"],
+      "tags": [
+        "docker",
+        "security",
+        "gateway",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -404,7 +638,12 @@
       "qualityScore": 86,
       "summaryZh": "Neon Serverless Postgres 官方 MCP：一键创建数据库分支、安全测试 Schema 迁移与查询慢 SQL。",
       "summaryEn": "Official Neon MCP server for creating database branches, testing migrations safely, and querying Serverless Postgres.",
-      "tags": ["neon", "postgres", "database", "mcp"],
+      "tags": [
+        "neon",
+        "postgres",
+        "database",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -421,7 +660,12 @@
       "qualityScore": 86,
       "summaryZh": "Redis 官方 MCP Server：通过自然语言管理 Redis 键值、哈希、流、向量检索与缓存命中诊断。",
       "summaryEn": "Official Redis MCP server providing natural language management and vector/data search over Redis instances.",
-      "tags": ["redis", "cache", "database", "mcp"],
+      "tags": [
+        "redis",
+        "cache",
+        "database",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -438,7 +682,12 @@
       "qualityScore": 86,
       "summaryZh": "Browserbase + Stagehand 云端无头浏览器 MCP：无需本机装 Chrome 即可在云端稳定执行多页并发采集与交互测试。",
       "summaryEn": "Cloud headless browser MCP powered by Browserbase and Stagehand for scalable web interaction and extraction.",
-      "tags": ["browser", "cloud", "automation", "mcp"],
+      "tags": [
+        "browser",
+        "cloud",
+        "automation",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -455,7 +704,12 @@
       "qualityScore": 85,
       "summaryZh": "E2B 云端安全代码沙箱 MCP：让 AI Agent 在隔离的 MicroVM 中安全运行 Python/JS 代码、分析数据与执行实验脚本。",
       "summaryEn": "Official E2B MCP server letting AI agents run untrusted code safely inside isolated cloud MicroVM sandboxes.",
-      "tags": ["sandbox", "code-execution", "security", "mcp"],
+      "tags": [
+        "sandbox",
+        "code-execution",
+        "security",
+        "mcp"
+      ],
       "status": "bookmarked",
       "discoveredAt": "2026-12-26T02:16:00.000Z",
       "reviewedAt": "2026-12-26T02:16:00.000Z"
@@ -472,7 +726,12 @@
       "qualityScore": 88,
       "summaryZh": "n8n 是开源工作流自动化平台，内置 AI 能力，支持 1500+ 集成，可自托管或云端部署，让 AI Agent 编排复杂自动化流程。",
       "summaryEn": "Open-source workflow automation platform with native AI capabilities and 1500+ integrations.",
-      "tags": ["automation", "workflow", "ai-agents", "integrations"],
+      "tags": [
+        "automation",
+        "workflow",
+        "ai-agents",
+        "integrations"
+      ],
       "status": "pending",
       "discoveredAt": "2026-12-25T16:23:47.238Z"
     },
@@ -488,7 +747,12 @@
       "qualityScore": 85,
       "summaryZh": "Scrapling 是高性能网页抓取框架，支持从单次请求到大规模爬取，提供 MCP 接口让 AI Agent 获取和解析网页数据。",
       "summaryEn": "High-performance web scraping framework with MCP support for single requests to large-scale crawls.",
-      "tags": ["web-scraping", "crawler", "automation", "mcp"],
+      "tags": [
+        "web-scraping",
+        "crawler",
+        "automation",
+        "mcp"
+      ],
       "status": "pending",
       "discoveredAt": "2026-12-25T16:23:47.238Z"
     }

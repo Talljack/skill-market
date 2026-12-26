@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2026-12-26T02:06:50.734Z",
+  "updatedAt": "2026-12-26T06:59:51.458Z",
   "candidates": [
+    {
+      "id": "acquire-codebase-knowledge-my42kj6q",
+      "slug": "acquire-codebase-knowledge",
+      "name": "acquire-codebase-knowledge",
+      "repo": "github/awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "stars": 42441,
+      "sourceUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/acquire-codebase-knowledge/SKILL.md",
+      "category": "architecture",
+      "qualityScore": 84,
+      "summaryZh": "为现有代码库生成架构地图和入门文档，扫描多语言清单、CI/CD、容器和安全配置，帮助快速上手。",
+      "summaryEn": "Maps and documents an existing codebase, scanning multi-language manifests, CI/CD, containers and security config for fast onboarding.",
+      "tags": [
+        "codebase-mapping",
+        "onboarding",
+        "architecture",
+        "documentation"
+      ],
+      "rawPreview": "---\nname: acquire-codebase-knowledge\ndescription: 'Use this skill when the user explicitly asks to map, document, or onboard into an existing codebase. Trigger for prompts like \"map this codebase\", \"document this architecture\", \"onboard me to this repo\", or \"create codebase docs\". Do not trigger for routine feature implementation, bug fixes, or narrow code edits unless the user asks for repository-level discovery.'\nlicense: MIT\ncompatibility: 'Cross-platform. Requires Python 3.8+ and git. Run scripts/scan.py from the target project root.'\nmetadata:\n  version: \"1.3\"\n  enhancements: 'Multi-language manifests; CI/CD pipelines; containers and orchestration; language metrics; security and complia",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "3d-printing-my42kj6q",
+      "slug": "3d-printing",
+      "name": "3d-printing",
+      "repo": "github/awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "stars": 42441,
+      "sourceUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/3d-printing/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 83,
+      "summaryZh": "设计可3D打印的零件与装配体，覆盖 CAD 建模、公差、螺纹、导出 STL/3MF 和切片打印全流程。",
+      "summaryEn": "Designs 3D-printable parts and assemblies across CAD tools, covering clearances, threads, mesh checks, slicing and print-host setup.",
+      "tags": [
+        "3d-printing",
+        "cad",
+        "freecad",
+        "manufacturing"
+      ],
+      "rawPreview": "---\nname: 3d-printing\ndescription: 'Design 3D-printable parts and assemblies, and model them in FreeCAD, Blender, SketchUp, SOLIDWORKS, Autodesk Inventor, Rhino, OpenSCAD, or other CAD software. Use when asked to model a part for printing; size clearances for parts that assemble or move right off the print bed; add clearance holes, tapped or printed threads, heat-set inserts, nut traps, or screw bosses for UNC, UNF, or ISO metric fasteners; export STL, 3MF, or STEP; check a mesh; slice one or more models into a print-ready G-code file with a slicer command line; set up, reach, or upload to a print host such as OctoPrint, or Klipper with Moonraker, Mainsail, or Fluidd; or choose a printer, sl",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "project-graveyard-my42kj6q",
+      "slug": "project-graveyard",
+      "name": "project-graveyard",
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "repoUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "stars": 149432,
+      "sourceUrl": "https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/agent_skills/project-graveyard/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 82,
+      "summaryZh": "扫描本地死项目，从 git 历史做尸检，找出最值得复活的项目并帮助交付，解决开发者半途而废的痛点。",
+      "summaryEn": "Scans local machine for abandoned side projects, autopsies git history, surfaces death patterns, and helps resurrect the most promising one.",
+      "tags": [
+        "side-projects",
+        "git",
+        "productivity",
+        "local"
+      ],
+      "rawPreview": "---\nname: project-graveyard\ndescription: >-\n  Scans the developer's machine for dead side projects, autopsies each one from\n  its git history (died at the payments wall, killed by a newer project,\n  finished but never shipped), surfaces their personal death patterns, and picks\n  the corpse most worth resurrecting — then helps ship it. Use when the user\n  mentions abandoned, unfinished, or old side projects, asks \"what should I\n  finish\", wants to revive or resurrect a project, says \"run the graveyard\",\n  wonders why they never finish anything, or is about to start a new project\n  that sounds like one they already built. Runs entirely locally.\nlicense: Apache-2.0\nmetadata:\n  author: \"Shubham ",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "skillopt-sleep-my42kj6q",
+      "slug": "skillopt-sleep",
+      "name": "skillopt-sleep",
+      "repo": "microsoft/SkillOpt",
+      "repoUrl": "https://github.com/microsoft/SkillOpt",
+      "stars": 20311,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/SkillOpt/main/plugins/claude-code/skills/skillopt-sleep/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 82,
+      "summaryZh": "让 Claude 代理从历史会话中自我改进，通过夜间睡眠周期挖掘重复任务、回放验证并整合记忆与技能。",
+      "summaryEn": "Enables Claude agents to self-improve from past sessions via a nightly sleep cycle that mines recurring tasks, replays and consolidates memory.",
+      "tags": [
+        "self-improvement",
+        "memory-consolidation",
+        "claude",
+        "agent-optimization"
+      ],
+      "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants their Claude agent to self-improve from past usage, asks about a nightly/offline 'sleep' or 'dream' cycle, memory/skill consolidation, or says things like 'make my agent better the more I use it', 'review my past sessions', 'learn my preferences', 'consolidate what you learned', 'run the sleep cycle', or wants to schedule background self-optimization. Drives the skillopt_sleep engine: harvest past sessions -> mine recurring tasks -> replay through a selected backend -> consolidate validated CLAUDE.md/SKILL.md behind a held-out gate.\"\n---\n\n# SkillOpt-Sleep: usage-driven self-evolution for a local Claude agent\n\nSkillOpt-Sleep gives",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "skillopt-sleep-my42kj6q",
+      "slug": "skillopt-sleep",
+      "name": "skillopt-sleep",
+      "repo": "microsoft/SkillOpt",
+      "repoUrl": "https://github.com/microsoft/SkillOpt",
+      "stars": 20311,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/SkillOpt/main/plugins/codex/skills/skillopt-sleep/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 82,
+      "summaryZh": "让 Claude 代理从历史会话中自我改进，通过夜间睡眠周期挖掘重复任务、回放验证并整合记忆与技能。",
+      "summaryEn": "Enables Claude agents to self-improve from past sessions via a nightly sleep cycle that mines recurring tasks, replays and consolidates memory.",
+      "tags": [
+        "self-improvement",
+        "memory-consolidation",
+        "claude",
+        "agent-optimization"
+      ],
+      "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants Codex to self-improve from past usage, asks about a nightly/offline 'sleep' or 'dream' cycle, wants Codex to review past sessions, learn preferences, consolidate memory/skills, run dry-run/run/adopt/status for SkillOpt-Sleep, or schedule background self-optimization. Drives the skillopt_sleep engine: harvest past sessions -> mine recurring tasks -> replay through a selected backend -> consolidate validated memory + skills behind a held-out gate.\"\n---\n\n# SkillOpt-Sleep: usage-driven self-evolution for a local Codex agent\n\nSkillOpt-Sleep gives the user's Codex agent a sleep cycle. On demand or on a\nnightly schedule, it reviews past",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "skillopt-sleep-my42kj6q",
+      "slug": "skillopt-sleep",
+      "name": "skillopt-sleep",
+      "repo": "microsoft/SkillOpt",
+      "repoUrl": "https://github.com/microsoft/SkillOpt",
+      "stars": 20311,
+      "sourceUrl": "https://raw.githubusercontent.com/microsoft/SkillOpt/main/plugins/cursor/skills/skillopt-sleep/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 82,
+      "summaryZh": "让 Claude 代理从历史会话中自我改进，通过夜间睡眠周期挖掘重复任务、回放验证并整合记忆与技能。",
+      "summaryEn": "Enables Claude agents to self-improve from past sessions via a nightly sleep cycle that mines recurring tasks, replays and consolidates memory.",
+      "tags": [
+        "self-improvement",
+        "memory-consolidation",
+        "claude",
+        "agent-optimization"
+      ],
+      "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants Cursor to learn from recent local sessions, asks for an offline sleep or dream cycle, wants to consolidate recurring work into a Cursor skill, or requests SkillOpt-Sleep status, harvest, dry-run, run, scheduling, review, or adoption. Drives the validation-gated skillopt_sleep engine with Cursor transcripts and the optional Cursor Agent CLI backend.\"\n---\n\n# SkillOpt-Sleep for Cursor\n\nSkillOpt-Sleep reviews recent local Cursor sessions, mines recurring tasks,\nreplays those tasks, and proposes bounded improvements to a project Cursor\nskill. With the default gate enabled, a proposal is accepted only when it\nimproves the held-out scor",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "task-coordination-strategies-my42kj6q",
+      "slug": "task-coordination-strategies",
+      "name": "task-coordination-strategies",
+      "repo": "wshobson/agents",
+      "repoUrl": "https://github.com/wshobson/agents",
+      "stars": 44119,
+      "sourceUrl": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 81,
+      "summaryZh": "将复杂任务分解为可并行单元，设计依赖图并平衡多智能体工作负载，适合 agent 团队协作。",
+      "summaryEn": "Decomposes complex tasks into parallelizable units, designs dependency graphs and balances workload across agent teams.",
+      "tags": [
+        "multi-agent",
+        "task-decomposition",
+        "dependency-graph",
+        "coordination"
+      ],
+      "rawPreview": "---\nname: task-coordination-strategies\ndescription: Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when breaking down work for agent teams, managing task dependencies, or monitoring team progress.\nversion: 1.0.2\n---\n\n# Task Coordination Strategies\n\nStrategies for decomposing complex tasks into parallelizable units, designing dependency graphs, writing effective task descriptions, and monitoring workload across agent teams.\n\n## When to Use This Skill\n\n- Breaking down a complex task for parallel execution\n- Designing task dependency relationships (blockedBy/blocks)\n- Writing task descriptio",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
+    {
+      "id": "archify-tuning-my42kj6q",
+      "slug": "archify-tuning",
+      "name": "archify-tuning",
+      "repo": "tt-a1i/archify",
+      "repoUrl": "https://github.com/tt-a1i/archify",
+      "stars": 114166,
+      "sourceUrl": "https://raw.githubusercontent.com/tt-a1i/archify/main/.agents/skills/archify-tuning/SKILL.md",
+      "category": "architecture",
+      "qualityScore": 80,
+      "summaryZh": "优化 Archify 架构图生成的准确性、可读性和速度，提供布局、路由、诊断和验收规则的调优方法。",
+      "summaryEn": "Improves Archify diagram accuracy, visual quality and authoring speed with layout, routing, diagnostics and acceptance-rule tuning.",
+      "tags": [
+        "architecture-diagrams",
+        "diagram-generation",
+        "evaluation",
+        "agent-traces"
+      ],
+      "rawPreview": "---\nname: archify-tuning\ndescription: Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs. Use for generation experiments or evaluating changes to layout, routing, diagnostics, authoring instructions and acceptance rules against actual diagrams and agent traces.\nmetadata:\n  internal: true\n---\n\n# Archify Tuning\n\nUsers describe a system and an agent authors the diagram. Optimize that complete journey in strict priority order:\n\n1. **Accurate**: relationships, directions, conditions, ownership and failure outcomes match executable source paths.\n2. **Readable and attractive**: a clear entry and reading path, distinguishable connections, legible text an",
+      "status": "pending",
+      "discoveredAt": "2026-12-26T06:59:51.458Z"
+    },
     {
       "id": "arabic-text-doctor-my379nx9",
       "slug": "arabic-text-doctor",
