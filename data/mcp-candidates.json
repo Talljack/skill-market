@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:23:47.238Z",
+  "updatedAt": "2026-12-26T02:06:51.787Z",
   "candidates": [
     {
       "id": "mcp-github-mcp-server-my379wdi",
@@ -9,7 +9,7 @@
       "repoUrl": "https://github.com/github/github-mcp-server",
       "stars": 35540,
       "transport": "stdio",
-      "installCmd": "npx -y @github/github-mcp-server",
+      "installCmd": "docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server",
       "qualityScore": 95,
       "summaryZh": "GitHub 官方 MCP 服务器，让 AI Agent 直接连接 GitHub 平台，读取仓库和代码、管理 Issue 和 PR、分析 CI/CD 工作流，实现自然语言交互的仓库管理和自动化。",
       "summaryEn": "Official GitHub MCP server connecting AI agents to GitHub for repository management, issue/PR automation, CI/CD intelligence, and code analysis.",
@@ -19,8 +19,9 @@
         "devops",
         "code-analysis"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:47.238Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-25T16:23:47.238Z",
+      "reviewedAt": "2026-12-26T02:06:51.786Z"
     },
     {
       "id": "mcp-chrome-devtools-mcp-my379wdi",
@@ -40,8 +41,9 @@
         "debugging",
         "mcp"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:47.238Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-25T16:23:47.238Z",
+      "reviewedAt": "2026-12-26T02:06:51.787Z"
     },
     {
       "id": "mcp-context7-my379wdi",
@@ -61,8 +63,9 @@
         "llm",
         "vibe-coding"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:47.238Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-25T16:23:47.238Z",
+      "reviewedAt": "2026-12-26T02:06:51.787Z"
     },
     {
       "id": "mcp-n8n-my379wdi",
@@ -103,8 +106,9 @@
         "ast",
         "code-analysis"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:47.238Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-25T16:23:47.238Z",
+      "reviewedAt": "2026-12-26T02:06:51.787Z"
     },
     {
       "id": "mcp-scrapling-my379wdi",
