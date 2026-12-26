@@ -8,17 +8,17 @@
 
 <br />
 
-**开源 AI Agent Skills 技能市场与零安装 Remote HTTP MCP —— 在线检索、页内预览、组合包批量安装并管理 214+ 个精选 `SKILL.md` 技能（覆盖 12 大工程与设计分类），开箱适配 Claude Code、Codex、Cursor、OpenCode 与 Antigravity。**
+**开源 AI Agent Skills 技能市场与零安装 Remote HTTP MCP —— 在线检索、页内预览、组合包批量安装并管理 221 个精选 `SKILL.md` 技能（覆盖 12 大工程与设计分类），开箱适配 Claude Code、Codex、Cursor、OpenCode 与 Antigravity。**
 
 [English](./README.md) · **简体中文**
 
 [![Live Demo](https://img.shields.io/badge/在线体验-Vercel-000000?style=flat-square&logo=vercel)](https://skills.indiehackers.cv)
-[![Skills](https://img.shields.io/badge/Skills-214+-orange?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Skills-221-orange?style=flat-square)](./skills)
 [![Remote MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-10b981?style=flat-square)](https://skills.indiehackers.cv/api/mcp)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-[**访问线上市场 →**](https://skills.indiehackers.cv) · [**浏览全部 214+ 技能 →**](https://skills.indiehackers.cv/skills) · [**Remote MCP 端点 →**](https://skills.indiehackers.cv/api/mcp) · [**一键部署到 Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
+[**访问线上市场 →**](https://skills.indiehackers.cv) · [**浏览全部 221 个技能 →**](https://skills.indiehackers.cv/skills) · [**Remote MCP 端点 →**](https://skills.indiehackers.cv/api/mcp) · [**一键部署到 Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
 
 </div>
 
@@ -98,7 +98,7 @@ pnpm install
 pnpm dev
 ```
 
-访问 `http://localhost:3000`，`./skills/` 目录下的 214+ 个技能会直接从本地加载。
+访问 `http://localhost:3000`，`./skills/` 目录下的 221 个技能会直接从本地加载。
 
 ## 系统架构
 
@@ -118,7 +118,7 @@ flowchart LR
 | 接口路径                    | 方法           | 说明                                                                              |
 | :-------------------------- | :------------- | :-------------------------------------------------------------------------------- |
 | `/api/mcp`                  | `GET` / `POST` | 无状态 Streamable HTTP MCP（`2025-03-26`）：3 个公开只读工具 + 5 个站长管理写工具 |
-| `/api/skills`               | `GET`          | 获取全部 214+ 技能列表、中文摘要、热度、分类与安装命令                            |
+| `/api/skills`               | `GET`          | 获取全部 221 个技能列表、中文摘要、热度、分类与安装命令                           |
 | `/api/skills/[slug]`        | `GET`          | 获取单个技能的解析内容、目录大纲与附带文件列表                                    |
 | `/api/skills/[slug]/files`  | `GET`          | 列出或安全读取技能目录内的附属文件（`references/*`、`scripts/*`）                 |
 | `/api/skills/[slug]/raw`    | `GET`          | 下载原始 `text/markdown` 格式的 `SKILL.md`                                        |

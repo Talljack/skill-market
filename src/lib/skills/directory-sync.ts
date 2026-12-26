@@ -8,6 +8,7 @@ import {
   type SkillCategory,
 } from "./parser.ts";
 import {
+  getSkillBySlug,
   getSkillMarketConfig,
   invalidateSkillRegistryCache,
   publishSkill,
@@ -684,6 +685,111 @@ export async function deletePublishedSkill(params: {
     ok: true,
     slug: targetSlug,
     deletedFiles: count,
+    mode: "local",
+  };
+}
+
+function patchFrontmatterCategory(rawMarkdown: string, category: SkillCategory): string {
+  const normalized = rawMarkdown.replace(/\r\n/g, "\n");
+  const fmMatch = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!fmMatch) {
+    return `---\ncategory: "${category}"\n---\n\n${normalized}`;
+  }
+  const fmBlock = fmMatch[1];
+  const body = fmMatch[2];
+  const nextFm = /^category\s*:/m.test(fmBlock)
+    ? fmBlock.replace(/^category\s*:.*$/m, `category: "${category}"`)
+    : `${fmBlock}\ncategory: "${category}"`;
+  return `---\n${nextFm}\n---\n${body}`;
+}
+
+export async function updatePublishedSkillMeta(params: {
+  slug: string;
+  summaryZh?: string;
+  category?: SkillCategory;
+}): Promise<{
+  ok: boolean;
+  slug: string;
+  category?: SkillCategory;
+  summaryZh?: string;
+  mode?: "github" | "local";
+  error?: string;
+}> {
+  const targetSlug = params.slug.trim().toLowerCase();
+  if (!SKILL_SLUG_REGEX.test(targetSlug)) {
+    return { ok: false, slug: targetSlug, error: "Invalid skill slug format" };
+  }
+
+  const skill = await getSkillBySlug(targetSlug);
+  if (!skill) {
+    return { ok: false, slug: targetSlug, error: `Skill "${targetSlug}" not found` };
+  }
+
+  const nextCategory = params.category ?? skill.category;
+  const nextSummaryZh =
+    typeof params.summaryZh === "string" ? params.summaryZh.trim() : skill.descriptionZh;
+
+  const cfg = getSkillMarketConfig();
+  const filesToCommit: Array<{ repoPath: string; content: string }> = [];
+
+  if (params.category && params.category !== skill.category) {
+    const updatedMd = patchFrontmatterCategory(skill.rawMarkdown, params.category);
+    filesToCommit.push({
+      repoPath: `${cfg.skillsPath}/${targetSlug}/SKILL.md`,
+      content: updatedMd,
+    });
+  }
+
+  if (typeof params.summaryZh === "string" && params.summaryZh.trim()) {
+    const merged = registerRuntimeSkillMeta(targetSlug, { summaryZh: params.summaryZh.trim() });
+    filesToCommit.push({
+      repoPath: "data/skill-summaries-zh.json",
+      content: `${JSON.stringify(merged.summaries, null, 2)}\n`,
+    });
+  }
+
+  if (filesToCommit.length === 0) {
+    return {
+      ok: true,
+      slug: targetSlug,
+      category: nextCategory,
+      summaryZh: nextSummaryZh,
+      mode: cfg.githubToken ? "github" : "local",
+    };
+  }
+
+  if (cfg.githubToken && cfg.githubRepo.includes("/")) {
+    const committed = await commitFilesAtomicallyToGitHub({
+      githubRepo: cfg.githubRepo,
+      branch: cfg.branch,
+      token: cfg.githubToken,
+      files: filesToCommit,
+      commitMessage: `chore(admin): update metadata for ${targetSlug}`,
+    });
+    if (!committed.ok) {
+      return { ok: false, slug: targetSlug, error: committed.error || "GitHub commit failed" };
+    }
+    invalidateSkillRegistryCache();
+    return {
+      ok: true,
+      slug: targetSlug,
+      category: nextCategory,
+      summaryZh: nextSummaryZh,
+      mode: "github",
+    };
+  }
+
+  for (const f of filesToCommit) {
+    const dest = path.join(/*turbopackIgnore: true*/ process.cwd(), f.repoPath);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, f.content, "utf8");
+  }
+  invalidateSkillRegistryCache();
+  return {
+    ok: true,
+    slug: targetSlug,
+    category: nextCategory,
+    summaryZh: nextSummaryZh,
     mode: "local",
   };
 }

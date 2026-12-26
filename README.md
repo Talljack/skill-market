@@ -8,17 +8,17 @@
 
 <br />
 
-**Open-source AI Agent Skills marketplace & zero-install Remote HTTP MCP — discover, preview, batch-install, and manage 214+ curated `SKILL.md` playbooks across 12 engineering & design categories for Claude Code, Codex, Cursor, OpenCode, and Antigravity.**
+**Open-source AI Agent Skills marketplace & zero-install Remote HTTP MCP — discover, preview, batch-install, and manage 221 curated `SKILL.md` playbooks across 12 engineering & design categories for Claude Code, Codex, Cursor, OpenCode, and Antigravity.**
 
 **English** · [简体中文](./README_zh.md)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](https://skills.indiehackers.cv)
-[![Skills](https://img.shields.io/badge/Skills-214+-orange?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Skills-221-orange?style=flat-square)](./skills)
 [![Remote MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-10b981?style=flat-square)](https://skills.indiehackers.cv/api/mcp)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-[**Live Marketplace →**](https://skills.indiehackers.cv) · [**Browse 214+ Skills →**](https://skills.indiehackers.cv/skills) · [**Remote MCP Endpoint →**](https://skills.indiehackers.cv/api/mcp) · [**Deploy with Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
+[**Live Marketplace →**](https://skills.indiehackers.cv) · [**Browse 221 Skills →**](https://skills.indiehackers.cv/skills) · [**Remote MCP Endpoint →**](https://skills.indiehackers.cv/api/mcp) · [**Deploy with Vercel ▲**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FTalljack%2Fskill-market)
 
 </div>
 
@@ -98,7 +98,7 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000`. All 214+ skills under `./skills/` load immediately from disk.
+Open `http://localhost:3000`. All 221 skills under `./skills/` load immediately from disk.
 
 ## Architecture
 
@@ -118,7 +118,7 @@ flowchart LR
 | Endpoint                    | Method         | Description                                                                                     |
 | :-------------------------- | :------------- | :---------------------------------------------------------------------------------------------- |
 | `/api/mcp`                  | `GET` / `POST` | Stateless Streamable HTTP MCP (`2025-03-26`): 3 public read tools + 5 authenticated admin tools |
-| `/api/skills`               | `GET`          | List all 214+ skills with bilingual summaries, hot scores, categories, and install commands     |
+| `/api/skills`               | `GET`          | List all 221 skills with bilingual summaries, hot scores, categories, and install commands      |
 | `/api/skills/[slug]`        | `GET`          | Fetch full parsed `SKILL.md`, headings TOC, and bundled files                                   |
 | `/api/skills/[slug]/files`  | `GET`          | List or read nested bundled files (`references/*`, `scripts/*`) safely                          |
 | `/api/skills/[slug]/raw`    | `GET`          | Download raw `text/markdown` content of `SKILL.md`                                              |

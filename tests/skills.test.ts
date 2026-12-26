@@ -446,3 +446,27 @@ test("handleMcpJsonRpc implements MCP Streamable HTTP JSON-RPC 2.0 protocol and 
     }
   }
 });
+
+test("buildMcpJsonConfig generates clean http and stdio mcpServers JSON", async () => {
+  const { buildMcpJsonConfig } = await import("../src/lib/skills/mcp-config.ts");
+  const jsonText = buildMcpJsonConfig([
+    {
+      slug: "supabase-mcp",
+      transport: "http",
+      installCmd: "claude mcp add --transport http supabase https://mcp.supabase.com/mcp",
+    },
+    {
+      slug: "playwright-mcp",
+      transport: "stdio",
+      installCmd: "claude mcp add playwright -- npx -y @playwright/mcp@latest",
+    },
+  ]);
+  const parsed = JSON.parse(jsonText) as {
+    mcpServers: Record<string, { url?: string; command?: string; args?: string[] }>;
+  };
+  assert.deepEqual(parsed.mcpServers["supabase-mcp"], { url: "https://mcp.supabase.com/mcp" });
+  assert.deepEqual(parsed.mcpServers["playwright-mcp"], {
+    command: "npx",
+    args: ["-y", "@playwright/mcp@latest"],
+  });
+});

@@ -37,6 +37,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/mcps" className="hover:text-[var(--text-primary)] transition-colors">
+                  {locale === "zh" ? "精选 MCP 目录" : "MCP Directory"}
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/publish"
                   className="hover:text-[var(--text-primary)] transition-colors"

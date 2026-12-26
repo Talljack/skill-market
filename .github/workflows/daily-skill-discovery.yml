@@ -50,14 +50,23 @@ jobs:
           MAX_NEW_MCP_CANDIDATES: ${{ github.event.inputs.max_mcp_candidates || '6' }}
         run: node scripts/discover-mcps.mjs
 
-      - name: Commit new skill & MCP candidates for /admin review
+      - name: Backfill missing Chinese summaries, timestamps, and README skill counts
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_BASE_URL: ${{ vars.DEEPSEEK_BASE_URL || 'https://api.deepseek.com' }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-chat' }}
         run: |
-          if git diff --quiet data/skill-candidates.json data/mcp-candidates.json; then
-            echo "No new skill or MCP candidates discovered."
+          node scripts/generate-zh-summaries.mjs
+          node scripts/sync-readme-counts.mjs
+
+      - name: Commit new skill & MCP candidates and metadata sync
+        run: |
+          if git diff --quiet data/skill-candidates.json data/mcp-candidates.json data/skill-summaries-zh.json data/skill-timestamps.json README.md README_zh.md; then
+            echo "No new skill or MCP updates discovered."
             exit 0
           fi
           git config user.name "skill-market-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/skill-candidates.json data/mcp-candidates.json
-          git commit -m "chore(discovery): queue daily DeepSeek skill & MCP candidates"
+          git add data/skill-candidates.json data/mcp-candidates.json data/skill-summaries-zh.json data/skill-timestamps.json README.md README_zh.md
+          git commit -m "chore(discovery): queue daily DeepSeek skill & MCP candidates and sync metadata"
           git push

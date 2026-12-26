@@ -8,6 +8,7 @@ import {
   Copy,
   ExternalLink,
   KeyRound,
+  Layers,
   Link2,
   Lock,
   LogOut,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { AdminPublishedSkills } from "@/components/admin-published-skills";
 import { CATEGORY_LABELS } from "@/components/skill-catalog";
 import { siteConfig } from "@/config/site";
 import { useI18n } from "@/lib/i18n/provider";
@@ -62,7 +64,7 @@ interface McpCandidatesResponse {
   candidates: McpCandidate[];
 }
 
-type AdminSection = "candidates" | "mcp";
+type AdminSection = "candidates" | "published" | "mcp";
 
 const ADMIN_TOKEN_SESSION_KEY = "skill_market_admin_token";
 
@@ -653,6 +655,22 @@ export default function AdminPage() {
             <button
               type="button"
               role="tab"
+              aria-selected={section === "published"}
+              onClick={() => setSection("published")}
+              className={cn(
+                "inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors duration-150",
+                section === "published"
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              )}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              <span>{isZh ? "已上架管理" : "Published"}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
               aria-selected={section === "mcp"}
               onClick={() => setSection("mcp")}
               className={cn(
@@ -681,7 +699,9 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {section === "mcp" ? (
+      {section === "published" ? (
+        <AdminPublishedSkills token={token} />
+      ) : section === "mcp" ? (
         <div className="space-y-6">
           {/* 1. Live MCP Health & Auth Status Strip */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
