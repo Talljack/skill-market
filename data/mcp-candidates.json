@@ -18,8 +18,9 @@
         "cli",
         "mcp-client"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-26T07:00:06.573Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T07:00:06.573Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "mcp-registry-my42kuum",
@@ -38,8 +39,9 @@
         "mcp",
         "infrastructure"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-26T07:00:06.573Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T07:00:06.573Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "mcp-obsidian-local-rest-api-my42kuum",
@@ -58,8 +60,9 @@
         "notes",
         "rest-api"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-26T07:00:06.573Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-26T07:00:06.573Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "mcp-mcp-chrome-my42kuum",
@@ -78,8 +81,9 @@
         "automation",
         "chrome"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-26T07:00:06.573Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T07:00:06.573Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "mcp-mobilebuildmcp-my42kuum",
@@ -98,8 +102,9 @@
         "xcode",
         "mobile-build"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-26T07:00:06.573Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-26T07:00:06.573Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "mcp-kicad-mcp-server-my42kuum",
@@ -732,8 +737,9 @@
         "ai-agents",
         "integrations"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:47.238Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T16:23:47.238Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "mcp-scrapling-my379wdi",
