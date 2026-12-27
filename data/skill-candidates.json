@@ -20,8 +20,10 @@
         "documentation"
       ],
       "rawPreview": "---\nname: acquire-codebase-knowledge\ndescription: 'Use this skill when the user explicitly asks to map, document, or onboard into an existing codebase. Trigger for prompts like \"map this codebase\", \"document this architecture\", \"onboard me to this repo\", or \"create codebase docs\". Do not trigger for routine feature implementation, bug fixes, or narrow code edits unless the user asks for repository-level discovery.'\nlicense: MIT\ncompatibility: 'Cross-platform. Requires Python 3.8+ and git. Run scripts/scan.py from the target project root.'\nmetadata:\n  version: \"1.3\"\n  enhancements: 'Multi-language manifests; CI/CD pipelines; containers and orchestration; language metrics; security and complia",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "publishedSlug": "acquire-codebase-knowledge",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "3d-printing-my42kj6q",
@@ -42,8 +44,9 @@
         "manufacturing"
       ],
       "rawPreview": "---\nname: 3d-printing\ndescription: 'Design 3D-printable parts and assemblies, and model them in FreeCAD, Blender, SketchUp, SOLIDWORKS, Autodesk Inventor, Rhino, OpenSCAD, or other CAD software. Use when asked to model a part for printing; size clearances for parts that assemble or move right off the print bed; add clearance holes, tapped or printed threads, heat-set inserts, nut traps, or screw bosses for UNC, UNF, or ISO metric fasteners; export STL, 3MF, or STEP; check a mesh; slice one or more models into a print-ready G-code file with a slicer command line; set up, reach, or upload to a print host such as OctoPrint, or Klipper with Moonraker, Mainsail, or Fluidd; or choose a printer, sl",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "project-graveyard-my42kj6q",
@@ -64,8 +67,10 @@
         "local"
       ],
       "rawPreview": "---\nname: project-graveyard\ndescription: >-\n  Scans the developer's machine for dead side projects, autopsies each one from\n  its git history (died at the payments wall, killed by a newer project,\n  finished but never shipped), surfaces their personal death patterns, and picks\n  the corpse most worth resurrecting — then helps ship it. Use when the user\n  mentions abandoned, unfinished, or old side projects, asks \"what should I\n  finish\", wants to revive or resurrect a project, says \"run the graveyard\",\n  wonders why they never finish anything, or is about to start a new project\n  that sounds like one they already built. Runs entirely locally.\nlicense: Apache-2.0\nmetadata:\n  author: \"Shubham ",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "publishedSlug": "project-graveyard",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "skillopt-sleep-my42kj6q",
@@ -108,8 +113,9 @@
         "agent-optimization"
       ],
       "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants Codex to self-improve from past usage, asks about a nightly/offline 'sleep' or 'dream' cycle, wants Codex to review past sessions, learn preferences, consolidate memory/skills, run dry-run/run/adopt/status for SkillOpt-Sleep, or schedule background self-optimization. Drives the skillopt_sleep engine: harvest past sessions -> mine recurring tasks -> replay through a selected backend -> consolidate validated memory + skills behind a held-out gate.\"\n---\n\n# SkillOpt-Sleep: usage-driven self-evolution for a local Codex agent\n\nSkillOpt-Sleep gives the user's Codex agent a sleep cycle. On demand or on a\nnightly schedule, it reviews past",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "skillopt-sleep-my42kj6q",
@@ -130,8 +136,9 @@
         "agent-optimization"
       ],
       "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants Cursor to learn from recent local sessions, asks for an offline sleep or dream cycle, wants to consolidate recurring work into a Cursor skill, or requests SkillOpt-Sleep status, harvest, dry-run, run, scheduling, review, or adoption. Drives the validation-gated skillopt_sleep engine with Cursor transcripts and the optional Cursor Agent CLI backend.\"\n---\n\n# SkillOpt-Sleep for Cursor\n\nSkillOpt-Sleep reviews recent local Cursor sessions, mines recurring tasks,\nreplays those tasks, and proposes bounded improvements to a project Cursor\nskill. With the default gate enabled, a proposal is accepted only when it\nimproves the held-out scor",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "task-coordination-strategies-my42kj6q",
@@ -152,8 +159,10 @@
         "coordination"
       ],
       "rawPreview": "---\nname: task-coordination-strategies\ndescription: Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and workload balancing. Use this skill when breaking down work for agent teams, managing task dependencies, or monitoring team progress.\nversion: 1.0.2\n---\n\n# Task Coordination Strategies\n\nStrategies for decomposing complex tasks into parallelizable units, designing dependency graphs, writing effective task descriptions, and monitoring workload across agent teams.\n\n## When to Use This Skill\n\n- Breaking down a complex task for parallel execution\n- Designing task dependency relationships (blockedBy/blocks)\n- Writing task descriptio",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "publishedSlug": "task-coordination-strategies",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "archify-tuning-my42kj6q",
@@ -174,8 +183,9 @@
         "agent-traces"
       ],
       "rawPreview": "---\nname: archify-tuning\ndescription: Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer repairs. Use for generation experiments or evaluating changes to layout, routing, diagnostics, authoring instructions and acceptance rules against actual diagrams and agent traces.\nmetadata:\n  internal: true\n---\n\n# Archify Tuning\n\nUsers describe a system and an agent authors the diagram. Optimize that complete journey in strict priority order:\n\n1. **Accurate**: relationships, directions, conditions, ownership and failure outcomes match executable source paths.\n2. **Readable and attractive**: a clear entry and reading path, distinguishable connections, legible text an",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "arabic-text-doctor-my379nx9",
@@ -197,8 +207,9 @@
         "offline"
       ],
       "rawPreview": "---\nname: arabic-text-doctor\ndescription: >-\n  Checks and cleans Arabic text in Markdown, plain text, README and HTML files.\n  Finds presentation-form characters copied from PDFs, Persian letters that\n  look like Arabic ones, tatweel, zero-width and bidi control characters,\n  mixed Western and Arabic-Indic digits, Latin commas and question marks inside\n  Arabic sentences, misplaced spacing around Arabic punctuation, orphan\n  diacritics, and Arabic glued to Latin words. Use when the user asks to proofread,\n  clean, normalize, or fix Arabic text, a translated README, Arabic LLM output,\n  RTL document encoding, or search that fails on Arabic words. Runs locally and\n  offline; it does not transl",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:36.285Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T16:23:36.285Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "first-reader-my379nx9",
@@ -267,8 +278,9 @@
         "transcripts"
       ],
       "rawPreview": "---\nname: diagnosing-superpowers\ndescription: Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.\n---\n\n# Diagnosing Superpowers\n\n## Overview\n\nPin down with your human partner what went wrong in a session, read the\ntranscripts on disk, and report what happened with evidence. You report;\nyou do not diagnose superpowers. Whoever triages the bundle or the issue\ndecides whether ",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:36.285Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T16:23:36.285Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "parallel-feature-development-my2o2ejl",
@@ -313,8 +325,9 @@
         "frontend"
       ],
       "rawPreview": "---\nname: wcag-audit-patterns\ndescription: Conduct WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance. Use when auditing websites for accessibility, fixing WCAG violations, or implementing accessible design patterns.\n---\n\n# WCAG Audit Patterns\n\nComprehensive guide to auditing web content against WCAG 2.2 guidelines with actionable remediation strategies.\n\n## When to Use This Skill\n\n- Conducting accessibility audits\n- Fixing WCAG violations\n- Implementing accessible components\n- Preparing for accessibility lawsuits\n- Meeting ADA/Section 508 requirements\n- Achieving VPAT compliance\n\n## Core Concepts\n\n### 1. WCAG Conformance Levels\n\n| Level   | D",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "alphagenome-my2o2ejl",
@@ -334,8 +347,9 @@
         "alphagenome"
       ],
       "rawPreview": "---\nname: alphagenome\ndescription: \"Looks up precomputed AlphaGenome Atlas effects for any GRCh38 single-nucleotide variant (AVI score with Phred and 18 SHAP feature attributions, plus raw and quantile scores for RNA-seq, DNase, ATAC, ChIP-TF, ChIP-histone, CAGE, PRO-cap, splicing, polyadenylation and contact-map tracks), scores variants or scans windows on demand with the AlphaGenome model for human and mouse (variant scoring, in silico mutagenesis, REF-versus-ALT track prediction), and builds Atlas website deep links. Use when the user mentions AlphaGenome, AlphaGenome Atlas, AVI or AlphaGenome Variant Impact, DeepMind variant effect prediction, or wants to prioritise or mechanistically in",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "parallel-debugging-my2o2ejl",
@@ -378,8 +392,9 @@
         "scientific-computing"
       ],
       "rawPreview": "---\nname: 13c-metabolic-flux\ndescription: Estimates intracellular metabolic fluxes from steady-state carbon-13 isotope-tracing measurements using validated atom maps, mfapy isotope simulation, constrained multistart fitting, and flux-profile diagnostics. Use for 13C-MFA, carbon tracing, mass isotopomer distributions (MDVs/MIDs), positional isotopomers, parallel tracer experiments, and determining whether labeling data constrain a pathway flux. Distinguishes measured-label inference from COBRA flux balance analysis and flags experiments requiring nonstationary MFA.\nlicense: MIT\ncompatibility: Python 3.12 with uv and Git for installation. Tested with mfapy 0.6.3 at a10433af16682386548b360297e2",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "multi-reviewer-patterns-my2o2ejl",
@@ -399,8 +414,10 @@
         "severity-calibration"
       ],
       "rawPreview": "---\nname: multi-reviewer-patterns\ndescription: Coordinate parallel code reviews across multiple quality dimensions with finding deduplication, severity calibration, and consolidated reporting. Use this skill when organizing multi-reviewer code reviews, calibrating finding severity, or consolidating review results.\nversion: 1.0.2\n---\n\n# Multi-Reviewer Patterns\n\nPatterns for coordinating parallel code reviews across multiple quality dimensions, deduplicating findings, calibrating severity, and producing consolidated reports.\n\n## When to Use This Skill\n\n- Organizing a multi-dimensional code review\n- Deciding which review dimensions to assign\n- Deduplicating findings from multiple reviewers\n- Ca",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "publishedSlug": "multi-reviewer-patterns",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "fixing-accessibility-my2o2ejl",
@@ -421,8 +438,9 @@
         "frontend"
       ],
       "rawPreview": "---\nname: fixing-accessibility\ndescription: Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.\nlicense: MIT\nmetadata:\n  aas-risk: critical\n  aas-source: https://github.com/ibelick/ui-skills/tree/main/skills/fixing-accessibility\n  aas-source-repo: ibelick/ui-skills\n  aas-source-type: community\n  aas-date-added: '2026-07-01'\n  aas-license-source: https://github.com/ibelick/ui-skills/blob/main/LICENSE\n---\n\n# fixing-accessibility\n## When to Use\n\nUse this skill to audit and fix HTML accessibility issues including ARIA labels, keybo",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "archify-review-my2o2ejl",
@@ -442,8 +460,9 @@
         "maintainability"
       ],
       "rawPreview": "---\nname: archify-review\ndescription: Review Archify issues, PRs, or code through value, cost, and impact to support evidence-based maintenance decisions. Use for issue triage, change reviews, and code quality assessments.\nmetadata:\n  internal: true\n---\n\n# Archify Review\n\nJudge whether a problem is worth addressing and an approach is worth maintaining over time.\n\n- **Value**: Identify the real problem, who benefits, how often it occurs, its consequences, and whether it is worth addressing now.\n- **Cost**: Consider implementation and verification effort, along with the future cost of understanding, changing, and maintaining the code. Prefer existing capabilities and keep the solution proporti",
-      "status": "pending",
-      "discoveredAt": "2026-12-25T07:26:04.833Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T07:26:04.833Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "playwright-skill-my17uhgl",
@@ -464,8 +483,9 @@
         "screenshots"
       ],
       "rawPreview": "---\nname: playwright-skill\ndescription: Write and run scoped Playwright browser automation, responsive checks, screenshots and login-flow tests with a local Node executor.\nlicense: MIT\nmetadata:\n  aas-risk: critical\n  aas-source: community\n  aas-date-added: '2026-02-27'\n  aas-plugin: '{\"setup\":{\"docs\":\"SKILL.md\",\"summary\":\"Run `npm run setup` in the skill directory before first use to install Playwright and Chromium.\",\"type\":\"manual\"}}'\n  aas-license-source: https://github.com/lackeyjb/playwright-skill/blob/bb7e920d376022958214e349ef25498a2644e189/LICENSE\n  aas-license-attribution: Adapted for AAS from lackeyjb/playwright-skill (skills/playwright-skill/SKILL.md).\n---\n\n**IMPORTANT - Path Reso",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "accesslint-audit-my17uhgm",
@@ -486,8 +506,9 @@
         "cdp"
       ],
       "rawPreview": "---\nname: accesslint-audit\ndescription: Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codebase or page, produce a prioritized written report, no edits) and fix (audit→edit→verify loop on a target). Prefers direct-CDP live-DOM auditing; falls back to a browser-MCP composition or HTML-string audits.\nlicense: MIT\nmetadata:\n  aas-risk: safe\n  aas-source: https://github.com/AccessLint/skills\n  aas-date-added: '2026-06-02'\n  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md\n  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284bcaf6c22b54",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "dependency-doctor-my17uhgm",
@@ -532,8 +553,9 @@
         "selector"
       ],
       "rawPreview": "---\nname: accesslint-scan\ndescription: Audit a live page for accessibility issues, locate each WCAG violation precisely, and return a selector-grounded fix worklist without editing.\nlicense: MIT\nmetadata:\n  aas-risk: critical\n  aas-source: https://github.com/AccessLint/skills\n  aas-date-added: '2026-06-02'\n  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md\n  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/plugins/accesslint/skills/scan/SKILL.md. The README declares MIT. No separate license file was present in that r",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "finishing-a-development-branch-my17uhgm",
@@ -578,8 +600,9 @@
         "wcag"
       ],
       "rawPreview": "---\nname: accesslint-diff\ndescription: Diff a live page's accessibility violations against a baseline — by default compares uncommitted changes (stash-based), or pass --branch [name] to diff against a branch. Reports only new violations introduced, violations fixed, and pre-existing count. Use `scan` for a full audit with no diffing.\nlicense: MIT\nmetadata:\n  aas-risk: safe\n  aas-source: https://github.com/AccessLint/skills\n  aas-date-added: '2026-06-02'\n  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md\n  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "aeon-my17uhgm",
@@ -600,8 +623,10 @@
         "anomaly-detection"
       ],
       "rawPreview": "---\nname: aeon\ndescription: This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly detection, segmentation, and similarity search. Use when working with temporal data, sequential patterns, or time-indexed observations requiring specialized algorithms beyond standard ML approaches. Particularly suited for univariate and multivariate time series analysis with scikit-learn compatible APIs.\nlicense: BSD-3-Clause license\nallowed-tools: Read Write Edit Bash\ncompatibility: Requires Python 3.11-3.14 and aeon 1.6.0. Optional stumpy for matrix profiles, TensorFlow for deep learning. Network needed only for installation an",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "publishedSlug": "aeon",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "screen-reader-testing-my17uhgm",
@@ -622,8 +647,9 @@
         "aria"
       ],
       "rawPreview": "---\nname: screen-reader-testing\ndescription: Test web forms and announcements with screen readers, including VoiceOver on Safari. Check navigation, ARIA and dynamic feedback.\nlicense: MIT\nmetadata:\n  aas-risk: safe\n  aas-source: community\n  aas-date-added: '2026-02-27'\n  aas-license-source: https://github.com/rmyndharis/antigravity-skills/blob/a5dc5cf1a5f148e40374cef5d47e7c3b5575fdcf/LICENSE\n  aas-license-attribution: Adapted for AAS from rmyndharis/antigravity-skills (skills/screen-reader-testing/SKILL.md). The bundled MIT notice includes the updated upstream credits.\n---\n\n# Screen Reader Testing\n\nPractical guide to testing web applications with screen readers for comprehensive accessibilit",
-      "status": "pending",
-      "discoveredAt": "2026-12-24T07:04:15.333Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-24T07:04:15.333Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "accessibility-engineering-my0dt7ui",
@@ -643,8 +669,9 @@
         "a11y-audit"
       ],
       "rawPreview": "---\nname: accessibility-engineering\ndescription: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.\n---\n\n# Accessibility Engineering\n\n## Overview\n\nAccessibility is not a polish step — it's a legal requirement in many jurisdictions, an engineering quality standard, and a prerequisite for shipping. This skill audits existing interfaces, triages the findings, and remediates verified violations. The goal is WCAG 2.2 AA compliance supported by automated tools and manual testing.\n\n## Whe",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "simplify-codebase-my0dt7ui",
@@ -664,8 +691,9 @@
         "complexity-reduction"
       ],
       "rawPreview": "---\nname: simplify-codebase\ndescription: Simplification audit or authorized codebase simplification whose stated objective is to remove accidental complexity. Use for evidence-backed deletion or consolidation of dead code, duplicate state, redundant APIs or layers, ownerless abstractions, obsolete compatibility or design records, and over-engineering in any language; also use for 代码简化 or 熵回收. Do not use for general code review, onboarding, style-only refactoring, or performance tuning.\nmetadata:\n  internal: true\n---\n\n# Simplify Codebase\n\nReduce the number of concepts and obligations a codebase must keep coherent. Line-count reduction is supporting evidence, not the objective. A successful ru",
-      "status": "pending",
-      "discoveredAt": "2026-12-23T17:03:27.738Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-23T17:03:27.738Z",
+      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "commit-archaeologist-my0dt7ui",
