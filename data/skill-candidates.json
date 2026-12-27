@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2026-12-26T06:59:51.458Z",
+  "updatedAt": "2026-12-27T06:52:43.151Z",
   "candidates": [
+    {
+      "id": "offensive-active-directory-my5hr7dc",
+      "slug": "offensive-active-directory",
+      "name": "offensive-active-directory",
+      "repo": "SnailSploit/Claude-Red",
+      "repoUrl": "https://github.com/SnailSploit/Claude-Red",
+      "stars": 13601,
+      "sourceUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/Skills/active-directory/offensive-active-directory/SKILL.md",
+      "category": "security",
+      "qualityScore": 83,
+      "summaryZh": "系统化 Active Directory 红队方法论，覆盖侦察、凭据滥用、提权、横向移动、持久化与 ADCS 攻击，适合授权内网渗透测试。",
+      "summaryEn": "Systematic Active Directory red-team methodology covering recon, credential abuse, privilege escalation, lateral movement, persistence and ADCS attacks.",
+      "tags": [
+        "red-team",
+        "active-directory",
+        "pentest",
+        "adcs"
+      ],
+      "rawPreview": "---\nname: offensive-active-directory\ndescription: \"Active Directory attack methodology for internal network red team engagements. Covers reconnaissance (BloodHound, PowerView, ADExplorer), credential abuse (Kerberoasting, ASREProasting, NTLM relay, LLMNR/NBT-NS poisoning), privilege escalation (ACL abuse, GPO abuse, unconstrained/constrained delegation), lateral movement (Pass-the-Hash, Pass-the-Ticket, Overpass-the-Hash, WMI/WinRM/PsExec), persistence (Golden/Silver/Diamond Tickets, DCSync, DCShadow, AdminSDHolder, Skeleton Key), forest trust attacks, ADCS abuse (ESC1-ESC15), and modern MDI/Defender for Identity evasion. Use when assessing on-prem AD, hybrid AD/Entra ID environments, or ADC",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "last30days-my5hr7dc",
+      "slug": "last30days",
+      "name": "last30days",
+      "repo": "mvanhorn/last30days-skill",
+      "repoUrl": "https://github.com/mvanhorn/last30days-skill",
+      "stars": 87911,
+      "sourceUrl": "https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/skills/last30days/SKILL.md",
+      "category": "growth-seo",
+      "qualityScore": 82,
+      "summaryZh": "聚合最近30天的多源信息做趋势研究，支持 X、Reddit、Bluesky 等来源并自带 doctor 诊断失效数据源，适合快速市场与舆情调研。",
+      "summaryEn": "Researches the last 30 days across multiple sources with a doctor command to diagnose broken sources, useful for trend and sentiment research.",
+      "tags": [
+        "research",
+        "trends",
+        "social-media",
+        "monitoring"
+      ],
+      "rawPreview": "---\nname: last30days\nversion: \"5.1.2\"\ndescription: \"Research the last 30 days; doctor diagnoses broken sources.\"\nargument-hint: 'last30days nvidia earnings reaction | last30days AI video tools | last30days what users want in react'\nallowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch\nhomepage: https://github.com/mvanhorn/last30days-skill\nrepository: https://github.com/mvanhorn/last30days-skill\nauthor: mvanhorn\nlicense: MIT\nuser-invocable: true\nmetadata:\n  openclaw:\n    emoji: \"📰\"\n    requires:\n      env: []\n      optionalEnv:\n        - SCRAPECREATORS_API_KEY\n        - OPENAI_API_KEY\n        - XAI_API_KEY\n        - X_BEARER_TOKEN\n        - OPENROUTER_API_KEY\n        - PERPLEXITY_API_",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "offensive-api-abuse-my5hr7dc",
+      "slug": "offensive-api-abuse",
+      "name": "offensive-api-abuse",
+      "repo": "SnailSploit/Claude-Red",
+      "repoUrl": "https://github.com/SnailSploit/Claude-Red",
+      "stars": 13601,
+      "sourceUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/Skills/api/offensive-api-abuse/SKILL.md",
+      "category": "security",
+      "qualityScore": 82,
+      "summaryZh": "高级 API 业务逻辑滥用方法论，覆盖 GraphQL 批处理、分页数据外泄、Webhook SSRF、竞态条件与 JWT 篡改，弥补自动化扫描盲区。",
+      "summaryEn": "Advanced API business-logic exploitation covering GraphQL batching, pagination exfiltration, webhook SSRF, race conditions and JWT manipulation.",
+      "tags": [
+        "api-security",
+        "business-logic",
+        "graphql",
+        "jwt"
+      ],
+      "rawPreview": "---\nname: offensive-api-abuse\ndescription: \"Advanced API exploitation methodology focused on business logic abuse and sophisticated attack patterns that bypass traditional security controls. Covers business logic bypass through API call chaining and workflow manipulation. Addresses GraphQL-specific attacks including batching for credential brute-force, query depth exploitation, and introspection abuse. Includes pagination exploitation for data exfiltration, webhook hijacking for SSRF and data interception, and resource exhaustion through algorithmic complexity attacks. Covers race conditions in API transactions using parallel request techniques. Provides comprehensive JWT manipulation includ",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "book-to-skill-my5hr7dc",
+      "slug": "book-to-skill",
+      "name": "book-to-skill",
+      "repo": "virgiliojr94/book-to-skill",
+      "repoUrl": "https://github.com/virgiliojr94/book-to-skill",
+      "stars": 41030,
+      "sourceUrl": "https://raw.githubusercontent.com/virgiliojr94/book-to-skill/master/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 81,
+      "summaryZh": "将 PDF、EPUB、DOCX 等书籍文档转换为结构化 Agent Skill，提取框架、心智模型、原则与反模式，支持多宿主 CLI 使用。",
+      "summaryEn": "Converts books and documents into structured agent skills, extracting frameworks, mental models, principles and anti-patterns for multiple hosts.",
+      "tags": [
+        "knowledge-extraction",
+        "agent-skill",
+        "documents",
+        "mcp"
+      ],
+      "rawPreview": "---\nname: book-to-skill\ndescription: \"Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search 'Pro Git'`), extracting frameworks, mental models, principles, techniques, and anti-patterns. Use via GitHub Copilot CLI, Amp, Claude Code, Hermes Agent, OpenCode, or OpenClaw to study a document or apply an author's frameworks.\"\n---\n\n<!--\nCross-agent notes (informational; ignored by host agents):\n  - Compatible skill roots: GitHub Copilot CLI (~/.copilot/skills, ~/.agents/skills,\n    .github/skills, .claude/skills, .agents/skills), Amp (.agents/skills,\n    ~/.config/agents/skil",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "offensive-api-security-my5hr7dc",
+      "slug": "offensive-api-security",
+      "name": "offensive-api-security",
+      "repo": "SnailSploit/Claude-Red",
+      "repoUrl": "https://github.com/SnailSploit/Claude-Red",
+      "stars": 13601,
+      "sourceUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/Skills/api/offensive-api-security/SKILL.md",
+      "category": "security",
+      "qualityScore": 81,
+      "summaryZh": "覆盖 REST、gRPC、WebSocket 的 API 安全测试方法，完整对应 OWASP API Top 10 2023，并给出检测特征与防御指标。",
+      "summaryEn": "API security testing methodology for REST, gRPC and WebSocket covering OWASP API Top 10 2023 with detection signatures and defensive indicators.",
+      "tags": [
+        "api-security",
+        "owasp",
+        "grpc",
+        "websocket"
+      ],
+      "rawPreview": "---\nname: offensive-api-security\ndescription: \"Comprehensive API security testing methodology covering REST, gRPC, and WebSocket attack surfaces. Addresses the full OWASP API Security Top 10 2023 including BOLA/IDOR, broken authentication, excessive data exposure, rate limiting bypass, BFLA, mass assignment, SSRF, and security misconfiguration. Includes REST-specific attacks such as HTTP verb tampering, content-type switching, and parameter pollution. Covers gRPC exploitation through protobuf interception, reflection API enumeration, and metadata injection. Addresses WebSocket vulnerabilities including origin bypass, message injection, and cross-site WebSocket hijacking. Provides tooling gui",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "pr-labeling-my5hr7dc",
+      "slug": "pr-labeling",
+      "name": "pr-labeling",
+      "repo": "vercel-labs/skills",
+      "repoUrl": "https://github.com/vercel-labs/skills",
+      "stars": 45263,
+      "sourceUrl": "https://raw.githubusercontent.com/vercel-labs/skills/main/.automations/pr-labeling/skills/pr-labeling/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 80,
+      "summaryZh": "根据 PR 描述与补丁自动分类 skills CLI 的拉取请求，尊重已有标签并避免覆盖维护者判断，适合自动化仓库维护。",
+      "summaryEn": "Classifies skills CLI pull requests from description and patch while respecting existing labels and maintainer decisions.",
+      "tags": [
+        "pull-request",
+        "automation",
+        "labeling",
+        "ci"
+      ],
+      "rawPreview": "---\nname: pr-labeling\ndescription: Classify a skills CLI pull request from its description and patch, while respecting existing labels.\n---\n\n# Label a skills CLI pull request\n\n1. Use `read_pull_request` with the number in the trigger message. Read the title, description,\n   current labels, and changed file patches. If the head commit no longer matches the triggered\n   commit, stop so a newer run can classify it.\n2. If the pull request already has `bug`, `documentation`, or `enhancement`, stop. Keep labels\n   chosen by maintainers or earlier runs.\n3. Choose one label from the primary change supported by the patch:\n   - `documentation`: changes only documentation, examples, or explanatory text",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "pr-labeling-my5hr7dc",
+      "slug": "pr-labeling",
+      "name": "pr-labeling",
+      "repo": "vercel-labs/skills",
+      "repoUrl": "https://github.com/vercel-labs/skills",
+      "stars": 45263,
+      "sourceUrl": "https://raw.githubusercontent.com/vercel-labs/skills/main/.vc/automations/workflows/pr-labeling/skills/pr-labeling/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 80,
+      "summaryZh": "根据 PR 描述与补丁自动分类 skills CLI 的拉取请求，尊重已有标签并避免覆盖维护者判断，适合自动化仓库维护。",
+      "summaryEn": "Classifies skills CLI pull requests from description and patch while respecting existing labels and maintainer decisions.",
+      "tags": [
+        "pull-request",
+        "automation",
+        "labeling",
+        "ci"
+      ],
+      "rawPreview": "---\nname: pr-labeling\ndescription: Classify a skills CLI pull request from its description and patch, while respecting existing labels.\n---\n\n# Label a skills CLI pull request\n\n1. Use `read_pull_request` with the number in the trigger message. Read the title, description,\n   current labels, and changed file patches. If the head commit no longer matches the triggered\n   commit, stop so a newer run can classify it.\n2. If the pull request already has `bug`, `documentation`, or `enhancement`, stop. Keep labels\n   chosen by maintainers or earlier runs.\n3. Choose one label from the primary change supported by the patch:\n   - `documentation`: changes only documentation, examples, or explanatory text",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
+    {
+      "id": "offensive-ai-security-my5hr7dc",
+      "slug": "offensive-ai-security",
+      "name": "offensive-ai-security",
+      "repo": "SnailSploit/Claude-Red",
+      "repoUrl": "https://github.com/SnailSploit/Claude-Red",
+      "stars": 13601,
+      "sourceUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/Skills/ai/offensive-ai-security/SKILL.md",
+      "category": "security",
+      "qualityScore": 80,
+      "summaryZh": "AI/LLM 安全攻击清单，涵盖提示注入、越狱、模型提取、训练数据投毒与对抗输入，适合红队评估 AI 系统。",
+      "summaryEn": "AI/LLM offensive security checklist covering prompt injection, jailbreaking, model extraction, data poisoning and adversarial inputs.",
+      "tags": [
+        "ai-security",
+        "llm",
+        "red-team",
+        "prompt-injection"
+      ],
+      "rawPreview": "---\nname: offensive-ai-security\ndescription: \"AI/LLM security offensive checklist: prompt injection, jailbreaking, model extraction, training data poisoning, adversarial inputs, LLM-assisted attack automation, and AI system reconnaissance. Use when assessing AI/ML systems, red-teaming LLMs, or researching AI attack vectors.\"\n---\n\n# SKILL: AI Pentest\n\n## Metadata\n- **Skill Name**: ai-security\n- **Folder**: offensive-ai-security\n- **Source**: https://github.com/SnailSploit/offensive-checklist/blob/main/ai.md\n\n## Description\nAI/LLM security offensive checklist: prompt injection, jailbreaking, model extraction, training data poisoning, adversarial inputs, LLM-assisted attack automation, and AI s",
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:43.151Z"
+    },
     {
       "id": "acquire-codebase-knowledge-my42kj6q",
       "slug": "acquire-codebase-knowledge",

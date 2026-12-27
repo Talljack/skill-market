@@ -1,6 +1,132 @@
 {
-  "updatedAt": "2026-12-26T07:00:06.573Z",
+  "updatedAt": "2026-12-27T06:52:56.775Z",
   "candidates": [
+    {
+      "id": "mcp-brightdata-mcp-my5hrhvr",
+      "slug": "brightdata-mcp",
+      "name": "brightdata-mcp",
+      "repo": "brightdata/brightdata-mcp",
+      "repoUrl": "https://github.com/brightdata/brightdata-mcp",
+      "stars": 2817,
+      "transport": "stdio",
+      "installCmd": "npx -y @brightdata/mcp",
+      "qualityScore": 90,
+      "summaryZh": "提供网页搜索、抓取、结构化数据提取和浏览器自动化的MCP服务器，让AI Agent访问公共网络数据。",
+      "summaryEn": "MCP server for web search, scraping, structured data extraction, and browser automation, enabling AI agents to access public web data.",
+      "tags": [
+        "web-scraping",
+        "browser",
+        "data-extraction",
+        "search"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:56.775Z"
+    },
+    {
+      "id": "mcp-x64dbg-mcp-server-my5hrhvr",
+      "slug": "x64dbg-mcp-server",
+      "name": "x64dbg-mcp-server",
+      "repo": "duty1g/x64dbg-mcp-server",
+      "repoUrl": "https://github.com/duty1g/x64dbg-mcp-server",
+      "stars": 3048,
+      "transport": "http",
+      "installCmd": "x64dbg-mcp-server",
+      "qualityScore": 88,
+      "summaryZh": "为x64dbg调试器提供MCP接口，让AI Agent控制调试器进行逆向工程、设置断点、读写内存等操作。",
+      "summaryEn": "MCP server for x64dbg debugger, enabling AI agents to control debugging, set breakpoints, and read memory for reverse engineering.",
+      "tags": [
+        "debugging",
+        "reverse-engineering",
+        "security",
+        "x64dbg"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:56.775Z"
+    },
+    {
+      "id": "mcp-mcp-server-mysql-my5hrhvr",
+      "slug": "mcp-server-mysql",
+      "name": "mcp-server-mysql",
+      "repo": "benborla/mcp-server-mysql",
+      "repoUrl": "https://github.com/benborla/mcp-server-mysql",
+      "stars": 2249,
+      "transport": "stdio",
+      "installCmd": "npx -y @benborla29/mcp-server-mysql",
+      "qualityScore": 87,
+      "summaryZh": "提供MySQL数据库只读访问的MCP服务器，让AI Agent检查模式并执行只读查询，安全实用。",
+      "summaryEn": "MCP server providing read-only access to MySQL databases, enabling AI agents to inspect schemas and run read-only queries.",
+      "tags": [
+        "mysql",
+        "database",
+        "sql",
+        "read-only"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:56.775Z"
+    },
+    {
+      "id": "mcp-kubernetes-mcp-server-my5hrhvr",
+      "slug": "kubernetes-mcp-server",
+      "name": "kubernetes-mcp-server",
+      "repo": "containers/kubernetes-mcp-server",
+      "repoUrl": "https://github.com/containers/kubernetes-mcp-server",
+      "stars": 2358,
+      "transport": "stdio",
+      "installCmd": "npx -y kubernetes-mcp-server",
+      "qualityScore": 86,
+      "summaryZh": "为Kubernetes和OpenShift提供MCP接口，让AI Agent管理集群资源、部署应用和排查问题。",
+      "summaryEn": "MCP server for Kubernetes and OpenShift, enabling AI agents to manage cluster resources, deploy apps, and troubleshoot.",
+      "tags": [
+        "kubernetes",
+        "openshift",
+        "cloud",
+        "devops"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:56.775Z"
+    },
+    {
+      "id": "mcp-next-ai-draw-io-my5hrhvr",
+      "slug": "next-ai-draw-io",
+      "name": "next-ai-draw-io",
+      "repo": "DayuanJiang/next-ai-draw-io",
+      "repoUrl": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "stars": 37721,
+      "transport": "stdio",
+      "installCmd": "npx -y next-ai-draw-io-mcp",
+      "qualityScore": 85,
+      "summaryZh": "通过MCP让AI Agent直接绘制和编辑draw.io图表，支持自然语言生成架构图，实用性强。",
+      "summaryEn": "MCP server enabling AI agents to draw and edit draw.io diagrams via natural language, useful for architecture diagrams.",
+      "tags": [
+        "diagrams",
+        "drawio",
+        "design",
+        "visualization"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:56.775Z"
+    },
+    {
+      "id": "mcp-toolhive-my5hrhvr",
+      "slug": "toolhive",
+      "name": "toolhive",
+      "repo": "stacklok/toolhive",
+      "repoUrl": "https://github.com/stacklok/toolhive",
+      "stars": 2414,
+      "transport": "http",
+      "installCmd": "thv run <server-name>",
+      "qualityScore": 84,
+      "summaryZh": "企业级MCP服务器运行和管理平台，提供容器隔离、身份认证和可观测性，适合生产环境部署。",
+      "summaryEn": "Enterprise-grade platform for running and managing MCP servers with container isolation, authentication, and observability.",
+      "tags": [
+        "platform",
+        "security",
+        "kubernetes",
+        "enterprise"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-27T06:52:56.775Z"
+    },
     {
       "id": "mcp-gemini-cli-my42kuul",
       "slug": "gemini-cli",
