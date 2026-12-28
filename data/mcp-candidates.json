@@ -1,6 +1,132 @@
 {
-  "updatedAt": "2026-12-27T06:52:56.775Z",
+  "updatedAt": "2026-12-28T07:45:44.455Z",
   "candidates": [
+    {
+      "id": "mcp-worldmonitor-my6z38qv",
+      "slug": "worldmonitor",
+      "name": "worldmonitor",
+      "repo": "koala73/worldmonitor",
+      "repoUrl": "https://github.com/koala73/worldmonitor",
+      "stars": 96307,
+      "transport": "http",
+      "installCmd": "npx -y worldmonitor-mcp",
+      "qualityScore": 85,
+      "summaryZh": "提供实时全球情报仪表盘与MCP服务器，涵盖地缘政治、冲突、航运、市场等数据，赋能AI Agent进行态势感知与风险分析。",
+      "summaryEn": "Real-time global intelligence dashboard and MCP server providing geopolitics, conflicts, shipping, markets, and country risk data for AI agents.",
+      "tags": [
+        "geopolitics",
+        "intelligence",
+        "dashboard",
+        "mcp"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:44.455Z"
+    },
+    {
+      "id": "mcp-context-mode-my6z38qv",
+      "slug": "context-mode",
+      "name": "context-mode",
+      "repo": "mksglu/context-mode",
+      "repoUrl": "https://github.com/mksglu/context-mode",
+      "stars": 44920,
+      "transport": "stdio",
+      "installCmd": "npx -y context-mode",
+      "qualityScore": 84,
+      "summaryZh": "本地插件，将工具输出移出编码Agent上下文窗口，使用SQLite FTS5搜索，减少99%上下文字节，支持11种编码Agent。",
+      "summaryEn": "Local plugin that keeps tool output out of coding agent context windows using SQLite FTS5 search, reducing context bytes by 99%.",
+      "tags": [
+        "context-management",
+        "coding-agent",
+        "sqlite",
+        "plugin"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:44.455Z"
+    },
+    {
+      "id": "mcp-gemini-notebook-mcp-cli-my6z38qv",
+      "slug": "gemini-notebook-mcp-cli",
+      "name": "gemini-notebook-mcp-cli",
+      "repo": "jacob-bd/gemini-notebook-mcp-cli",
+      "repoUrl": "https://github.com/jacob-bd/gemini-notebook-mcp-cli",
+      "stars": 6798,
+      "transport": "stdio",
+      "installCmd": "pip install notebooklm-mcp-cli",
+      "qualityScore": 83,
+      "summaryZh": "为Gemini Notebook提供CLI与MCP服务器，支持创建管理笔记本、添加来源、运行研究，赋能AI Agent进行知识管理与研究。",
+      "summaryEn": "CLI and MCP server for Gemini Notebook enabling notebook management, source addition, and research for AI agents.",
+      "tags": [
+        "notebooklm",
+        "knowledge-management",
+        "research",
+        "mcp"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:44.455Z"
+    },
+    {
+      "id": "mcp-last30days-skill-my6z38qv",
+      "slug": "last30days-skill",
+      "name": "last30days-skill",
+      "repo": "mvanhorn/last30days-skill",
+      "repoUrl": "https://github.com/mvanhorn/last30days-skill",
+      "stars": 88229,
+      "transport": "stdio",
+      "installCmd": "npx -y last30days-skill",
+      "qualityScore": 82,
+      "summaryZh": "AI Agent技能，可跨Reddit、X、YouTube等15+社交平台搜索近30天话题，提供实时社交舆情与趋势研究能力。",
+      "summaryEn": "Agent skill that searches 15+ social platforms like Reddit, X, YouTube for recent topics, enabling real-time social trend research.",
+      "tags": [
+        "social-search",
+        "agent-skill",
+        "research",
+        "trends"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:44.455Z"
+    },
+    {
+      "id": "mcp-ruflo-my6z38qv",
+      "slug": "ruflo",
+      "name": "ruflo",
+      "repo": "ruvnet/ruflo",
+      "repoUrl": "https://github.com/ruvnet/ruflo",
+      "stars": 85471,
+      "transport": "stdio",
+      "installCmd": "npx -y ruflo",
+      "qualityScore": 80,
+      "summaryZh": "多智能体编排框架，支持自适应记忆、向量RAG、联邦协作，为AI Agent提供复杂工作流协调与记忆管理能力。",
+      "summaryEn": "Multi-agent orchestration framework with adaptive memory, vector RAG, and federation for coordinating autonomous AI workflows.",
+      "tags": [
+        "agent-orchestration",
+        "memory",
+        "rag",
+        "multi-agent"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:44.455Z"
+    },
+    {
+      "id": "mcp-godot-mcp-native-my6z38qv",
+      "slug": "godot-mcp-native",
+      "name": "Godot-MCP-Native",
+      "repo": "yurineko73/Godot-MCP-Native",
+      "repoUrl": "https://github.com/yurineko73/Godot-MCP-Native",
+      "stars": 920,
+      "transport": "http",
+      "installCmd": "godot --headless --path . --script addons/godot_mcp_native/start_server.gd",
+      "qualityScore": 79,
+      "summaryZh": "Godot引擎原生MCP插件，无需依赖，提供158个工具让AI直接读写场景、脚本、节点与资源，赋能游戏开发自动化。",
+      "summaryEn": "Native Godot engine MCP plugin with 158 tools for AI to read and modify scenes, scripts, nodes, and resources without dependencies.",
+      "tags": [
+        "godot",
+        "game-development",
+        "engine",
+        "mcp"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:44.455Z"
+    },
     {
       "id": "mcp-brightdata-mcp-my5hrhvr",
       "slug": "brightdata-mcp",

@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2026-12-27T06:52:43.151Z",
+  "updatedAt": "2026-12-28T07:45:31.605Z",
   "candidates": [
+    {
+      "id": "cloud-saas-exposure-my6z2ytx",
+      "slug": "cloud-saas-exposure",
+      "name": "cloud-saas-exposure",
+      "repo": "elementalsouls/Claude-OSINT",
+      "repoUrl": "https://github.com/elementalsouls/Claude-OSINT",
+      "stars": 3345,
+      "sourceUrl": "https://raw.githubusercontent.com/elementalsouls/Claude-OSINT/main/skills/cloud-saas-exposure/SKILL.md",
+      "category": "security",
+      "qualityScore": 86,
+      "summaryZh": "组织级云与供应链攻击面发现，覆盖S3/GCS/Azure Blob桶枚举、对象分级、悬空CNAME接管、AWS密钥离线恢复与依赖混淆确认，适合云安全评估。",
+      "summaryEn": "Organization-grade cloud and supply-chain attack-surface discovery covering bucket enumeration, object triage, takeover detection and dependency confusion.",
+      "tags": [
+        "cloud-security",
+        "attack-surface",
+        "bucket-enumeration",
+        "supply-chain"
+      ],
+      "rawPreview": "---\nname: cloud-saas-exposure\ndescription: \"Organization-grade cloud and supply-chain attack-surface discovery: S3/GCS/Azure Blob bucket discovery via observed-name mining (CNAME/cert-SAN/Wayback) and bounded two-class permutation (6 prefixes x 15 suffixes on trusted tokens, bounded target-bound expansion on subdomain stems), existence (HEAD/GET) vs public-listing confirmation, object-key triage into 9 value tiers (database dumps, credentials, IaC state, kubeconfig, VCS dirs, config, archives, PII, logs), dangling-CNAME bucket-takeover detection, and the ownership-gated severity model that stops an unattributable public bucket from becoming a false CRITICAL; the fully offline AWS-account-ID ",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "continuous-exposure-monitoring-my6z2ytx",
+      "slug": "continuous-exposure-monitoring",
+      "name": "continuous-exposure-monitoring",
+      "repo": "elementalsouls/Claude-OSINT",
+      "repoUrl": "https://github.com/elementalsouls/Claude-OSINT",
+      "stars": 3345,
+      "sourceUrl": "https://raw.githubusercontent.com/elementalsouls/Claude-OSINT/main/skills/continuous-exposure-monitoring/SKILL.md",
+      "category": "security",
+      "qualityScore": 85,
+      "summaryZh": "将一次性外部侦察转为持续监控，覆盖定时重扫与差异引擎、CTI多源监控、严重性分级与观察列表回溯，适合安全运营与威胁情报。",
+      "summaryEn": "Turns one-shot external recon into continuous monitoring with scheduled re-scan diffing, CTI feeds, severity tiers and watchlist rescanning.",
+      "tags": [
+        "security-monitoring",
+        "threat-intelligence",
+        "diff-engine",
+        "alerting"
+      ],
+      "rawPreview": "---\nname: continuous-exposure-monitoring\ndescription: \"Turns one-shot external recon into a continuous monitoring program. Covers the scheduled re-scan-and-diff loop (baseline snapshot -> interval sleep -> re-scan -> asset/finding delta -> threshold-gated webhook alert), the scan-to-scan diff engine (new/removed/changed assets by a tracked-attribute table, new/resolved findings by a stable cross-scan fingerprint), adversary CTI / chatter monitoring across six public feeds (ransomwatch, ransomware.live, HackerNews Algolia search, Reddit security-subreddit RSS, GitHub Gist code-search, public Telegram channel scraping) with a source-kind-aware severity engine (leak-site/forum/telegram/paste ti",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "anndata-my6z2ytx",
+      "slug": "anndata",
+      "name": "anndata",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "repoUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars": 61973,
+      "sourceUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/anndata/SKILL.md",
+      "category": "data",
+      "qualityScore": 84,
+      "summaryZh": "处理单细胞分析中的注释矩阵、.h5ad与Zarr文件，并与scverse生态集成，明确区分scanpy、scvi-tools等工具边界，适合生物数据工程。",
+      "summaryEn": "Handles annotated matrices, .h5ad and Zarr files for single-cell analysis and integrates with the scverse ecosystem.",
+      "tags": [
+        "single-cell",
+        "anndata",
+        "scverse",
+        "python"
+      ],
+      "rawPreview": "---\nname: anndata\ndescription: Handles annotated matrices in single-cell analysis, .h5ad and Zarr files, and integration with the scverse ecosystem. This is the data format skill—for analysis workflows use scanpy; for probabilistic models use scvi-tools; for population-scale queries use cellxgene-census.\nlicense: BSD-3-Clause license\nallowed-tools: Read Write Edit Bash\ncompatibility: Requires Python 3.12+ and anndata; uv for installation. Optional dask/lazy extras for lazy I/O; openpyxl for Excel, loompy for legacy Loom, and provider-specific fsspec adapters for remote stores. Network required for installation and remote data only.\nmetadata:\n  version: \"1.4\"\n  last-reviewed: \"2026-09-30\"\n  u",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "offensive-jwt-my6z2ytx",
+      "slug": "offensive-jwt",
+      "name": "offensive-jwt",
+      "repo": "SnailSploit/Claude-Red",
+      "repoUrl": "https://github.com/SnailSploit/Claude-Red",
+      "stars": 13675,
+      "sourceUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/Skills/auth/offensive-jwt/SKILL.md",
+      "category": "security",
+      "qualityScore": 83,
+      "summaryZh": "系统化JWT攻击方法论，覆盖算法混淆、弱密钥爆破、kid注入、jku/x5u/jwk头注入与JWKS缓存投毒，适合认证安全测试与漏洞挖掘。",
+      "summaryEn": "JWT attack methodology covering algorithm confusion, weak secret brute force, kid injection, jku/x5u/jwk header injection and JWKS cache poisoning.",
+      "tags": [
+        "jwt",
+        "authentication",
+        "pentest",
+        "security-testing"
+      ],
+      "rawPreview": "---\nname: offensive-jwt\ndescription: \"JWT attack methodology for penetration testers. Covers algorithm confusion (alg:none, RS256→HS256), weak HMAC secret brute force, kid parameter injection (SQLi, path traversal), jku/x5u/jwk header injection, JWKS cache poisoning, JWS/JWE confusion, timing attacks, and mobile JWT storage extraction. Use when testing JWT-based authentication, hunting auth bypass via token manipulation, or evaluating JWT implementation security in web or mobile apps.\"\n---\n\n## Overview\n\nComprehensive JWT attack checklist for offensive security engagements. Follow steps in order; apply each technique to the current target context and track which items have been completed.\n\n##",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "adaptyv-my6z2ytx",
+      "slug": "adaptyv",
+      "name": "adaptyv",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "repoUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars": 61973,
+      "sourceUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/adaptyv/SKILL.md",
+      "category": "data",
+      "qualityScore": 82,
+      "summaryZh": "通过Adaptyv Bio Foundry API与Python SDK设计蛋白质表征实验、估算成本、提交序列并监控实验室进度，适合生物信息与实验自动化开发。",
+      "summaryEn": "Uses Adaptyv Bio Foundry API and Python SDK to design protein characterization experiments, estimate costs, submit sequences and retrieve results.",
+      "tags": [
+        "bioinformatics",
+        "api",
+        "python-sdk",
+        "lab-automation"
+      ],
+      "rawPreview": "---\nname: adaptyv\ndescription: Uses the Adaptyv Bio Foundry API and Python SDK to design protein characterization experiments, estimate costs, submit sequences, monitor laboratory progress, and retrieve results. Applies to Adaptyv Foundry, its target catalog, binding screening and affinity assays, thermostability, expression, fluorescence, epitope binning, and enzyme activity workflows, including code using adaptyv or FoundryClient.\nlicense: MIT\ncompatibility: Requires network access, an Adaptyv Foundry account and bearer token. Python examples require Python 3.11+ and adaptyv-sdk installed from its official GitHub repository; direct REST examples use httpx.\nmetadata:\n  version: \"1.5\"\n  skil",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "offensive-netexec-my6z2ytx",
+      "slug": "offensive-netexec",
+      "name": "offensive-netexec",
+      "repo": "SnailSploit/Claude-Red",
+      "repoUrl": "https://github.com/SnailSploit/Claude-Red",
+      "stars": 13675,
+      "sourceUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/Skills/active-directory/offensive-netexec/SKILL.md",
+      "category": "security",
+      "qualityScore": 81,
+      "summaryZh": "提供NetExec全协议、全模块与核心功能的命令参考，覆盖AD枚举、密码喷洒、凭据转储与横向移动，适合渗透测试与安全评估。",
+      "summaryEn": "Reference skill for NetExec covering all protocols, modules and core features for Active Directory pentesting workflows.",
+      "tags": [
+        "netexec",
+        "active-directory",
+        "pentest",
+        "enumeration"
+      ],
+      "rawPreview": "---\nname: offensive-netexec\ndescription: >\n  Use this skill whenever the user asks about NetExec (nxc) — a network\n  exploitation and post-exploitation tool for Active Directory environments.\n  Triggers include: any mention of 'nxc', 'netexec', 'crackmapexec' successor\n  questions, AD enumeration, SMB/LDAP/WinRM/MSSQL/SSH/RDP/VNC/WMI/FTP/NFS\n  protocol attacks, password spraying, credential dumping (SAM, NTDS, LSASS,\n  DPAPI), Kerberoasting, ASREPRoasting, lateral movement, BloodHound collection,\n  module usage, or any pentest workflow involving Windows domain environments.\n  This skill covers ALL protocols, ALL modules, and ALL core features of NetExec.\n  Always provide full command example",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "analytical-method-validation-my6z2ytx",
+      "slug": "analytical-method-validation",
+      "name": "analytical-method-validation",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "repoUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars": 61973,
+      "sourceUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/analytical-method-validation/SKILL.md",
+      "category": "data",
+      "qualityScore": 80,
+      "summaryZh": "依据ICH Q2(R2)、USP、CLSI等框架规划并记录分析方法验证、确认与转移，覆盖HPLC、LC-MS/MS、qPCR等，适合实验室质量与合规开发。",
+      "summaryEn": "Plans, executes and documents analytical procedure validation, verification and transfer under ICH, USP, CLSI and ISO frameworks.",
+      "tags": [
+        "validation",
+        "compliance",
+        "analytical-chemistry",
+        "quality"
+      ],
+      "rawPreview": "---\nname: analytical-method-validation\ndescription: Plans, executes, and documents validation, verification, and transfer of analytical procedures under the governing framework - ICH Q2(R2) and Q14, USP <1220>/<1225>/<1226>, ICH M10 bioanalytical, CLSI EP, or ISO/IEC 17025. Use for HPLC, LC-MS/MS, GC, CE, ICP-MS, dissolution, qNMR, qPCR, NIR, and ligand binding or cell-based assays whenever the question is whether a procedure is fit for its intended purpose. Triggers include \"method validation\", \"analytical method validation\", \"AMV\", \"validation protocol\", \"acceptance criteria\", \"linearity\", \"reportable range\", \"accuracy and precision\", \"repeatability\", \"intermediate precision\", \"recovery\", ",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
+    {
+      "id": "triage-my6z2ytx",
+      "slug": "triage",
+      "name": "triage",
+      "repo": "vercel-labs/skills",
+      "repoUrl": "https://github.com/vercel-labs/skills",
+      "stars": 45411,
+      "sourceUrl": "https://raw.githubusercontent.com/vercel-labs/skills/main/.automations/triage/skills/triage/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 79,
+      "summaryZh": "针对skills CLI的PR进行证据驱动的缺陷修复分诊，要求读取实际变更并验证诊断，避免仅凭标题或测试成功推断正确性，适合维护者自动化审查。",
+      "summaryEn": "Triages skills CLI pull requests for focused, evidence-backed bug fixes, requiring actual patch inspection and diagnosis validation.",
+      "tags": [
+        "pull-request",
+        "triage",
+        "bug-fix",
+        "automation"
+      ],
+      "rawPreview": "---\nname: triage\ndescription: Identify focused, evidence-backed skills CLI bug fixes worth quuu's attention.\n---\n\n# Triage a new skills CLI pull request\n\n## Read the actual change\n\nUse `read_pull_request` with the triggering PR number. Record its head SHA, state, labels,\ndescription, and every changed file patch. Stop if it is closed, the head differs from the\ntriggered SHA, or `triage:bug-fix` is already present. The separate `pr-labeling` workflow's\n`bug` label is neither evidence of validity nor a reason to skip this assessment.\n\nStop without public effects when files are omitted (`filesTruncated`), a relevant patch is\nmissing or truncated, or the available context cannot establish the di",
+      "status": "pending",
+      "discoveredAt": "2026-12-28T07:45:31.605Z"
+    },
     {
       "id": "offensive-active-directory-my5hr7dc",
       "slug": "offensive-active-directory",
