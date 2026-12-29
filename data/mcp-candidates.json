@@ -1,6 +1,90 @@
 {
-  "updatedAt": "2026-12-28T07:45:44.455Z",
+  "updatedAt": "2026-12-29T07:54:41.957Z",
   "candidates": [
+    {
+      "id": "mcp-trendradar-my8eum5i",
+      "slug": "trendradar",
+      "name": "TrendRadar",
+      "repo": "sansan0/TrendRadar",
+      "repoUrl": "https://github.com/sansan0/TrendRadar",
+      "stars": 64930,
+      "transport": "http",
+      "installCmd": "docker run -d -p 8080:8080 sansan0/trendradar",
+      "qualityScore": 88,
+      "summaryZh": "TrendRadar 聚合多平台热点与 RSS，提供 MCP 接口让 AI 实时检索舆情、情感分析与趋势预测，支持多渠道推送。",
+      "summaryEn": "TrendRadar aggregates multi-platform trends and RSS, offering MCP tools for AI real-time search, sentiment analysis, and trend prediction with multi-channel alerts.",
+      "tags": [
+        "mcp",
+        "news",
+        "trends",
+        "rss"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:41.957Z"
+    },
+    {
+      "id": "mcp-marketing-engineering-skills-my8eum5i",
+      "slug": "marketing-engineering-skills",
+      "name": "marketing-engineering-skills",
+      "repo": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "repoUrl": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+      "stars": 10261,
+      "transport": "http",
+      "installCmd": "claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp",
+      "qualityScore": 82,
+      "summaryZh": "提供 Google Ads 与 Meta Ads 的 MCP 服务器及 49 个营销技能，让 AI 直接管理广告投放、SEO 与转化分析。",
+      "summaryEn": "Provides Google Ads and Meta Ads MCP servers plus 49 marketing skills, enabling AI to manage ad campaigns, SEO, and conversion analytics.",
+      "tags": [
+        "mcp",
+        "marketing",
+        "ads",
+        "seo"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:41.957Z"
+    },
+    {
+      "id": "mcp-spec-workflow-mcp-my8eum5i",
+      "slug": "spec-workflow-mcp",
+      "name": "spec-workflow-mcp",
+      "repo": "Pimzino/spec-workflow-mcp",
+      "repoUrl": "https://github.com/Pimzino/spec-workflow-mcp",
+      "stars": 4304,
+      "transport": "stdio",
+      "installCmd": "npx -y @pimzino/spec-workflow-mcp",
+      "qualityScore": 80,
+      "summaryZh": "Spec Workflow MCP 提供结构化规格驱动开发工具，含实时仪表盘与 VSCode 扩展，帮助 AI 管理项目进度与审批流程。",
+      "summaryEn": "Spec Workflow MCP offers structured spec-driven development tools with real-time dashboard and VSCode extension for AI project management.",
+      "tags": [
+        "mcp",
+        "spec",
+        "workflow",
+        "vscode"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:41.957Z"
+    },
+    {
+      "id": "mcp-mcprouter-my8eum5i",
+      "slug": "mcprouter",
+      "name": "mcprouter",
+      "repo": "chatmcp/mcprouter",
+      "repoUrl": "https://github.com/chatmcp/mcprouter",
+      "stars": 308,
+      "transport": "http",
+      "installCmd": "go run main.go proxy",
+      "qualityScore": 75,
+      "summaryZh": "MCPRouter 是 MCP 服务器的 API 路由器，类似 OpenRouter，可统一代理和调用多个 MCP 工具，简化 AI 集成。",
+      "summaryEn": "MCPRouter is an API router for MCP servers, like OpenRouter, unifying proxy and invocation of multiple MCP tools for AI integration.",
+      "tags": [
+        "mcp",
+        "router",
+        "proxy",
+        "api"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:41.957Z"
+    },
     {
       "id": "mcp-worldmonitor-my6z38qv",
       "slug": "worldmonitor",

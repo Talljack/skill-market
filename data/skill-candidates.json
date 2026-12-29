@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2026-12-28T07:45:31.605Z",
+  "updatedAt": "2026-12-29T07:54:28.196Z",
   "candidates": [
+    {
+      "id": "email-domain-security-my8eubj8",
+      "slug": "email-domain-security",
+      "name": "email-domain-security",
+      "repo": "elementalsouls/Claude-OSINT",
+      "repoUrl": "https://github.com/elementalsouls/Claude-OSINT",
+      "stars": 3347,
+      "sourceUrl": "https://raw.githubusercontent.com/elementalsouls/Claude-OSINT/main/skills/email-domain-security/SKILL.md",
+      "category": "security",
+      "qualityScore": 88,
+      "summaryZh": "基于公开DNS计算可辩护的邮件伪造判定与SPF供应链风险，厘清SPF与DMARC区别及PermError失败开放条件。",
+      "summaryEn": "Computes defensible email-spoofability verdicts and SPF supply-chain risk from DNS, clarifying SPF vs DMARC enforcement.",
+      "tags": [
+        "email-security",
+        "spf",
+        "dmarc",
+        "dns"
+      ],
+      "rawPreview": "---\nname: email-domain-security\ndescription: \"Rigorous, defensible email-spoofability verdict and SPF supply-chain risk analysis computed from published DNS alone. Deepens the record-level SPF/DMARC/DKIM/BIMI/MTA-STS/DNSSEC fetch recipes in the offensive-osint arsenal (§16.14) with the reasoning that section doesn't do: a priority-ordered composite verdict for whether an attacker can actually land header-From-spoofed mail in an inbox, and by which vector (exact-domain vs subdomain) — grounded in the single most-misunderstood distinction in email security: the envelope MAIL FROM that SPF authenticates vs the visible header From: that only DMARC governs. Explains precisely why SPF -all/~all al",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "identity-provider-recon-my8eubj8",
+      "slug": "identity-provider-recon",
+      "name": "identity-provider-recon",
+      "repo": "elementalsouls/Claude-OSINT",
+      "repoUrl": "https://github.com/elementalsouls/Claude-OSINT",
+      "stars": 3347,
+      "sourceUrl": "https://raw.githubusercontent.com/elementalsouls/Claude-OSINT/main/skills/identity-provider-recon/SKILL.md",
+      "category": "security",
+      "qualityScore": 87,
+      "summaryZh": "组织级身份架构测绘：租户与联邦指纹识别及预认证用户枚举方法论，覆盖Entra、Okta、ADFS、Google Workspace与SAML。",
+      "summaryEn": "Maps organization identity fabric via tenant/federation fingerprinting and pre-auth user enumeration across IdPs and SAML.",
+      "tags": [
+        "osint",
+        "identity",
+        "enumeration",
+        "saml"
+      ],
+      "rawPreview": "---\nname: identity-provider-recon\ndescription: \"Organization-grade identity-fabric mapping: tenant/federation fingerprinting and the pre-auth user-ENUMERATION oracle methodology — enumeration and fingerprint only, never credential submission. Covers domain-to-tenant resolution (Microsoft getuserrealm.srf Managed/Federated namespace check, Entra OIDC metadata tenant-GUID extraction, Autodiscover v2), keyless Microsoft tenant-federation mapping (GetFederationInformation SOAP -> sibling-domain discovery, discover-only ROE, FEDERATED_WITH provenance edge held out of attack-path pivoting), Okta org-slug derivation + OIDC fingerprint + governed custom-domain enumeration, ADFS passive/active finger",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "exposure-risk-quantification-my8eubj8",
+      "slug": "exposure-risk-quantification",
+      "name": "exposure-risk-quantification",
+      "repo": "elementalsouls/Claude-OSINT",
+      "repoUrl": "https://github.com/elementalsouls/Claude-OSINT",
+      "stars": 3347,
+      "sourceUrl": "https://raw.githubusercontent.com/elementalsouls/Claude-OSINT/main/skills/exposure-risk-quantification/SKILL.md",
+      "category": "security",
+      "qualityScore": 86,
+      "summaryZh": "将侦察发现转化为FAIR对齐的0-100风险评分与A-F等级，含所有权降权、损失估算与攻击路径放大，输出董事会级报告。",
+      "summaryEn": "Turns recon findings into FAIR-aligned 0-100 risk scores with ownership caps, loss estimates and attack-path amplification.",
+      "tags": [
+        "risk",
+        "fair",
+        "security",
+        "quantification"
+      ],
+      "rawPreview": "---\nname: exposure-risk-quantification\ndescription: \"FAIR-aligned exposure quantification: turns a pile of recon findings into a defensible 0-100 + A-F org risk score (Likelihood x Impact, three ownership-aware factors: exposure/threat/impact), an ownership + proof demotion cap so unproven or weakly-owned findings can't inflate the number, a $-denominated FAIR loss-magnitude estimate (IBM/Ponemon per-record cost bands, cross-source record dedup, threat-factor annualization), attack-path amplification (curated red-team chain catalog + generic graph-walk engine, with a kill-chain vs shared-fate honesty gate), and a board-ready one-pager deliverable (hero $ + letter grade + top-3 findings + top",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "ecommerce-visual-copywriting-skill-my8eubj8",
+      "slug": "ecommerce-visual-copywriting-skill",
+      "name": "ecommerce-visual-copywriting",
+      "repo": "feichanggege/ecommerce-visual-copywriting-skill",
+      "repoUrl": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+      "stars": 1969,
+      "sourceUrl": "https://raw.githubusercontent.com/feichanggege/ecommerce-visual-copywriting-skill/main/SKILL.md",
+      "category": "writing-content",
+      "qualityScore": 85,
+      "summaryZh": "将商品资料与平台规则转为可执行的电商视觉方案，含转化策略、主图/详情页/Listing故事板、图内文案、生图Prompt与合规审查。",
+      "summaryEn": "Turns product data and platform rules into executable ecommerce visual plans with storyboards, copy, prompts and compliance checks.",
+      "tags": [
+        "ecommerce",
+        "copywriting",
+        "visual-design",
+        "compliance"
+      ],
+      "rawPreview": "---\nname: ecommerce-visual-copywriting\ndescription: 将商品资料、包装与资质、目标平台、目标人群和视觉参考转成可执行的电商视觉方案，包括转化策略、Campaign Style Lock、主图/详情页/Listing/A+ Storyboard、图内文案、设计说明、生图 Prompt、证据与合规审查。适用于淘宝、天猫、京东、拼多多、抖音小店、小红书、视频号/微信小店，以及 Amazon、Shopify、TikTok Shop、Temu、Shopee、Lazada；用户需要商品图、详情页、图内文案、设计师执行稿或跨境商品本地化时使用。不适用于纯短视频/直播话术、投放与店铺运营优化、需律师出具的最终法律结论（可做风险筛查）；不自动上架或发布。不得编造资质、数据、销量、评价、认证或功效；涉及当前平台规则或高风险合规结论时核验官方来源。\n---\n\n# 电商视觉策划与执行\n\n把“原始商品资料”转成“可直接交给设计师或生图模型执行”的视觉方案。默认中文；用户要求英文或双语时切换语言，但不改变证据边界和合规边界。\n\n## 运行原则\n\n1. **自审过线才交付**：最终稿交付前必须完成 Step 6 的五维自审，**适用维度每项都要 ≥80 分**；任一项不到 80 就先重写，不得把未过线的稿当最终稿交出。自审在同一次回复内完成，不是暂停点，不能因“一次性”“不要中途确认”而省略；正式交付附《自审记录》，简洁版只做内部自审。\n2. **证据与法律分别核对**：商品事实以用户提供的包装、参数、资质、检测、品牌资料为起点；适用法律的强制要求不可被资料",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "ab-test-design-my8eubj8",
+      "slug": "ab-test-design",
+      "name": "ab-test-design",
+      "repo": "Trystan-SA/product-engineer-skills",
+      "repoUrl": "https://github.com/Trystan-SA/product-engineer-skills",
+      "stars": 2094,
+      "sourceUrl": "https://raw.githubusercontent.com/Trystan-SA/product-engineer-skills/main/skills/ab-test-design/SKILL.md",
+      "category": "growth-seo",
+      "qualityScore": 84,
+      "summaryZh": "在写代码前设计可回答问题的A/B测试：假设、主指标、护栏、随机化单元、MDE、样本量与时长，并判断是否值得运行。",
+      "summaryEn": "Designs A/B tests with hypothesis, primary metric, guardrails, randomization, MDE and sample size before implementation.",
+      "tags": [
+        "ab-testing",
+        "experimentation",
+        "growth",
+        "feature-flags"
+      ],
+      "rawPreview": "---\nname: ab-test-design\ndescription: Design an A/B test that can answer its question — hypothesis, one primary metric, guardrails, randomization unit, minimum detectable effect, sample size and duration with a bundled calculator — decide whether a test is worth running at all, and implement the variant behind the project's feature-flag tool (GrowthBook, LaunchDarkly, Statsig, PostHog, Optimizely, Unleash or in-house flags). Use when asked to A/B test, experiment, split test, or validate a change with data before rolling it out.\n---\n\n# A/B Test Design\n\nAn A/B test is a measuring instrument. Designed badly, it gives a confident answer to the wrong question, or no answer after six weeks of tra",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "experiment-readout-my8eubj8",
+      "slug": "experiment-readout",
+      "name": "experiment-readout",
+      "repo": "Trystan-SA/product-engineer-skills",
+      "repoUrl": "https://github.com/Trystan-SA/product-engineer-skills",
+      "stars": 2094,
+      "sourceUrl": "https://raw.githubusercontent.com/Trystan-SA/product-engineer-skills/main/skills/experiment-readout/SKILL.md",
+      "category": "growth-seo",
+      "qualityScore": 83,
+      "summaryZh": "分析已结束的A/B测试并给出决策：先做有效性检查（SRM、时长、曝光），再算提升、置信区间与p值，输出上线/迭代/回滚建议。",
+      "summaryEn": "Analyzes finished A/B tests with validity checks, lift, confidence intervals and p-values, then recommends ship, iterate or roll back.",
+      "tags": [
+        "ab-testing",
+        "statistics",
+        "readout",
+        "decision"
+      ],
+      "rawPreview": "---\nname: experiment-readout\ndescription: Analyze a finished A/B test and recommend a decision — validity checks first (sample ratio mismatch, duration, exposure), then lift, confidence intervals and p-values from a bundled script, guardrails and pre-registered segments, and a ship / iterate / roll back call with a stakeholder summary and flag cleanup. Use when an experiment has ended, or when someone asks \"did the test win?\", \"is this significant?\", or to read A/B results.\n---\n\n# Experiment Readout\n\nThe readout is where experimentation most often loses its value: a dashboard shows +4 % in green, someone ships, and nobody checks whether the test was valid or whether +4 % is noise. This skill",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "design-system-adoption-my8eubj8",
+      "slug": "design-system-adoption",
+      "name": "design-system-adoption",
+      "repo": "Trystan-SA/product-engineer-skills",
+      "repoUrl": "https://github.com/Trystan-SA/product-engineer-skills",
+      "stars": 2094,
+      "sourceUrl": "https://raw.githubusercontent.com/Trystan-SA/product-engineer-skills/main/skills/design-system-adoption/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 82,
+      "summaryZh": "度量代码库对设计系统的实际采用率：token覆盖率、硬编码颜色与间距、组件重复实现，并规划带lint与codemod的渐进迁移。",
+      "summaryEn": "Measures design-system adoption via token coverage and component duplication, then plans a ratcheted migration with lint and codemods.",
+      "tags": [
+        "design-system",
+        "migration",
+        "lint",
+        "codemod"
+      ],
+      "rawPreview": "---\nname: design-system-adoption\ndescription: Measure how much of a codebase actually uses its design system — token coverage versus hardcoded colors, spacing and font sizes, design-system components versus local re-implementations and forks — find the hotspots and the repeated patterns that should become components, and plan a ratcheted migration with lint rules and safe codemods. Use when asked whether the design system is used, why the UI is inconsistent, to inventory components, or to plan a design-system migration.\n---\n\n# Design System Adoption\n\nA design system only helps where the code uses it. Teams know their design system exists; few know that a third of their colors are still hardc",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
+    {
+      "id": "superdesign-my8eubj8",
+      "slug": "superdesign",
+      "name": "superdesign",
+      "repo": "superdesigndev/superdesign-skill",
+      "repoUrl": "https://github.com/superdesigndev/superdesign-skill",
+      "stars": 1219,
+      "sourceUrl": "https://raw.githubusercontent.com/superdesigndev/superdesign-skill/main/skills/superdesign/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 81,
+      "summaryZh": "在Superdesign无限画布上设计或重设计前端UI、演示文稿与图形，支持多模型并排探索、设计系统提取与可复用组件生成。",
+      "summaryEn": "Designs or redesigns UI, presentations and graphics on the Superdesign canvas with multi-model exploration and design-system extraction.",
+      "tags": [
+        "design-tool",
+        "ui",
+        "canvas",
+        "presentation"
+      ],
+      "rawPreview": "---\nname: superdesign\ndescription: \"Design or redesign frontend UI, presentations, and graphics on the Superdesign canvas with a choice of leading AI models. Use whenever the user wants to design a page, feature, flow, slide deck, or brand-new product; improve or reproduce existing UI; compare design results across top models; explore visual variants; set or extract a design system; build reusable components or multi-page flows; create presentations; or create posters and marketing graphics, even if they never say the word 'design tool'. Also supports generating supporting image or video assets when a design needs them.\"\n---\n\nSuperdesign helps you find design inspiration and generate or iter",
+      "status": "pending",
+      "discoveredAt": "2026-12-29T07:54:28.196Z"
+    },
     {
       "id": "cloud-saas-exposure-my6z2ytx",
       "slug": "cloud-saas-exposure",
