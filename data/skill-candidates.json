@@ -330,29 +330,6 @@
       "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
-      "id": "pr-labeling-my5hr7dc",
-      "slug": "pr-labeling",
-      "name": "pr-labeling",
-      "repo": "vercel-labs/skills",
-      "repoUrl": "https://github.com/vercel-labs/skills",
-      "stars": 45263,
-      "sourceUrl": "https://raw.githubusercontent.com/vercel-labs/skills/main/.vc/automations/workflows/pr-labeling/skills/pr-labeling/SKILL.md",
-      "category": "workflow",
-      "qualityScore": 80,
-      "summaryZh": "根据 PR 描述与补丁自动分类 skills CLI 的拉取请求，尊重已有标签并避免覆盖维护者判断，适合自动化仓库维护。",
-      "summaryEn": "Classifies skills CLI pull requests from description and patch while respecting existing labels and maintainer decisions.",
-      "tags": [
-        "pull-request",
-        "automation",
-        "labeling",
-        "ci"
-      ],
-      "rawPreview": "---\nname: pr-labeling\ndescription: Classify a skills CLI pull request from its description and patch, while respecting existing labels.\n---\n\n# Label a skills CLI pull request\n\n1. Use `read_pull_request` with the number in the trigger message. Read the title, description,\n   current labels, and changed file patches. If the head commit no longer matches the triggered\n   commit, stop so a newer run can classify it.\n2. If the pull request already has `bug`, `documentation`, or `enhancement`, stop. Keep labels\n   chosen by maintainers or earlier runs.\n3. Choose one label from the primary change supported by the patch:\n   - `documentation`: changes only documentation, examples, or explanatory text",
-      "status": "rejected",
-      "discoveredAt": "2026-12-27T06:52:43.151Z",
-      "reviewedAt": "2026-12-29T01:18:32.209Z"
-    },
-    {
       "id": "offensive-ai-security-my5hr7dc",
       "slug": "offensive-ai-security",
       "name": "offensive-ai-security",
@@ -470,52 +447,6 @@
       "discoveredAt": "2026-12-26T06:59:51.458Z",
       "publishedSlug": "skillopt-sleep",
       "reviewedAt": "2026-12-29T01:23:07.953Z"
-    },
-    {
-      "id": "skillopt-sleep-my42kj6q",
-      "slug": "skillopt-sleep",
-      "name": "skillopt-sleep",
-      "repo": "microsoft/SkillOpt",
-      "repoUrl": "https://github.com/microsoft/SkillOpt",
-      "stars": 20311,
-      "sourceUrl": "https://raw.githubusercontent.com/microsoft/SkillOpt/main/plugins/codex/skills/skillopt-sleep/SKILL.md",
-      "category": "ai-agents",
-      "qualityScore": 82,
-      "summaryZh": "让 Claude 代理从历史会话中自我改进，通过夜间睡眠周期挖掘重复任务、回放验证并整合记忆与技能。",
-      "summaryEn": "Enables Claude agents to self-improve from past sessions via a nightly sleep cycle that mines recurring tasks, replays and consolidates memory.",
-      "tags": [
-        "self-improvement",
-        "memory-consolidation",
-        "claude",
-        "agent-optimization"
-      ],
-      "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants Codex to self-improve from past usage, asks about a nightly/offline 'sleep' or 'dream' cycle, wants Codex to review past sessions, learn preferences, consolidate memory/skills, run dry-run/run/adopt/status for SkillOpt-Sleep, or schedule background self-optimization. Drives the skillopt_sleep engine: harvest past sessions -> mine recurring tasks -> replay through a selected backend -> consolidate validated memory + skills behind a held-out gate.\"\n---\n\n# SkillOpt-Sleep: usage-driven self-evolution for a local Codex agent\n\nSkillOpt-Sleep gives the user's Codex agent a sleep cycle. On demand or on a\nnightly schedule, it reviews past",
-      "status": "rejected",
-      "discoveredAt": "2026-12-26T06:59:51.458Z",
-      "reviewedAt": "2026-12-27T01:25:00.000Z"
-    },
-    {
-      "id": "skillopt-sleep-my42kj6q",
-      "slug": "skillopt-sleep",
-      "name": "skillopt-sleep",
-      "repo": "microsoft/SkillOpt",
-      "repoUrl": "https://github.com/microsoft/SkillOpt",
-      "stars": 20311,
-      "sourceUrl": "https://raw.githubusercontent.com/microsoft/SkillOpt/main/plugins/cursor/skills/skillopt-sleep/SKILL.md",
-      "category": "ai-agents",
-      "qualityScore": 82,
-      "summaryZh": "让 Claude 代理从历史会话中自我改进，通过夜间睡眠周期挖掘重复任务、回放验证并整合记忆与技能。",
-      "summaryEn": "Enables Claude agents to self-improve from past sessions via a nightly sleep cycle that mines recurring tasks, replays and consolidates memory.",
-      "tags": [
-        "self-improvement",
-        "memory-consolidation",
-        "claude",
-        "agent-optimization"
-      ],
-      "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants Cursor to learn from recent local sessions, asks for an offline sleep or dream cycle, wants to consolidate recurring work into a Cursor skill, or requests SkillOpt-Sleep status, harvest, dry-run, run, scheduling, review, or adoption. Drives the validation-gated skillopt_sleep engine with Cursor transcripts and the optional Cursor Agent CLI backend.\"\n---\n\n# SkillOpt-Sleep for Cursor\n\nSkillOpt-Sleep reviews recent local Cursor sessions, mines recurring tasks,\nreplays those tasks, and proposes bounded improvements to a project Cursor\nskill. With the default gate enabled, a proposal is accepted only when it\nimproves the held-out scor",
-      "status": "rejected",
-      "discoveredAt": "2026-12-26T06:59:51.458Z",
-      "reviewedAt": "2026-12-27T01:25:00.000Z"
     },
     {
       "id": "task-coordination-strategies-my42kj6q",

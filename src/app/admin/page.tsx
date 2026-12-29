@@ -925,7 +925,7 @@ export default function AdminPage() {
                   mcpStatus?.tools || [
                     {
                       name: "search_skills",
-                      description: "中英文分词检索 214+ Skills 目录",
+                      description: "中英文分词检索全站 Skills 目录",
                     },
                     {
                       name: "get_skill",

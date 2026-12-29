@@ -14,6 +14,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  outputFileTracingIncludes: {
+    "/*": ["./skills/*/SKILL.md", "./data/*.json"],
+  },
   images: {
     unoptimized: false,
   },
