@@ -19,8 +19,9 @@
         "dashboard",
         "mcp"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-28T07:45:44.455Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-28T07:45:44.455Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-context-mode-my6z38qv",
@@ -40,8 +41,9 @@
         "sqlite",
         "plugin"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-28T07:45:44.455Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-28T07:45:44.455Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-gemini-notebook-mcp-cli-my6z38qv",
@@ -82,8 +84,9 @@
         "research",
         "trends"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-28T07:45:44.455Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-28T07:45:44.455Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-ruflo-my6z38qv",
@@ -103,8 +106,9 @@
         "rag",
         "multi-agent"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-28T07:45:44.455Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-28T07:45:44.455Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-godot-mcp-native-my6z38qv",
@@ -124,8 +128,9 @@
         "engine",
         "mcp"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-28T07:45:44.455Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-28T07:45:44.455Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-brightdata-mcp-my5hrhvr",
@@ -145,8 +150,9 @@
         "data-extraction",
         "search"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:56.775Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-27T06:52:56.775Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-x64dbg-mcp-server-my5hrhvr",
@@ -166,8 +172,9 @@
         "security",
         "x64dbg"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:56.775Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-27T06:52:56.775Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-mcp-server-mysql-my5hrhvr",
@@ -187,8 +194,9 @@
         "sql",
         "read-only"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:56.775Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-27T06:52:56.775Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-kubernetes-mcp-server-my5hrhvr",
@@ -208,8 +216,9 @@
         "cloud",
         "devops"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:56.775Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-27T06:52:56.775Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-next-ai-draw-io-my5hrhvr",
@@ -250,8 +259,9 @@
         "kubernetes",
         "enterprise"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:56.775Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-27T06:52:56.775Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     },
     {
       "id": "mcp-gemini-cli-my42kuul",
@@ -1011,8 +1021,9 @@
         "automation",
         "mcp"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-25T16:23:47.238Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-25T16:23:47.238Z",
+      "reviewedAt": "2026-12-29T01:18:32.209Z"
     }
   ]
 }
