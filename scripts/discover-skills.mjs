@@ -334,23 +334,38 @@ async function main() {
   const top = evaluated.sort((a, b) => b.qualityScore - a.qualityScore).slice(0, MAX_NEW);
 
   const nowIso = new Date().toISOString();
-  const newEntries = top.map((item) => ({
-    id: `${item.slug}-${Date.now().toString(36)}`,
-    slug: item.slug,
-    name: item.name,
-    repo: item.repo,
-    repoUrl: item.repoUrl,
-    stars: item.stars,
-    sourceUrl: item.sourceUrl,
-    category: item.category,
-    qualityScore: item.qualityScore,
-    summaryZh: item.summaryZh,
-    summaryEn: item.summaryEn,
-    tags: item.tags,
-    rawPreview: item.rawPreview.slice(0, 700),
-    status: "pending",
-    discoveredAt: nowIso,
-  }));
+  const batchStamp = Date.now().toString(36);
+  const existingIds = new Set(store.candidates.map((c) => c.id));
+  const seenBatchSlugs = new Set();
+  const newEntries = top
+    .filter((item) => {
+      const slugKey = String(item.slug || "").toLowerCase();
+      if (!slugKey || seenBatchSlugs.has(slugKey)) return false;
+      seenBatchSlugs.add(slugKey);
+      return true;
+    })
+    .map((item, idx) => {
+      let id = `${item.slug}-${batchStamp}`;
+      if (existingIds.has(id)) id = `${item.slug}-${batchStamp}-${idx}`;
+      existingIds.add(id);
+      return {
+        id,
+        slug: item.slug,
+        name: item.name,
+        repo: item.repo,
+        repoUrl: item.repoUrl,
+        stars: item.stars,
+        sourceUrl: item.sourceUrl,
+        category: item.category,
+        qualityScore: item.qualityScore,
+        summaryZh: item.summaryZh,
+        summaryEn: item.summaryEn,
+        tags: item.tags,
+        rawPreview: item.rawPreview.slice(0, 700),
+        status: "pending",
+        discoveredAt: nowIso,
+      };
+    });
 
   console.log(`[discover] Selected ${newEntries.length} high-score candidates for /admin review.`);
   if (DRY_RUN) {

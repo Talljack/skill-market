@@ -45,7 +45,7 @@ export const MCP_PUBLIC_TOOLS = [
   {
     name: "search_skills",
     description:
-      "Search SkillMarket's curated AI Agent Skills registry (214+ skills across 12 engineering, design, architecture, DevOps, data, security, and growth categories). Supports English or Chinese keywords.",
+      "Search SkillMarket's curated AI Agent Skills registry across 12 engineering, design, architecture, DevOps, data, security, and growth categories. Supports English or Chinese keywords.",
     inputSchema: {
       type: "object",
       properties: {

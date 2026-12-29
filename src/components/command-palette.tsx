@@ -345,8 +345,12 @@ export default function CommandPalette() {
             onKeyDown={handleInputKeyDown}
             placeholder={
               isZh
-                ? "搜索 214+ Skills（名称、标签、作者）或快捷操作…"
-                : "Search 214+ skills by name, tag, author, or action..."
+                ? skillsData?.skills.length
+                  ? `搜索 ${skillsData.skills.length} 个 Skills（名称、标签、作者）或快捷操作…`
+                  : "搜索全部 Skills（名称、标签、作者）或快捷操作…"
+                : skillsData?.skills.length
+                  ? `Search ${skillsData.skills.length} skills by name, tag, author, or action...`
+                  : "Search all skills by name, tag, author, or action..."
             }
             className="h-8 w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none"
           />

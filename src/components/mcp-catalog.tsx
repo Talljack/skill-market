@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 type TransportFilter = "all" | "http" | "stdio";
 type ExportFormat = "json" | "cli";
 
-export function McpCatalog({ items }: { items: McpCandidate[] }) {
+export function McpCatalog({ items, skillCount }: { items: McpCandidate[]; skillCount?: number }) {
   const { locale } = useI18n();
   const isZh = locale === "zh";
 
@@ -135,8 +135,8 @@ export function McpCatalog({ items }: { items: McpCandidate[] }) {
             <Server className="h-4 w-4 text-emerald-500" />
             <h2 className="text-sm font-bold text-[var(--text-primary)]">
               {isZh
-                ? "SkillMarket 自带零安装 Remote HTTP MCP（实时按需检索 221+ Skills）"
-                : "SkillMarket Built-In Remote HTTP MCP (Search 221+ Skills on Demand)"}
+                ? `SkillMarket 自带零安装 Remote HTTP MCP（实时按需检索 ${skillCount ? `${skillCount} 个` : "全站"} Skills）`
+                : `SkillMarket Built-In Remote HTTP MCP (Search ${skillCount ? `${skillCount}` : "All"} Skills on Demand)`}
             </h2>
           </div>
           <p className="text-xs leading-relaxed text-[var(--text-secondary)]">

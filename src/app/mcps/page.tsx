@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { McpCatalog } from "@/components/mcp-catalog";
 import { LOCALE_COOKIE, normalizeLocale } from "@/lib/i18n";
 import { loadMcpCandidateStore } from "@/lib/skills/mcp-candidates";
+import { listSkills } from "@/lib/skills/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
 };
 
 export default async function McpsPage() {
-  const [{ store }, cookieStore] = await Promise.all([loadMcpCandidateStore(), cookies()]);
+  const [{ store }, skillData, cookieStore] = await Promise.all([
+    loadMcpCandidateStore(),
+    listSkills(),
+    cookies(),
+  ]);
   const locale = normalizeLocale(cookieStore.get(LOCALE_COOKIE)?.value);
   const isZh = locale === "zh";
 
@@ -34,7 +39,7 @@ export default async function McpsPage() {
         </p>
       </div>
 
-      <McpCatalog items={curated} />
+      <McpCatalog items={curated} skillCount={skillData.total} />
     </div>
   );
 }

@@ -411,6 +411,20 @@ async function getAllSkillsInternal(refresh = false): Promise<CacheEntry> {
     return registryCache;
   }
 
+  // Prefer local bundled skills for fast, zero-network cold starts; hit GitHub on explicit refresh or if local is absent.
+  if (!refresh) {
+    const local = loadLocalSkills();
+    if (local.length > 0) {
+      registryCache = {
+        skills: local,
+        source: "local",
+        syncedAt: new Date().toISOString(),
+        expiresAt: Date.now() + CACHE_TTL_MS,
+      };
+      return registryCache;
+    }
+  }
+
   try {
     const remote = await loadGitHubSkills();
     if (remote && remote.length > 0) {
@@ -468,6 +482,14 @@ export async function listSkills(options: ListSkillsOptions = {}): Promise<ListS
     for (const t of s.tags) tagSet.add(t);
   }
 
+  const truncateDescription = (desc: string, maxLen = 280): string => {
+    const clean = desc.trim();
+    if (clean.length <= maxLen) return clean;
+    const cut = clean.slice(0, maxLen);
+    const lastSpace = cut.lastIndexOf(" ");
+    return `${(lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+  };
+
   const toSummary = ({
     rawMarkdown: _r,
     body: _b,
@@ -475,7 +497,10 @@ export async function listSkills(options: ListSkillsOptions = {}): Promise<ListS
     files: _f,
     install: _i,
     ...summary
-  }: SkillDetail): SkillSummary => summary;
+  }: SkillDetail): SkillSummary => ({
+    ...summary,
+    description: truncateDescription(summary.description),
+  });
 
   const allSummaries = entry.skills.map(toSummary);
 
