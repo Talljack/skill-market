@@ -231,8 +231,9 @@
         "monitoring"
       ],
       "rawPreview": "---\nname: last30days\nversion: \"5.1.2\"\ndescription: \"Research the last 30 days; doctor diagnoses broken sources.\"\nargument-hint: 'last30days nvidia earnings reaction | last30days AI video tools | last30days what users want in react'\nallowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch\nhomepage: https://github.com/mvanhorn/last30days-skill\nrepository: https://github.com/mvanhorn/last30days-skill\nauthor: mvanhorn\nlicense: MIT\nuser-invocable: true\nmetadata:\n  openclaw:\n    emoji: \"📰\"\n    requires:\n      env: []\n      optionalEnv:\n        - SCRAPECREATORS_API_KEY\n        - OPENAI_API_KEY\n        - XAI_API_KEY\n        - X_BEARER_TOKEN\n        - OPENROUTER_API_KEY\n        - PERPLEXITY_API_",
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:43.151Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-27T06:52:43.151Z",
+      "reviewedAt": "2026-12-29T01:23:07.953Z"
     },
     {
       "id": "offensive-api-abuse-my5hr7dc",
@@ -276,8 +277,10 @@
         "mcp"
       ],
       "rawPreview": "---\nname: book-to-skill\ndescription: \"Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search 'Pro Git'`), extracting frameworks, mental models, principles, techniques, and anti-patterns. Use via GitHub Copilot CLI, Amp, Claude Code, Hermes Agent, OpenCode, or OpenClaw to study a document or apply an author's frameworks.\"\n---\n\n<!--\nCross-agent notes (informational; ignored by host agents):\n  - Compatible skill roots: GitHub Copilot CLI (~/.copilot/skills, ~/.agents/skills,\n    .github/skills, .claude/skills, .agents/skills), Amp (.agents/skills,\n    ~/.config/agents/skil",
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:43.151Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-27T06:52:43.151Z",
+      "publishedSlug": "book-to-skill",
+      "reviewedAt": "2026-12-29T01:23:07.953Z"
     },
     {
       "id": "offensive-api-security-my5hr7dc",
@@ -463,8 +466,10 @@
         "agent-optimization"
       ],
       "rawPreview": "---\nname: skillopt-sleep\ndescription: \"Use when the user wants their Claude agent to self-improve from past usage, asks about a nightly/offline 'sleep' or 'dream' cycle, memory/skill consolidation, or says things like 'make my agent better the more I use it', 'review my past sessions', 'learn my preferences', 'consolidate what you learned', 'run the sleep cycle', or wants to schedule background self-optimization. Drives the skillopt_sleep engine: harvest past sessions -> mine recurring tasks -> replay through a selected backend -> consolidate validated CLAUDE.md/SKILL.md behind a held-out gate.\"\n---\n\n# SkillOpt-Sleep: usage-driven self-evolution for a local Claude agent\n\nSkillOpt-Sleep gives",
-      "status": "pending",
-      "discoveredAt": "2026-12-26T06:59:51.458Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-26T06:59:51.458Z",
+      "publishedSlug": "skillopt-sleep",
+      "reviewedAt": "2026-12-29T01:23:07.953Z"
     },
     {
       "id": "skillopt-sleep-my42kj6q",
