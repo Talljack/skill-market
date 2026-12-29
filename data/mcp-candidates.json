@@ -63,8 +63,9 @@
         "research",
         "mcp"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-28T07:45:44.455Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-28T07:45:44.455Z",
+      "reviewedAt": "2026-12-29T01:23:07.953Z"
     },
     {
       "id": "mcp-last30days-skill-my6z38qv",
@@ -238,8 +239,9 @@
         "design",
         "visualization"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-27T06:52:56.775Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-27T06:52:56.775Z",
+      "reviewedAt": "2026-12-29T01:23:07.953Z"
     },
     {
       "id": "mcp-toolhive-my5hrhvr",
@@ -385,8 +387,9 @@
         "eda",
         "pcb-design"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-26T07:00:06.573Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-26T07:00:06.573Z",
+      "reviewedAt": "2026-12-29T01:23:07.953Z"
     },
     {
       "id": "mcp-github-mcp-server-my379wdi",
