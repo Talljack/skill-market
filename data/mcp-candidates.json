@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-29T07:54:41.957Z",
+  "updatedAt": "2026-12-30T07:39:02.519Z",
   "candidates": [
+    {
+      "id": "mcp-reactive-resume-my9tqbxz",
+      "slug": "reactive-resume",
+      "name": "reactive-resume",
+      "repo": "reactive-resume/reactive-resume",
+      "repoUrl": "https://github.com/reactive-resume/reactive-resume",
+      "stars": 47067,
+      "transport": "stdio",
+      "installCmd": "npx -y @reactive-resume/mcp-server",
+      "qualityScore": 82,
+      "summaryZh": "开源简历构建器，提供 MCP 服务器让 AI Agent 直接创建、编辑和导出简历，支持隐私保护与自定义模板。",
+      "summaryEn": "Open-source resume builder with an MCP server enabling AI agents to create, edit, and export resumes with privacy and customization.",
+      "tags": [
+        "resume",
+        "mcp-server",
+        "productivity"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:39:02.519Z"
+    },
+    {
+      "id": "mcp-core-my9tqbxz",
+      "slug": "core",
+      "name": "core",
+      "repo": "opensumi/core",
+      "repoUrl": "https://github.com/opensumi/core",
+      "stars": 3660,
+      "transport": "stdio",
+      "installCmd": "npx @opensumi/mcp-server",
+      "qualityScore": 78,
+      "summaryZh": "AI 原生 IDE 框架，内置 MCP 客户端，支持通过 MCP 服务器集成工具，帮助开发者快速构建智能 IDE 产品。",
+      "summaryEn": "AI-native IDE framework with built-in MCP client support, enabling developers to integrate MCP tools and build intelligent IDE products.",
+      "tags": [
+        "ide",
+        "mcp-client",
+        "framework"
+      ],
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:39:02.519Z"
+    },
     {
       "id": "mcp-trendradar-my8eum5i",
       "slug": "trendradar",

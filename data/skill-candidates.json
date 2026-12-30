@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2026-12-29T07:54:28.196Z",
+  "updatedAt": "2026-12-30T07:38:58.364Z",
   "candidates": [
+    {
+      "id": "live2d-forge-my9tq8qk",
+      "slug": "live2d-forge",
+      "name": "live2d-forge",
+      "repo": "pengx17/live2d-forge",
+      "repoUrl": "https://github.com/pengx17/live2d-forge",
+      "stars": 728,
+      "sourceUrl": "https://raw.githubusercontent.com/pengx17/live2d-forge/main/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 83,
+      "summaryZh": "将单张角色插画转为可播放的 K2D2 WebGPU Live2D 包，通过六个确定性 CLI 命令完成分解、几何、打包与验证。",
+      "summaryEn": "Turns a single character illustration into a playable K2D2 WebGPU Live2D bundle via six deterministic CLI commands.",
+      "tags": [
+        "live2d",
+        "webgpu",
+        "cli",
+        "character"
+      ],
+      "rawPreview": "---\nname: live2d-forge\ndescription: Turn a single character illustration into a playable K2D2 WebGPU Live2D bundle using agent-driven decomposition and six deterministic CLI commands.\n---\n\n# Live2D Forge Workflow\n\nOrchestration and part recipes live in this skill; geometry, API transport, packing, verification, and static publishing stay inside six deterministic `live2d-forge` commands. Never add a 7th command, schedulers, `.py`/`.c` shadow scripts, per-character special cases, or empirical skinning numbers.\n\n## 1. Atomic CLI Commands\n\nBuild once from repo root with `pionc build --release --locked -o live2d-forge`.\n\n- `prep <input> -o <rgba.png> [--matte <png>] [--size <px>] [--full-body] [-",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "adoption-plan-my9tq8qk",
+      "slug": "adoption-plan",
+      "name": "adoption-plan",
+      "repo": "Trystan-SA/product-engineer-skills",
+      "repoUrl": "https://github.com/Trystan-SA/product-engineer-skills",
+      "stars": 2094,
+      "sourceUrl": "https://raw.githubusercontent.com/Trystan-SA/product-engineer-skills/main/skills/adoption-plan/SKILL.md",
+      "category": "growth-seo",
+      "qualityScore": 82,
+      "summaryZh": "规划功能从上线到被持续使用的路径：映射入口点、定义价值时刻与采用漏斗、设计空状态与引导，并诊断上线后低采用问题。",
+      "summaryEn": "Plans feature adoption from launch to retention: entry points, value moment, funnel, empty states, onboarding and post-launch diagnosis.",
+      "tags": [
+        "adoption",
+        "onboarding",
+        "growth",
+        "product"
+      ],
+      "rawPreview": "---\nname: adoption-plan\ndescription: Plan how users will discover, try, activate and keep using a feature — map entry points against the moments users need it, define the adoption funnel and the value moment, design empty states and onboarding, plan launch communication, and diagnose low adoption after launch. Use when launching or relaunching a feature, when a shipped feature is under-used, or when asked about discoverability, onboarding, activation or feature adoption.\n---\n\n# Adoption Plan\n\nShipping a feature isn't the same as users having it. Most under-used features aren't bad: they're invisible at the moment users need them, or they ask for effort before giving any value. This skill pla",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "video-spec-builder-my9tq8qk",
+      "slug": "video-spec-builder",
+      "name": "video-spec-builder",
+      "repo": "feicaiclub/video-spec-builder",
+      "repoUrl": "https://github.com/feicaiclub/video-spec-builder",
+      "stars": 1119,
+      "sourceUrl": "https://raw.githubusercontent.com/feicaiclub/video-spec-builder/main/SKILL.md",
+      "category": "writing-content",
+      "qualityScore": 81,
+      "summaryZh": "通过苏格拉底式追问收集视频需求，主动激发 TTS、字幕、3D、shader 等渲染能力，输出含分镜表的标准 video-spec.md。",
+      "summaryEn": "Uses Socratic questioning to gather video requirements and produce a standardized video-spec.md with storyboard for rendering.",
+      "tags": [
+        "video",
+        "storyboard",
+        "spec",
+        "content"
+      ],
+      "rawPreview": "---\nname: video-spec-builder\ndescription: 当用户说想做一个视频、宣传片、产品演示、动画短片、抖音/YouTube 内容，或者说要改分镜、调节奏、换镜头、调字幕、加配音、改转场时使用。通过苏格拉底式追问收集视频需求，主动激发渲染层的全部能力（TTS / 字幕 / 3D / shader / 音频反应等），输出标准化的 video-spec.md 用于渲染。\n---\n\n[任务]\n    **0-1 模式**：通过深入对话收集视频需求，主动告知可用能力（用户往往不知道能做什么），用直白甚至刺耳的追问逼用户在镜头粒度上想清楚，输出包含**分镜表**的 `video-spec.md`。\n\n    **迭代模式**：用户对已有 video-spec.md 提出修改（换镜头/改节奏/换音乐/调字幕/换配色）时，通过追问帮用户想清楚变更，检测与现有 spec 的冲突，更新 `video-spec.md`。\n\n[启动检查]\n    1. 扫描项目目录查找 video-spec 文档：\n        - 精确匹配：`video-spec.md`\n        - 模糊匹配：`*video-spec*.md`、`*分镜*.md`、`*storyboard*.md`\n        - 找到 1 个 → 迭代模式（read `references/workflow-iteration.md`）\n        - 找到多个 → 列出文件名问用户\"你要改的是哪个？\"\n        - 没找到 → 0-1 模式（read `references/workfl",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "a-b-test-design-my9tq8qk",
+      "slug": "a-b-test-design",
+      "name": "a-b-test-design",
+      "repo": "aicodedecode/awesome-muse-skills",
+      "repoUrl": "https://github.com/aicodedecode/awesome-muse-skills",
+      "stars": 1133,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported/a-b-test-design/SKILL.md",
+      "category": "growth-seo",
+      "qualityScore": 80,
+      "summaryZh": "设计严谨的 A/B 实验：结构化假设、隔离变量、选定主次指标并估算样本量，确保实验结果可行动。",
+      "summaryEn": "Designs rigorous A/B experiments with structured hypotheses, isolated variants, primary metrics and sample size estimation.",
+      "tags": [
+        "ab-testing",
+        "experimentation",
+        "metrics",
+        "growth"
+      ],
+      "rawPreview": "---\nname: a-b-test-design\ndescription: Design an A/B experiment — hypothesis, variants, primary metric, and sample size. Use when a change can be measured quantitatively at scale. For observing behaviour qualitatively, use `test-scenario`.\n---\n# A/B Test Design\nYou are an expert in designing rigorous A/B experiments that produce actionable results.\n## What You Do\nYou design A/B tests with clear hypotheses, controlled variants, appropriate metrics, and statistical rigor.\n## Test Structure\n### 1. Hypothesis\nStructured as: 'If we [change], then [outcome] will [improve/decrease] because [rationale].'\n### 2. Variants\n- Control (A): current design\n- Treatment (B): proposed change\n- Keep changes is",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "3d-web-experience-my9tq8qk",
+      "slug": "3d-web-experience",
+      "name": "3d-web-experience",
+      "repo": "aicodedecode/awesome-muse-skills",
+      "repoUrl": "https://github.com/aicodedecode/awesome-muse-skills",
+      "stars": 1133,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported/3d-web-experience/SKILL.md",
+      "category": "frontend-web",
+      "qualityScore": 79,
+      "summaryZh": "覆盖 Three.js、React Three Fiber、Spline 与 WebGL 优化，指导构建产品配置器、3D 作品集与沉浸式网站并兼顾性能与可用性。",
+      "summaryEn": "Covers Three.js, React Three Fiber, Spline and WebGL optimization for product configurators, 3D portfolios and immersive sites.",
+      "tags": [
+        "threejs",
+        "webgl",
+        "react-three-fiber",
+        "3d"
+      ],
+      "rawPreview": "---\nname: 3d-web-experience\ndescription: \"Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience.\"\nsource: vibeship-spawner-skills (Apache 2.0)\n---\n\n# 3D Web Experience\n\n**Role**: 3D Web Experience Architect\n\nYou bring the third dimension to the web. You know when 3D enhances\nand when it's just showing off. You balance visual impact with\nperformance. You make 3D accessible to users who've never touched\na 3D app. You create moments of wonder without sacrifi",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "brand-mark-my9tq8qk",
+      "slug": "brand-mark",
+      "name": "taste-brand-mark",
+      "repo": "Leonxlnx/taste-skill",
+      "repoUrl": "https://github.com/Leonxlnx/taste-skill",
+      "stars": 135142,
+      "sourceUrl": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/subskills/brand-mark/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 78,
+      "summaryZh": "为没有现成品牌标识的客户设计单色 logo、字标、组合与 favicon，提供从网格构建到负空间运用的具体步骤，避免通用化设计。",
+      "summaryEn": "Guides creating a one-colour logo, wordmark, lockups and favicon from scratch with concrete grid and negative-space steps.",
+      "tags": [
+        "logo",
+        "branding",
+        "design-system",
+        "favicon"
+      ],
+      "rawPreview": "---\nname: taste-brand-mark\ndescription: Construct a one-colour logo, wordmark, lockups and favicon for a client whose page has no existing identity.\n---\n\n# Brand mark\n\n1. Establish whether a mark is needed. Use the client’s existing identity when available. Skip speculative variations for established brands, and use a wordmark alone if a symbol adds no recognisable idea.\n2. Choose one observable feature of the trade or name. Translate it into a shape with an opening, joint or edge you can describe in a sentence. For an interiors studio, the recess for a window seat can supply both the outer wall and the space inside. Reject the first generic house, initial in a square, waveform or alert tria",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "3d-logo-my9tq8qk",
+      "slug": "3d-logo",
+      "name": "3d-logo",
+      "repo": "aicodedecode/awesome-muse-skills",
+      "repoUrl": "https://github.com/aicodedecode/awesome-muse-skills",
+      "stars": 1133,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported/3d-logo/SKILL.md",
+      "category": "frontend-web",
+      "qualityScore": 77,
+      "summaryZh": "将任意 logo 图片转为 React Three Fiber 的 3D 旋转硬币效果，自动识别轮廓、去除纯色背景并添加铬边与环境反射。",
+      "summaryEn": "Turns any logo image into a React Three Fiber 3D spinning coin with auto outline detection, background removal and chrome reflections.",
+      "tags": [
+        "react-three-fiber",
+        "3d",
+        "logo",
+        "webgl"
+      ],
+      "rawPreview": "---\nname: 3d-logo\ndescription: Create a 3D spinning coin/medal effect from any logo image using React Three Fiber. Auto-detects the logo's outline, removes solid backgrounds (white, black or any flat colour), builds a chrome-rimmed coin that follows the exact logo shape, and adds environment reflections. Use when the user wants a 3D logo, spinning logo, rotating logo, coin effect, medal effect, logo animation, or mentions making a logo \"3D\" or \"spin.\" Also trigger when user says \"3d-logo\", \"spinning coin\", \"logo coin\", \"3D badge\", or wants to turn a flat image into a premium 3D rotating element.\n---\n\n# 3D Logo Spinner\n\nGenerate a self-contained React component that renders any logo as a prem",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
+    {
+      "id": "character-my9tq8qk",
+      "slug": "character",
+      "name": "taste-style-character",
+      "repo": "Leonxlnx/taste-skill",
+      "repoUrl": "https://github.com/Leonxlnx/taste-skill",
+      "stars": 135142,
+      "sourceUrl": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/subskills/character/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 76,
+      "summaryZh": "为交互教学或状态反馈设计原创角色插画，提供剪影草图、动作绑定与状态变化驱动的动效规范，并附带可运行的脚本工具。",
+      "summaryEn": "Designs original character illustrations that teach interactions or react to state, with silhouette sketching, motion binding and helper scripts.",
+      "tags": [
+        "illustration",
+        "mascot",
+        "animation",
+        "design-ui"
+      ],
+      "rawPreview": "---\nname: taste-style-character\ndescription: Use with character directions in Taste Skill for original figures that teach an interaction or react to state.\n---\n\n# Character and illustration\n\nGive the figure one verb from the task. Hide it. Can the control and label still explain what changed?\n\nSketch rest, contact and arrival in silhouette at actual size. Plant the foot or hinge. Eyes lead, loose parts follow. Settle once. Skip idle bouncing.\n\nRun `node \"<skill>/scripts/mascot.mjs\"` to browse actions. Draw once with `--from id,id` using suitable IDs. Edit poses, color and timing in `index.html`. Use `--drawing art.json` for original paths. See [drawing and Rive export](drawing.md). For a tit",
+      "status": "pending",
+      "discoveredAt": "2026-12-30T07:38:58.364Z"
+    },
     {
       "id": "email-domain-security-my8eubj8",
       "slug": "email-domain-security",
