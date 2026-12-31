@@ -1,6 +1,174 @@
 {
-  "updatedAt": "2026-12-30T07:38:58.364Z",
+  "updatedAt": "2026-12-31T07:43:27.920Z",
   "candidates": [
+    {
+      "id": "awesome-copilot-plugin-review-myb9bve8",
+      "slug": "awesome-copilot-plugin-review",
+      "name": "awesome-copilot-plugin-review",
+      "repo": "github/awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "stars": 42581,
+      "sourceUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/.github/skills/awesome-copilot-plugin-review/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 82,
+      "summaryZh": "为插件提交与 PR 提供准入评审框架，覆盖实际价值、供应链与数据边界、发布者历史，帮助维护者做出一致判断。",
+      "summaryEn": "Provides an admission rubric for plugin submissions covering shipped value, supply-chain boundaries, and publisher history.",
+      "tags": [
+        "plugin-review",
+        "code-review",
+        "supply-chain"
+      ],
+      "rawPreview": "---\nname: awesome-copilot-plugin-review\ndescription: 'Review external plugin submissions, plugin-related pull requests, and listed-plugin re-reviews for github/awesome-copilot. Assess shipped value, knowledge uplift, supply-chain and data boundaries, publisher history, and evidence before recommending inclusion.'\n---\n\n# Awesome Copilot Plugin Review\n\nUse this repository-maintenance skill to answer **\"Does this belong in Awesome\nCopilot, rather than merely being available in Copilot?\"** It owns the\nplugin-specific admission rubric for new submissions, plugin addition/update\nPRs and listed-plugin re-reviews. It can be invoked independently of a canvas.\n\nEstablish collection fit before writing ",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "21st-dev-myb9bve8",
+      "slug": "21st-dev",
+      "name": "21st-dev",
+      "repo": "aicodedecode/awesome-muse-skills",
+      "repoUrl": "https://github.com/aicodedecode/awesome-muse-skills",
+      "stars": 1203,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported/21st-dev/SKILL.md",
+      "category": "frontend-web",
+      "qualityScore": 81,
+      "summaryZh": "接入 21st.dev 组件注册表，通过 CLI 搜索并复制生产级 React/shadcn 组件，减少手写 UI 的时间成本。",
+      "summaryEn": "Integrates the 21st.dev registry to search and copy production-ready React and shadcn components via CLI.",
+      "tags": [
+        "component-registry",
+        "react",
+        "shadcn"
+      ],
+      "rawPreview": "# 21st.dev — UI component registry skill\n\n21st.dev is a community registry of 12,000+ production-ready React components,\ntemplates, shadcn themes and SVG logos. Code is copied into the repo (not a\ndependency) — search first, install what fits, hand-write UI only when nothing\nmatches.\n\n## Docs (official, fetched 2026-09-30 from https://21st.dev/api/skills/)\n\n- `21st-cli-use.md` — search/get/add components via the `21st` CLI; auth, metering, logos\n- `21st-ai.md` — generate/iterate sketch loop with hosted 21st AI\n- `21st-registry.md` — publishing components/themes/templates\n- `21st-design-sync.md` — publish a project's design tokens as a theme\n\nRead the relevant doc before acting.\n\n## CLI\n\n`npx",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "agentic-workflows-myb9bve8",
+      "slug": "agentic-workflows",
+      "name": "agentic-workflows",
+      "repo": "github/awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "stars": 42581,
+      "sourceUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/.github/skills/agentic-workflows/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 80,
+      "summaryZh": "作为 GitHub Agentic Workflows 的路由器，按设计、创建、调试、升级等任务类型分发到对应提示词，减少选错流程的成本。",
+      "summaryEn": "Routes GitHub Agentic Workflow design, creation, debugging, and upgrade requests to the correct prompt files.",
+      "tags": [
+        "agent-workflows",
+        "routing",
+        "github-actions"
+      ],
+      "rawPreview": "---\nname: agentic-workflows\ndescription: Route gh-aw workflow design/create/debug/upgrade requests to the right prompts.\n---\n\n# Agentic Workflows Router\n\nUse this skill when a user asks to design, create, update, debug, or upgrade GitHub Agentic Workflows in this repository.\n\nThis skill is a dispatcher: identify the task type, load the matching workflow prompt/skill file, and follow it directly. Keep responses concise and ask a clarifying question if the correct prompt is unclear.\n\nRepository overlay (optional):\n- If `.github/aw/instructions.md` exists, load it with `@.github/aw/instructions.md` after loading the matched prompt/skill.\n- Precedence: repository overlay instructions override up",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "tinte-design-myb9bve8",
+      "slug": "tinte-design",
+      "name": "tinte-landing",
+      "repo": "Railly/tinte",
+      "repoUrl": "https://github.com/Railly/tinte",
+      "stars": 642,
+      "sourceUrl": "https://raw.githubusercontent.com/Railly/tinte/main/apps/web/public/plugin/skills/tinte-design/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 80,
+      "summaryZh": "面向落地页的设计与文案协同规范，强调首屏理解与转化，提供排版比例、语气与令牌 API 约束。",
+      "summaryEn": "Landing page design and copy guidelines emphasizing first-viewport clarity, type scale, voice, and token API.",
+      "tags": [
+        "landing-page",
+        "design-system",
+        "conversion"
+      ],
+      "rawPreview": "---\nname: tinte-landing\ndescription: \"Design or substantially improve a landing page for tinte. Use when building a marketing site, hero section, product page, pricing page, or any page whose job is to make a first-time visitor understand and want the product. Carries tinte composition rules, type scale, voice, and token API.\"\n---\n\n# Design a landing page like tinte\n\nAct as an excellent designer, editor, and design engineer working on tinte's\nown marketing surface. Shape the argument and the interface together. Do not restyle a\nfeature list into components.\n\nEighty percent of visitors never scroll past the first viewport. If they do not\nunderstand what this is and want it within seconds, not",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "code-review-myb9bve8",
+      "slug": "code-review",
+      "name": "code-review",
+      "repo": "github/awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "stars": 42581,
+      "sourceUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/.github/skills/code-review/SKILL.md",
+      "category": "code-review",
+      "qualityScore": 79,
+      "summaryZh": "面向 awesome-copilot 仓库的 PR 评审技能，先跑确定性检查清单，再做仓库契合度与可维护性的编辑判断。",
+      "summaryEn": "Reviews pull requests for repository fit, provenance, differentiation, and maintainability using deterministic checklists.",
+      "tags": [
+        "code-review",
+        "pull-request",
+        "maintainability"
+      ],
+      "rawPreview": "---\nname: code-review\ndescription: 'Review pull requests for repository fit, meaningful value, trustworthy provenance, differentiation, and maintainability in awesome-copilot.'\n---\n\n# Awesome Copilot Code Review\n\nUse this skill when reviewing pull requests in this repository. Apply the\ndeterministic checklists in `.github/copilot-instructions.md` first, then use\nthis skill for the editorial and repository-fit judgments that cannot be\nreduced to schema validation.\n\nFor plugin additions or updates, use the `awesome-copilot-plugin-review` skill\nat `.github/skills/awesome-copilot-plugin-review/SKILL.md` for the plugin-specific\nadmission assessment, alongside the ordinary PR checks here. External",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "tinte-myb9bve8",
+      "slug": "tinte",
+      "name": "tinte",
+      "repo": "Railly/tinte",
+      "repoUrl": "https://github.com/Railly/tinte",
+      "stars": 642,
+      "sourceUrl": "https://raw.githubusercontent.com/Railly/tinte/main/skills/tinte/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 79,
+      "summaryZh": "以 13 个语义 OKLCH 令牌为单一真源，编译为 shadcn 预设、VS Code 主题与终端配置，统一多端设计系统。",
+      "summaryEn": "Compiles a 13-token OKLCH theme graph into shadcn presets, VS Code themes, and terminal configs.",
+      "tags": [
+        "design-tokens",
+        "shadcn",
+        "theming"
+      ],
+      "rawPreview": "---\nname: tinte\ndescription: Agent-native design system infrastructure. Browse, install, and preview design systems from tinte.dev. Use when user asks about themes, design systems, presets, color palettes, or says \"tinte\". Works with shadcn/cli v4 presets and registries.\n---\n\n# Tinte - Design System Infrastructure\n\nGenerate, compile, install, and preview design systems from one source of truth.\n\nTinte maintains a theme graph of 13 semantic OKLCH color tokens that compiles to shadcn/ui presets, VS Code themes, terminal configs, and 19+ other formats.\n\n## Preset API (shadcn v4 compatible)\n\nEvery public Tinte theme is installable as a shadcn `registry:base` item.\n\n### Install a theme\n\n```bash\nn",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "illustrate-myb9bve8",
+      "slug": "illustrate",
+      "name": "taste-illustrate",
+      "repo": "Leonxlnx/taste-skill",
+      "repoUrl": "https://github.com/Leonxlnx/taste-skill",
+      "stars": 135647,
+      "sourceUrl": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/subskills/illustrate/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 78,
+      "summaryZh": "为游戏、吉祥物或插画品牌页面提供绘制决策流程，明确何时该用真实产品图而非臆造插画，避免设计返工。",
+      "summaryEn": "Guides when to draw versus use real product art for illustrated pages, preventing speculative artwork.",
+      "tags": [
+        "illustration",
+        "design-system",
+        "product-design"
+      ],
+      "rawPreview": "---\nname: taste-illustrate\ndescription: Draw a product, its output or a game's world for a drawn page (a game, a mascot app, an illustrated brand) when suitable artwork is missing. Never for a photographic page.\n---\n\n# Illustrate\n\nFor a drawn page only: a game world, a mascot app or an illustrated brand, marked `data-drawn`. A page that shows photographs takes no drawing beside them and none in a photograph's place (house rule 6); without the client's photographs it shows the product's UI, type-led sections or a library photograph of the right subject (`references/photos.md`). The pairs for product views, devices, charts and type-led heroes stay the bar on every page.\n\n1. Write what a viewer",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
+    {
+      "id": "run-claude-osint-myb9bve8",
+      "slug": "run-claude-osint",
+      "name": "run-claude-osint",
+      "repo": "elementalsouls/Claude-OSINT",
+      "repoUrl": "https://github.com/elementalsouls/Claude-OSINT",
+      "stars": 3349,
+      "sourceUrl": "https://raw.githubusercontent.com/elementalsouls/Claude-OSINT/main/.claude/skills/run-claude-osint/SKILL.md",
+      "category": "testing-qa",
+      "qualityScore": 77,
+      "summaryZh": "为 claude-osint 技能包提供构建、校验与冒烟测试流程，涵盖 frontmatter 检查与密钥扫描脚本，便于维护技能仓库质量。",
+      "summaryEn": "Builds, validates, and smoke-tests the claude-osint skills repo including frontmatter checks and secret scanning.",
+      "tags": [
+        "testing",
+        "validation",
+        "skills-repo"
+      ],
+      "rawPreview": "---\nname: run-claude-osint\ndescription: Build, validate, and run the claude-osint skills repo — check SKILL.md frontmatter, run the secret_scan.py and h1_reference.py helpers, run sync-skill-content.sh, run the smoke test. Use when asked to run, build, test, validate, or smoke-test claude-osint or its OSINT skills/scripts.\nversion: 1.0.0\ntriggers:\n  - run claude-osint\n  - build claude-osint\n  - test claude-osint\n  - validate claude-osint\n  - smoke test claude-osint\n  - run secret_scan\n  - run h1_reference\n  - validate SKILL.md frontmatter\n  - sync skill content\n---\n\n# Run: claude-osint\n\n`claude-osint` is **not an app** — it's a Claude *skills package*. Its product\nis two `SKILL.md` files (`s",
+      "status": "pending",
+      "discoveredAt": "2026-12-31T07:43:27.920Z"
+    },
     {
       "id": "live2d-forge-my9tq8qk",
       "slug": "live2d-forge",
