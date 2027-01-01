@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:18:04.970Z",
+  "updatedAt": "2027-01-01T01:31:31.687Z",
   "candidates": [
     {
       "id": "awesome-copilot-plugin-review-myb9bve8",
@@ -41,9 +41,10 @@
         "shadcn"
       ],
       "rawPreview": "# 21st.dev — UI component registry skill\n\n21st.dev is a community registry of 12,000+ production-ready React components,\ntemplates, shadcn themes and SVG logos. Code is copied into the repo (not a\ndependency) — search first, install what fits, hand-write UI only when nothing\nmatches.\n\n## Docs (official, fetched 2026-09-30 from https://21st.dev/api/skills/)\n\n- `21st-cli-use.md` — search/get/add components via the `21st` CLI; auth, metering, logos\n- `21st-ai.md` — generate/iterate sketch loop with hosted 21st AI\n- `21st-registry.md` — publishing components/themes/templates\n- `21st-design-sync.md` — publish a project's design tokens as a theme\n\nRead the relevant doc before acting.\n\n## CLI\n\n`npx",
-      "status": "rejected",
+      "status": "approved",
       "discoveredAt": "2026-12-31T07:43:27.920Z",
-      "reviewedAt": "2027-01-01T01:18:04.970Z"
+      "reviewedAt": "2027-01-01T01:31:31.687Z",
+      "publishedSlug": "21st-dev"
     },
     {
       "id": "agentic-workflows-myb9bve8",
@@ -129,9 +130,10 @@
         "theming"
       ],
       "rawPreview": "---\nname: tinte\ndescription: Agent-native design system infrastructure. Browse, install, and preview design systems from tinte.dev. Use when user asks about themes, design systems, presets, color palettes, or says \"tinte\". Works with shadcn/cli v4 presets and registries.\n---\n\n# Tinte - Design System Infrastructure\n\nGenerate, compile, install, and preview design systems from one source of truth.\n\nTinte maintains a theme graph of 13 semantic OKLCH color tokens that compiles to shadcn/ui presets, VS Code themes, terminal configs, and 19+ other formats.\n\n## Preset API (shadcn v4 compatible)\n\nEvery public Tinte theme is installable as a shadcn `registry:base` item.\n\n### Install a theme\n\n```bash\nn",
-      "status": "rejected",
+      "status": "approved",
       "discoveredAt": "2026-12-31T07:43:27.920Z",
-      "reviewedAt": "2027-01-01T01:18:04.970Z"
+      "reviewedAt": "2027-01-01T01:31:31.687Z",
+      "publishedSlug": "tinte"
     },
     {
       "id": "illustrate-myb9bve8",
@@ -381,9 +383,10 @@
         "dns"
       ],
       "rawPreview": "---\nname: email-domain-security\ndescription: \"Rigorous, defensible email-spoofability verdict and SPF supply-chain risk analysis computed from published DNS alone. Deepens the record-level SPF/DMARC/DKIM/BIMI/MTA-STS/DNSSEC fetch recipes in the offensive-osint arsenal (§16.14) with the reasoning that section doesn't do: a priority-ordered composite verdict for whether an attacker can actually land header-From-spoofed mail in an inbox, and by which vector (exact-domain vs subdomain) — grounded in the single most-misunderstood distinction in email security: the envelope MAIL FROM that SPF authenticates vs the visible header From: that only DMARC governs. Explains precisely why SPF -all/~all al",
-      "status": "rejected",
+      "status": "approved",
       "discoveredAt": "2026-12-29T07:54:28.196Z",
-      "reviewedAt": "2027-01-01T01:18:04.970Z"
+      "reviewedAt": "2027-01-01T01:31:31.687Z",
+      "publishedSlug": "email-domain-security"
     },
     {
       "id": "identity-provider-recon-my8eubj8",
@@ -473,9 +476,10 @@
         "feature-flags"
       ],
       "rawPreview": "---\nname: ab-test-design\ndescription: Design an A/B test that can answer its question — hypothesis, one primary metric, guardrails, randomization unit, minimum detectable effect, sample size and duration with a bundled calculator — decide whether a test is worth running at all, and implement the variant behind the project's feature-flag tool (GrowthBook, LaunchDarkly, Statsig, PostHog, Optimizely, Unleash or in-house flags). Use when asked to A/B test, experiment, split test, or validate a change with data before rolling it out.\n---\n\n# A/B Test Design\n\nAn A/B test is a measuring instrument. Designed badly, it gives a confident answer to the wrong question, or no answer after six weeks of tra",
-      "status": "rejected",
+      "status": "approved",
       "discoveredAt": "2026-12-29T07:54:28.196Z",
-      "reviewedAt": "2027-01-01T01:18:04.970Z"
+      "reviewedAt": "2027-01-01T01:31:31.687Z",
+      "publishedSlug": "ab-test-design"
     },
     {
       "id": "experiment-readout-my8eubj8",
@@ -544,9 +548,10 @@
         "presentation"
       ],
       "rawPreview": "---\nname: superdesign\ndescription: \"Design or redesign frontend UI, presentations, and graphics on the Superdesign canvas with a choice of leading AI models. Use whenever the user wants to design a page, feature, flow, slide deck, or brand-new product; improve or reproduce existing UI; compare design results across top models; explore visual variants; set or extract a design system; build reusable components or multi-page flows; create presentations; or create posters and marketing graphics, even if they never say the word 'design tool'. Also supports generating supporting image or video assets when a design needs them.\"\n---\n\nSuperdesign helps you find design inspiration and generate or iter",
-      "status": "rejected",
+      "status": "approved",
       "discoveredAt": "2026-12-29T07:54:28.196Z",
-      "reviewedAt": "2027-01-01T01:18:04.970Z"
+      "reviewedAt": "2027-01-01T01:31:31.687Z",
+      "publishedSlug": "superdesign"
     },
     {
       "id": "cloud-saas-exposure-my6z2ytx",
