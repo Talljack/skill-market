@@ -1,6 +1,182 @@
 {
-  "updatedAt": "2027-01-01T01:31:31.687Z",
+  "updatedAt": "2027-01-01T07:53:12.066Z",
   "candidates": [
+    {
+      "id": "agentscad-fdm-dfam-mycp48si",
+      "slug": "agentscad-fdm-dfam",
+      "name": "agentscad-fdm-dfam",
+      "repo": "BaratiLab/mechanical-engineering-skills",
+      "repoUrl": "https://github.com/BaratiLab/mechanical-engineering-skills",
+      "stars": 584,
+      "sourceUrl": "https://raw.githubusercontent.com/BaratiLab/mechanical-engineering-skills/main/skills/agentscad-fdm-dfam/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 82,
+      "summaryZh": "面向 FDM 3D 打印的 CAD 可制造性自动化流程，含悬垂检测、重定向与几何修改，适合工程设计与打印前验证。",
+      "summaryEn": "Automates FDM design-for-manufacturing on STEP parts with overhang detection, reorientation, and geometric modification.",
+      "tags": [
+        "cad",
+        "3d-printing",
+        "dfam",
+        "automation"
+      ],
+      "rawPreview": "---\nname: agentscad-fdm-dfam\ndescription: Automates design-for-additive-manufacturing on an existing STEP part for FDM printing with the AgentsCAD method — B-Rep → LLM-readable face/adjacency JSON, rule-based 45° overhang detection, tool-grounded reorientation, programmatic teardrops/chamfers/fillets, and kernel + visual verification with a modified STEP and report. Use when the user has a CAD part to 3D print and asks about overhangs, supports, print orientation, teardrop holes, or making a part printable.\n---\n\n# AgentsCAD: DFAM for FDM parts\n\nPaper: E. George, C. Keefe, P. Pak, A. Barati Farimani, *AgentsCAD: Automated Design for Manufacturing of FDM Parts via Multi-Agent LLM Reasoning and",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "100x-mycp48si",
+      "slug": "100x",
+      "name": "100x",
+      "repo": "aicodedecode/awesome-muse-skills",
+      "repoUrl": "https://github.com/aicodedecode/awesome-muse-skills",
+      "stars": 1299,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodedecode/awesome-muse-skills/main/skills-imported/100x/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 80,
+      "summaryZh": "从需求到可交付原型的端到端代理工作流，含评审、截图验证与报告，适合需要高质量原型产出的开发场景。",
+      "summaryEn": "End-to-end agent workflow from brief to reviewed, screenshot-verified prototype with report, for high-quality prototype delivery.",
+      "tags": [
+        "prototyping",
+        "agent-workflow",
+        "verification",
+        "report"
+      ],
+      "rawPreview": "---\nname: 100x\ndescription: \"Use when the owner types 100x, with or without a brief, or asks for a prototype worth keeping. Runs one thread from brief to a finished, reviewed, screenshot-proven prototype with a report. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd, 100x-bakeoff. Spends effort on visuals, features an",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "am-alloy-screening-mycp48si",
+      "slug": "am-alloy-screening",
+      "name": "am-alloy-screening",
+      "repo": "BaratiLab/mechanical-engineering-skills",
+      "repoUrl": "https://github.com/BaratiLab/mechanical-engineering-skills",
+      "stars": 584,
+      "sourceUrl": "https://raw.githubusercontent.com/BaratiLab/mechanical-engineering-skills/main/skills/am-alloy-screening/SKILL.md",
+      "category": "data",
+      "qualityScore": 79,
+      "summaryZh": "金属合金激光粉末床熔融可打印性筛选流程，结合热物性与 Rosenthal 熔池模型，输出工艺窗口排序与单位校验结果。",
+      "summaryEn": "Screens metal alloys for laser powder bed fusion printability using thermophysical properties and Rosenthal melt-pool models.",
+      "tags": [
+        "additive-manufacturing",
+        "alloy",
+        "simulation",
+        "screening"
+      ],
+      "rawPreview": "---\nname: am-alloy-screening\ndescription: Screen metal alloys — known grades or new compositions — for laser powder bed fusion printability. Parse a composition, get thermophysical properties (Thermo-Calc/TC-Python CALPHAD when available, built-in alloy data or flagged estimates otherwise), compute Rosenthal melt pools and lack-of-fusion process maps over power and speed, and rank candidates by process window with explicit, unit-checked outputs. Based on the Barati Farimani Lab's agentic AM alloy evaluation. Use for \"which alloy can I print for X\", new-composition feasibility, LoF process maps, or checking material property files.\n---\n\n# AM alloy screening\n\nPak et al. (*Additive Manufacturin",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "create-canvas-extension-mycp48si",
+      "slug": "create-canvas-extension",
+      "name": "create-canvas-extension",
+      "repo": "github/awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "stars": 42601,
+      "sourceUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/.github/skills/create-canvas-extension/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 78,
+      "summaryZh": "为 awesome-copilot 仓库提供画布扩展脚手架与注册流程，明确 extensions/ 与 plugins/ 目录职责，减少重复配置与元数据迁移错误。",
+      "summaryEn": "Scaffolds and registers canvas extensions in awesome-copilot, clarifying extensions/ vs plugins/ layout and metadata migration.",
+      "tags": [
+        "scaffolding",
+        "copilot",
+        "extension",
+        "workflow"
+      ],
+      "rawPreview": "---\nname: create-canvas-extension\ndescription: 'Create or register a canvas extension in the awesome-copilot repository. Use when asked to scaffold a new canvas extension, create its plugin.json, add a reusable extension to one or more plugins, or migrate extension metadata. Extensions are reusable source under extensions/; shippable plugin manifests belong under plugins/.'\nargument-hint: '[optional extension name or description]'\n---\n\n# Create a canvas extension\n\nUse this skill only for the `github/awesome-copilot` repository. Canvas extensions are reusable source components. They do not have a `plugin.json` under `extensions/`.\n\n## Required decisions\n\nBefore creating files, ask for each mi",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "bento-mycp48si",
+      "slug": "bento",
+      "name": "bento",
+      "repo": "bergside/awesome-design-skills",
+      "repoUrl": "https://github.com/bergside/awesome-design-skills",
+      "stars": 4250,
+      "sourceUrl": "https://raw.githubusercontent.com/bergside/awesome-design-skills/main/skills/bento/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 76,
+      "summaryZh": "模块化 Bento 网格布局设计规范，强调卡片分块、清晰层级与柔和间距，帮助开发者构建易扫描的现代界面。",
+      "summaryEn": "Modular bento grid design system with card blocks, clear hierarchy, and soft spacing for scannable modern interfaces.",
+      "tags": [
+        "design-system",
+        "bento",
+        "grid",
+        "layout"
+      ],
+      "rawPreview": "---\nname: bento\ndescription: Modular grid layout with card-like blocks, clear hierarchy, soft spacing, and subtle visual contrast for organized, scannable interfaces.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Bento Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Bento.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\nThe bento box style is an innovative design approach that uses a grid layout to present content in visually appealing blocks of varying sizes.\n\n## Style Foundations\n- Visual style: modern, clean\n- Typography scale: 12/14/16/20/2",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "ray-mycp48si",
+      "slug": "ray",
+      "name": "ray",
+      "repo": "Railly/tinte",
+      "repoUrl": "https://github.com/Railly/tinte",
+      "stars": 642,
+      "sourceUrl": "https://raw.githubusercontent.com/Railly/tinte/main/skills/ray/SKILL.md",
+      "category": "writing-content",
+      "qualityScore": 75,
+      "summaryZh": "通过 ray.tinte.dev API 生成代码截图，参数与主题配置清晰，适合文档、博客与社交分享中的代码展示需求。",
+      "summaryEn": "Generates code screenshots via the ray.tinte.dev API with clear parameters and themes for docs, blogs, and sharing.",
+      "tags": [
+        "code-screenshot",
+        "api",
+        "documentation",
+        "image"
+      ],
+      "rawPreview": "---\nname: ray\ndescription: Generate code screenshots via ray.tinte.dev API. Use when user asks for code screenshots, code images, code snippets as images, or says \"ray\". Calls POST https://ray.tinte.dev/api/v1/screenshot and saves the PNG result.\n---\n\n# Ray - Code Screenshots\n\nGenerate code screenshots by calling the ray.tinte.dev API.\n\n## API\n\n```\nPOST https://ray.tinte.dev/api/v1/screenshot\nContent-Type: application/json\n```\n\n## Parameters\n\n| Param | Type | Default | Notes |\n|-------|------|---------|-------|\n| `code` | string | *required* | 1-10,000 chars |\n| `language` | string | `\"typescript\"` | typescript, javascript, python, rust, go, java, cpp, c, html, css, json, bash, sql, markdown",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "ant-mycp48si",
+      "slug": "ant",
+      "name": "ant",
+      "repo": "bergside/awesome-design-skills",
+      "repoUrl": "https://github.com/bergside/awesome-design-skills",
+      "stars": 4250,
+      "sourceUrl": "https://raw.githubusercontent.com/bergside/awesome-design-skills/main/skills/ant/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 74,
+      "summaryZh": "企业级数据密集型设计系统规范，强调清晰、一致与效率，提供完整排版与色彩令牌，适合后台管理类 Web 应用。",
+      "summaryEn": "Enterprise-focused design system for data-dense web apps, emphasizing clarity, consistency, and efficiency with full tokens.",
+      "tags": [
+        "design-system",
+        "enterprise",
+        "data-dense",
+        "tokens"
+      ],
+      "rawPreview": "---\nname: ant\ndescription: Structured, enterprise-focused design system emphasizing clarity, consistency, and efficiency for data-dense web applications.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Ant Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Ant.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\nAnt Design follows a structured, enterprise-focused design system that emphasizes clarity, consistency, and efficiency in complex web applications.\n\n## Style Foundations\n- Visual style: data-dense, enterprise\n- Typography scale: 12/14/16/20/24/3",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
+    {
+      "id": "agentic-mycp48si",
+      "slug": "agentic",
+      "name": "agentic",
+      "repo": "bergside/awesome-design-skills",
+      "repoUrl": "https://github.com/bergside/awesome-design-skills",
+      "stars": 4250,
+      "sourceUrl": "https://raw.githubusercontent.com/bergside/awesome-design-skills/main/skills/agentic/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 72,
+      "summaryZh": "面向 AI 优先对话式界面的设计系统指南，提供字体、色彩与间距令牌，帮助开发者快速落地极简代理交互界面。",
+      "summaryEn": "Design-system guidance for AI-first conversational interfaces with typography, color, and spacing tokens for minimal agentic UIs.",
+      "tags": [
+        "design-system",
+        "agentic-ui",
+        "tokens",
+        "conversational"
+      ],
+      "rawPreview": "---\nname: agentic\ndescription: Conversational AI-first interface with minimal controls, clear outcomes, and delegated task flows for agentic workflows.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Agentic Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Agentic.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\nThe agentic design style emphasizes conversational interactions, clear outcomes, and minimal controls, allowing users to delegate tasks to AI instead of manually managing complex workflows.\n\n## Style Foundations\n- Visual style: modern, bol",
+      "status": "pending",
+      "discoveredAt": "2027-01-01T07:53:12.066Z"
+    },
     {
       "id": "awesome-copilot-plugin-review-myb9bve8",
       "slug": "awesome-copilot-plugin-review",
