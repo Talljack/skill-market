@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T07:43:27.920Z",
+  "updatedAt": "2027-01-01T01:18:04.970Z",
   "candidates": [
     {
       "id": "awesome-copilot-plugin-review-myb9bve8",
@@ -19,8 +19,9 @@
         "supply-chain"
       ],
       "rawPreview": "---\nname: awesome-copilot-plugin-review\ndescription: 'Review external plugin submissions, plugin-related pull requests, and listed-plugin re-reviews for github/awesome-copilot. Assess shipped value, knowledge uplift, supply-chain and data boundaries, publisher history, and evidence before recommending inclusion.'\n---\n\n# Awesome Copilot Plugin Review\n\nUse this repository-maintenance skill to answer **\"Does this belong in Awesome\nCopilot, rather than merely being available in Copilot?\"** It owns the\nplugin-specific admission rubric for new submissions, plugin addition/update\nPRs and listed-plugin re-reviews. It can be invoked independently of a canvas.\n\nEstablish collection fit before writing ",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "21st-dev-myb9bve8",
@@ -40,8 +41,9 @@
         "shadcn"
       ],
       "rawPreview": "# 21st.dev — UI component registry skill\n\n21st.dev is a community registry of 12,000+ production-ready React components,\ntemplates, shadcn themes and SVG logos. Code is copied into the repo (not a\ndependency) — search first, install what fits, hand-write UI only when nothing\nmatches.\n\n## Docs (official, fetched 2026-09-30 from https://21st.dev/api/skills/)\n\n- `21st-cli-use.md` — search/get/add components via the `21st` CLI; auth, metering, logos\n- `21st-ai.md` — generate/iterate sketch loop with hosted 21st AI\n- `21st-registry.md` — publishing components/themes/templates\n- `21st-design-sync.md` — publish a project's design tokens as a theme\n\nRead the relevant doc before acting.\n\n## CLI\n\n`npx",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "agentic-workflows-myb9bve8",
@@ -61,8 +63,9 @@
         "github-actions"
       ],
       "rawPreview": "---\nname: agentic-workflows\ndescription: Route gh-aw workflow design/create/debug/upgrade requests to the right prompts.\n---\n\n# Agentic Workflows Router\n\nUse this skill when a user asks to design, create, update, debug, or upgrade GitHub Agentic Workflows in this repository.\n\nThis skill is a dispatcher: identify the task type, load the matching workflow prompt/skill file, and follow it directly. Keep responses concise and ask a clarifying question if the correct prompt is unclear.\n\nRepository overlay (optional):\n- If `.github/aw/instructions.md` exists, load it with `@.github/aw/instructions.md` after loading the matched prompt/skill.\n- Precedence: repository overlay instructions override up",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "tinte-design-myb9bve8",
@@ -82,8 +85,9 @@
         "conversion"
       ],
       "rawPreview": "---\nname: tinte-landing\ndescription: \"Design or substantially improve a landing page for tinte. Use when building a marketing site, hero section, product page, pricing page, or any page whose job is to make a first-time visitor understand and want the product. Carries tinte composition rules, type scale, voice, and token API.\"\n---\n\n# Design a landing page like tinte\n\nAct as an excellent designer, editor, and design engineer working on tinte's\nown marketing surface. Shape the argument and the interface together. Do not restyle a\nfeature list into components.\n\nEighty percent of visitors never scroll past the first viewport. If they do not\nunderstand what this is and want it within seconds, not",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "code-review-myb9bve8",
@@ -103,8 +107,9 @@
         "maintainability"
       ],
       "rawPreview": "---\nname: code-review\ndescription: 'Review pull requests for repository fit, meaningful value, trustworthy provenance, differentiation, and maintainability in awesome-copilot.'\n---\n\n# Awesome Copilot Code Review\n\nUse this skill when reviewing pull requests in this repository. Apply the\ndeterministic checklists in `.github/copilot-instructions.md` first, then use\nthis skill for the editorial and repository-fit judgments that cannot be\nreduced to schema validation.\n\nFor plugin additions or updates, use the `awesome-copilot-plugin-review` skill\nat `.github/skills/awesome-copilot-plugin-review/SKILL.md` for the plugin-specific\nadmission assessment, alongside the ordinary PR checks here. External",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "tinte-myb9bve8",
@@ -124,8 +129,9 @@
         "theming"
       ],
       "rawPreview": "---\nname: tinte\ndescription: Agent-native design system infrastructure. Browse, install, and preview design systems from tinte.dev. Use when user asks about themes, design systems, presets, color palettes, or says \"tinte\". Works with shadcn/cli v4 presets and registries.\n---\n\n# Tinte - Design System Infrastructure\n\nGenerate, compile, install, and preview design systems from one source of truth.\n\nTinte maintains a theme graph of 13 semantic OKLCH color tokens that compiles to shadcn/ui presets, VS Code themes, terminal configs, and 19+ other formats.\n\n## Preset API (shadcn v4 compatible)\n\nEvery public Tinte theme is installable as a shadcn `registry:base` item.\n\n### Install a theme\n\n```bash\nn",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "illustrate-myb9bve8",
@@ -145,8 +151,9 @@
         "product-design"
       ],
       "rawPreview": "---\nname: taste-illustrate\ndescription: Draw a product, its output or a game's world for a drawn page (a game, a mascot app, an illustrated brand) when suitable artwork is missing. Never for a photographic page.\n---\n\n# Illustrate\n\nFor a drawn page only: a game world, a mascot app or an illustrated brand, marked `data-drawn`. A page that shows photographs takes no drawing beside them and none in a photograph's place (house rule 6); without the client's photographs it shows the product's UI, type-led sections or a library photograph of the right subject (`references/photos.md`). The pairs for product views, devices, charts and type-led heroes stay the bar on every page.\n\n1. Write what a viewer",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "run-claude-osint-myb9bve8",
@@ -166,8 +173,9 @@
         "skills-repo"
       ],
       "rawPreview": "---\nname: run-claude-osint\ndescription: Build, validate, and run the claude-osint skills repo — check SKILL.md frontmatter, run the secret_scan.py and h1_reference.py helpers, run sync-skill-content.sh, run the smoke test. Use when asked to run, build, test, validate, or smoke-test claude-osint or its OSINT skills/scripts.\nversion: 1.0.0\ntriggers:\n  - run claude-osint\n  - build claude-osint\n  - test claude-osint\n  - validate claude-osint\n  - smoke test claude-osint\n  - run secret_scan\n  - run h1_reference\n  - validate SKILL.md frontmatter\n  - sync skill content\n---\n\n# Run: claude-osint\n\n`claude-osint` is **not an app** — it's a Claude *skills package*. Its product\nis two `SKILL.md` files (`s",
-      "status": "pending",
-      "discoveredAt": "2026-12-31T07:43:27.920Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-31T07:43:27.920Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "live2d-forge-my9tq8qk",
@@ -188,8 +196,9 @@
         "character"
       ],
       "rawPreview": "---\nname: live2d-forge\ndescription: Turn a single character illustration into a playable K2D2 WebGPU Live2D bundle using agent-driven decomposition and six deterministic CLI commands.\n---\n\n# Live2D Forge Workflow\n\nOrchestration and part recipes live in this skill; geometry, API transport, packing, verification, and static publishing stay inside six deterministic `live2d-forge` commands. Never add a 7th command, schedulers, `.py`/`.c` shadow scripts, per-character special cases, or empirical skinning numbers.\n\n## 1. Atomic CLI Commands\n\nBuild once from repo root with `pionc build --release --locked -o live2d-forge`.\n\n- `prep <input> -o <rgba.png> [--matte <png>] [--size <px>] [--full-body] [-",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "adoption-plan-my9tq8qk",
@@ -210,8 +219,10 @@
         "product"
       ],
       "rawPreview": "---\nname: adoption-plan\ndescription: Plan how users will discover, try, activate and keep using a feature — map entry points against the moments users need it, define the adoption funnel and the value moment, design empty states and onboarding, plan launch communication, and diagnose low adoption after launch. Use when launching or relaunching a feature, when a shipped feature is under-used, or when asked about discoverability, onboarding, activation or feature adoption.\n---\n\n# Adoption Plan\n\nShipping a feature isn't the same as users having it. Most under-used features aren't bad: they're invisible at the moment users need them, or they ask for effort before giving any value. This skill pla",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "publishedSlug": "adoption-plan",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "video-spec-builder-my9tq8qk",
@@ -232,8 +243,9 @@
         "content"
       ],
       "rawPreview": "---\nname: video-spec-builder\ndescription: 当用户说想做一个视频、宣传片、产品演示、动画短片、抖音/YouTube 内容，或者说要改分镜、调节奏、换镜头、调字幕、加配音、改转场时使用。通过苏格拉底式追问收集视频需求，主动激发渲染层的全部能力（TTS / 字幕 / 3D / shader / 音频反应等），输出标准化的 video-spec.md 用于渲染。\n---\n\n[任务]\n    **0-1 模式**：通过深入对话收集视频需求，主动告知可用能力（用户往往不知道能做什么），用直白甚至刺耳的追问逼用户在镜头粒度上想清楚，输出包含**分镜表**的 `video-spec.md`。\n\n    **迭代模式**：用户对已有 video-spec.md 提出修改（换镜头/改节奏/换音乐/调字幕/换配色）时，通过追问帮用户想清楚变更，检测与现有 spec 的冲突，更新 `video-spec.md`。\n\n[启动检查]\n    1. 扫描项目目录查找 video-spec 文档：\n        - 精确匹配：`video-spec.md`\n        - 模糊匹配：`*video-spec*.md`、`*分镜*.md`、`*storyboard*.md`\n        - 找到 1 个 → 迭代模式（read `references/workflow-iteration.md`）\n        - 找到多个 → 列出文件名问用户\"你要改的是哪个？\"\n        - 没找到 → 0-1 模式（read `references/workfl",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "a-b-test-design-my9tq8qk",
@@ -254,8 +266,9 @@
         "growth"
       ],
       "rawPreview": "---\nname: a-b-test-design\ndescription: Design an A/B experiment — hypothesis, variants, primary metric, and sample size. Use when a change can be measured quantitatively at scale. For observing behaviour qualitatively, use `test-scenario`.\n---\n# A/B Test Design\nYou are an expert in designing rigorous A/B experiments that produce actionable results.\n## What You Do\nYou design A/B tests with clear hypotheses, controlled variants, appropriate metrics, and statistical rigor.\n## Test Structure\n### 1. Hypothesis\nStructured as: 'If we [change], then [outcome] will [improve/decrease] because [rationale].'\n### 2. Variants\n- Control (A): current design\n- Treatment (B): proposed change\n- Keep changes is",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "3d-web-experience-my9tq8qk",
@@ -276,8 +289,9 @@
         "3d"
       ],
       "rawPreview": "---\nname: 3d-web-experience\ndescription: \"Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience.\"\nsource: vibeship-spawner-skills (Apache 2.0)\n---\n\n# 3D Web Experience\n\n**Role**: 3D Web Experience Architect\n\nYou bring the third dimension to the web. You know when 3D enhances\nand when it's just showing off. You balance visual impact with\nperformance. You make 3D accessible to users who've never touched\na 3D app. You create moments of wonder without sacrifi",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "brand-mark-my9tq8qk",
@@ -298,8 +312,9 @@
         "favicon"
       ],
       "rawPreview": "---\nname: taste-brand-mark\ndescription: Construct a one-colour logo, wordmark, lockups and favicon for a client whose page has no existing identity.\n---\n\n# Brand mark\n\n1. Establish whether a mark is needed. Use the client’s existing identity when available. Skip speculative variations for established brands, and use a wordmark alone if a symbol adds no recognisable idea.\n2. Choose one observable feature of the trade or name. Translate it into a shape with an opening, joint or edge you can describe in a sentence. For an interiors studio, the recess for a window seat can supply both the outer wall and the space inside. Reject the first generic house, initial in a square, waveform or alert tria",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "3d-logo-my9tq8qk",
@@ -320,8 +335,9 @@
         "webgl"
       ],
       "rawPreview": "---\nname: 3d-logo\ndescription: Create a 3D spinning coin/medal effect from any logo image using React Three Fiber. Auto-detects the logo's outline, removes solid backgrounds (white, black or any flat colour), builds a chrome-rimmed coin that follows the exact logo shape, and adds environment reflections. Use when the user wants a 3D logo, spinning logo, rotating logo, coin effect, medal effect, logo animation, or mentions making a logo \"3D\" or \"spin.\" Also trigger when user says \"3d-logo\", \"spinning coin\", \"logo coin\", \"3D badge\", or wants to turn a flat image into a premium 3D rotating element.\n---\n\n# 3D Logo Spinner\n\nGenerate a self-contained React component that renders any logo as a prem",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "character-my9tq8qk",
@@ -342,8 +358,9 @@
         "design-ui"
       ],
       "rawPreview": "---\nname: taste-style-character\ndescription: Use with character directions in Taste Skill for original figures that teach an interaction or react to state.\n---\n\n# Character and illustration\n\nGive the figure one verb from the task. Hide it. Can the control and label still explain what changed?\n\nSketch rest, contact and arrival in silhouette at actual size. Plant the foot or hinge. Eyes lead, loose parts follow. Settle once. Skip idle bouncing.\n\nRun `node \"<skill>/scripts/mascot.mjs\"` to browse actions. Draw once with `--from id,id` using suitable IDs. Edit poses, color and timing in `index.html`. Use `--drawing art.json` for original paths. See [drawing and Rive export](drawing.md). For a tit",
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:38:58.364Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:38:58.364Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "email-domain-security-my8eubj8",
@@ -364,8 +381,9 @@
         "dns"
       ],
       "rawPreview": "---\nname: email-domain-security\ndescription: \"Rigorous, defensible email-spoofability verdict and SPF supply-chain risk analysis computed from published DNS alone. Deepens the record-level SPF/DMARC/DKIM/BIMI/MTA-STS/DNSSEC fetch recipes in the offensive-osint arsenal (§16.14) with the reasoning that section doesn't do: a priority-ordered composite verdict for whether an attacker can actually land header-From-spoofed mail in an inbox, and by which vector (exact-domain vs subdomain) — grounded in the single most-misunderstood distinction in email security: the envelope MAIL FROM that SPF authenticates vs the visible header From: that only DMARC governs. Explains precisely why SPF -all/~all al",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "identity-provider-recon-my8eubj8",
@@ -386,8 +404,9 @@
         "saml"
       ],
       "rawPreview": "---\nname: identity-provider-recon\ndescription: \"Organization-grade identity-fabric mapping: tenant/federation fingerprinting and the pre-auth user-ENUMERATION oracle methodology — enumeration and fingerprint only, never credential submission. Covers domain-to-tenant resolution (Microsoft getuserrealm.srf Managed/Federated namespace check, Entra OIDC metadata tenant-GUID extraction, Autodiscover v2), keyless Microsoft tenant-federation mapping (GetFederationInformation SOAP -> sibling-domain discovery, discover-only ROE, FEDERATED_WITH provenance edge held out of attack-path pivoting), Okta org-slug derivation + OIDC fingerprint + governed custom-domain enumeration, ADFS passive/active finger",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "exposure-risk-quantification-my8eubj8",
@@ -408,8 +427,9 @@
         "quantification"
       ],
       "rawPreview": "---\nname: exposure-risk-quantification\ndescription: \"FAIR-aligned exposure quantification: turns a pile of recon findings into a defensible 0-100 + A-F org risk score (Likelihood x Impact, three ownership-aware factors: exposure/threat/impact), an ownership + proof demotion cap so unproven or weakly-owned findings can't inflate the number, a $-denominated FAIR loss-magnitude estimate (IBM/Ponemon per-record cost bands, cross-source record dedup, threat-factor annualization), attack-path amplification (curated red-team chain catalog + generic graph-walk engine, with a kill-chain vs shared-fate honesty gate), and a board-ready one-pager deliverable (hero $ + letter grade + top-3 findings + top",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "ecommerce-visual-copywriting-skill-my8eubj8",
@@ -430,8 +450,9 @@
         "compliance"
       ],
       "rawPreview": "---\nname: ecommerce-visual-copywriting\ndescription: 将商品资料、包装与资质、目标平台、目标人群和视觉参考转成可执行的电商视觉方案，包括转化策略、Campaign Style Lock、主图/详情页/Listing/A+ Storyboard、图内文案、设计说明、生图 Prompt、证据与合规审查。适用于淘宝、天猫、京东、拼多多、抖音小店、小红书、视频号/微信小店，以及 Amazon、Shopify、TikTok Shop、Temu、Shopee、Lazada；用户需要商品图、详情页、图内文案、设计师执行稿或跨境商品本地化时使用。不适用于纯短视频/直播话术、投放与店铺运营优化、需律师出具的最终法律结论（可做风险筛查）；不自动上架或发布。不得编造资质、数据、销量、评价、认证或功效；涉及当前平台规则或高风险合规结论时核验官方来源。\n---\n\n# 电商视觉策划与执行\n\n把“原始商品资料”转成“可直接交给设计师或生图模型执行”的视觉方案。默认中文；用户要求英文或双语时切换语言，但不改变证据边界和合规边界。\n\n## 运行原则\n\n1. **自审过线才交付**：最终稿交付前必须完成 Step 6 的五维自审，**适用维度每项都要 ≥80 分**；任一项不到 80 就先重写，不得把未过线的稿当最终稿交出。自审在同一次回复内完成，不是暂停点，不能因“一次性”“不要中途确认”而省略；正式交付附《自审记录》，简洁版只做内部自审。\n2. **证据与法律分别核对**：商品事实以用户提供的包装、参数、资质、检测、品牌资料为起点；适用法律的强制要求不可被资料",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "ab-test-design-my8eubj8",
@@ -452,8 +473,9 @@
         "feature-flags"
       ],
       "rawPreview": "---\nname: ab-test-design\ndescription: Design an A/B test that can answer its question — hypothesis, one primary metric, guardrails, randomization unit, minimum detectable effect, sample size and duration with a bundled calculator — decide whether a test is worth running at all, and implement the variant behind the project's feature-flag tool (GrowthBook, LaunchDarkly, Statsig, PostHog, Optimizely, Unleash or in-house flags). Use when asked to A/B test, experiment, split test, or validate a change with data before rolling it out.\n---\n\n# A/B Test Design\n\nAn A/B test is a measuring instrument. Designed badly, it gives a confident answer to the wrong question, or no answer after six weeks of tra",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "experiment-readout-my8eubj8",
@@ -474,8 +496,10 @@
         "decision"
       ],
       "rawPreview": "---\nname: experiment-readout\ndescription: Analyze a finished A/B test and recommend a decision — validity checks first (sample ratio mismatch, duration, exposure), then lift, confidence intervals and p-values from a bundled script, guardrails and pre-registered segments, and a ship / iterate / roll back call with a stakeholder summary and flag cleanup. Use when an experiment has ended, or when someone asks \"did the test win?\", \"is this significant?\", or to read A/B results.\n---\n\n# Experiment Readout\n\nThe readout is where experimentation most often loses its value: a dashboard shows +4 % in green, someone ships, and nobody checks whether the test was valid or whether +4 % is noise. This skill",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "publishedSlug": "experiment-readout",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "design-system-adoption-my8eubj8",
@@ -496,8 +520,10 @@
         "codemod"
       ],
       "rawPreview": "---\nname: design-system-adoption\ndescription: Measure how much of a codebase actually uses its design system — token coverage versus hardcoded colors, spacing and font sizes, design-system components versus local re-implementations and forks — find the hotspots and the repeated patterns that should become components, and plan a ratcheted migration with lint rules and safe codemods. Use when asked whether the design system is used, why the UI is inconsistent, to inventory components, or to plan a design-system migration.\n---\n\n# Design System Adoption\n\nA design system only helps where the code uses it. Teams know their design system exists; few know that a third of their colors are still hardc",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "approved",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "publishedSlug": "design-system-adoption",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "superdesign-my8eubj8",
@@ -518,8 +544,9 @@
         "presentation"
       ],
       "rawPreview": "---\nname: superdesign\ndescription: \"Design or redesign frontend UI, presentations, and graphics on the Superdesign canvas with a choice of leading AI models. Use whenever the user wants to design a page, feature, flow, slide deck, or brand-new product; improve or reproduce existing UI; compare design results across top models; explore visual variants; set or extract a design system; build reusable components or multi-page flows; create presentations; or create posters and marketing graphics, even if they never say the word 'design tool'. Also supports generating supporting image or video assets when a design needs them.\"\n---\n\nSuperdesign helps you find design inspiration and generate or iter",
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:28.196Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:28.196Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "cloud-saas-exposure-my6z2ytx",

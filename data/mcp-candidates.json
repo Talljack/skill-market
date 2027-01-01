@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T07:39:02.519Z",
+  "updatedAt": "2027-01-01T01:18:04.970Z",
   "candidates": [
     {
       "id": "mcp-reactive-resume-my9tqbxz",
@@ -18,8 +18,9 @@
         "mcp-server",
         "productivity"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:39:02.519Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:39:02.519Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "mcp-core-my9tqbxz",
@@ -38,8 +39,9 @@
         "mcp-client",
         "framework"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-30T07:39:02.519Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-30T07:39:02.519Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "mcp-trendradar-my8eum5i",
@@ -59,8 +61,9 @@
         "trends",
         "rss"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:41.957Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:41.957Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "mcp-marketing-engineering-skills-my8eum5i",
@@ -80,8 +83,9 @@
         "ads",
         "seo"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:41.957Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:41.957Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "mcp-spec-workflow-mcp-my8eum5i",
@@ -101,8 +105,9 @@
         "workflow",
         "vscode"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:41.957Z"
+      "status": "bookmarked",
+      "discoveredAt": "2026-12-29T07:54:41.957Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "mcp-mcprouter-my8eum5i",
@@ -122,8 +127,9 @@
         "proxy",
         "api"
       ],
-      "status": "pending",
-      "discoveredAt": "2026-12-29T07:54:41.957Z"
+      "status": "rejected",
+      "discoveredAt": "2026-12-29T07:54:41.957Z",
+      "reviewedAt": "2027-01-01T01:18:04.970Z"
     },
     {
       "id": "mcp-worldmonitor-my6z38qv",
