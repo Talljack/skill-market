@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T07:53:12.066Z",
+  "updatedAt": "2027-01-02T01:28:31.716Z",
   "candidates": [
     {
       "id": "agentscad-fdm-dfam-mycp48si",
@@ -20,8 +20,9 @@
         "automation"
       ],
       "rawPreview": "---\nname: agentscad-fdm-dfam\ndescription: Automates design-for-additive-manufacturing on an existing STEP part for FDM printing with the AgentsCAD method — B-Rep → LLM-readable face/adjacency JSON, rule-based 45° overhang detection, tool-grounded reorientation, programmatic teardrops/chamfers/fillets, and kernel + visual verification with a modified STEP and report. Use when the user has a CAD part to 3D print and asks about overhangs, supports, print orientation, teardrop holes, or making a part printable.\n---\n\n# AgentsCAD: DFAM for FDM parts\n\nPaper: E. George, C. Keefe, P. Pak, A. Barati Farimani, *AgentsCAD: Automated Design for Manufacturing of FDM Parts via Multi-Agent LLM Reasoning and",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "100x-mycp48si",
@@ -42,8 +43,9 @@
         "report"
       ],
       "rawPreview": "---\nname: 100x\ndescription: \"Use when the owner types 100x, with or without a brief, or asks for a prototype worth keeping. Runs one thread from brief to a finished, reviewed, screenshot-proven prototype with a report. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd, 100x-bakeoff. Spends effort on visuals, features an",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "am-alloy-screening-mycp48si",
@@ -64,8 +66,9 @@
         "screening"
       ],
       "rawPreview": "---\nname: am-alloy-screening\ndescription: Screen metal alloys — known grades or new compositions — for laser powder bed fusion printability. Parse a composition, get thermophysical properties (Thermo-Calc/TC-Python CALPHAD when available, built-in alloy data or flagged estimates otherwise), compute Rosenthal melt pools and lack-of-fusion process maps over power and speed, and rank candidates by process window with explicit, unit-checked outputs. Based on the Barati Farimani Lab's agentic AM alloy evaluation. Use for \"which alloy can I print for X\", new-composition feasibility, LoF process maps, or checking material property files.\n---\n\n# AM alloy screening\n\nPak et al. (*Additive Manufacturin",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "create-canvas-extension-mycp48si",
@@ -86,8 +89,9 @@
         "workflow"
       ],
       "rawPreview": "---\nname: create-canvas-extension\ndescription: 'Create or register a canvas extension in the awesome-copilot repository. Use when asked to scaffold a new canvas extension, create its plugin.json, add a reusable extension to one or more plugins, or migrate extension metadata. Extensions are reusable source under extensions/; shippable plugin manifests belong under plugins/.'\nargument-hint: '[optional extension name or description]'\n---\n\n# Create a canvas extension\n\nUse this skill only for the `github/awesome-copilot` repository. Canvas extensions are reusable source components. They do not have a `plugin.json` under `extensions/`.\n\n## Required decisions\n\nBefore creating files, ask for each mi",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "bento-mycp48si",
@@ -108,8 +112,9 @@
         "layout"
       ],
       "rawPreview": "---\nname: bento\ndescription: Modular grid layout with card-like blocks, clear hierarchy, soft spacing, and subtle visual contrast for organized, scannable interfaces.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Bento Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Bento.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\nThe bento box style is an innovative design approach that uses a grid layout to present content in visually appealing blocks of varying sizes.\n\n## Style Foundations\n- Visual style: modern, clean\n- Typography scale: 12/14/16/20/2",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "ray-mycp48si",
@@ -130,8 +135,10 @@
         "image"
       ],
       "rawPreview": "---\nname: ray\ndescription: Generate code screenshots via ray.tinte.dev API. Use when user asks for code screenshots, code images, code snippets as images, or says \"ray\". Calls POST https://ray.tinte.dev/api/v1/screenshot and saves the PNG result.\n---\n\n# Ray - Code Screenshots\n\nGenerate code screenshots by calling the ray.tinte.dev API.\n\n## API\n\n```\nPOST https://ray.tinte.dev/api/v1/screenshot\nContent-Type: application/json\n```\n\n## Parameters\n\n| Param | Type | Default | Notes |\n|-------|------|---------|-------|\n| `code` | string | *required* | 1-10,000 chars |\n| `language` | string | `\"typescript\"` | typescript, javascript, python, rust, go, java, cpp, c, html, css, json, bash, sql, markdown",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "approved",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "publishedSlug": "ray",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "ant-mycp48si",
@@ -152,8 +159,9 @@
         "tokens"
       ],
       "rawPreview": "---\nname: ant\ndescription: Structured, enterprise-focused design system emphasizing clarity, consistency, and efficiency for data-dense web applications.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Ant Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Ant.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\nAnt Design follows a structured, enterprise-focused design system that emphasizes clarity, consistency, and efficiency in complex web applications.\n\n## Style Foundations\n- Visual style: data-dense, enterprise\n- Typography scale: 12/14/16/20/24/3",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "agentic-mycp48si",
@@ -174,8 +182,9 @@
         "conversational"
       ],
       "rawPreview": "---\nname: agentic\ndescription: Conversational AI-first interface with minimal controls, clear outcomes, and delegated task flows for agentic workflows.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Agentic Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Agentic.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\nThe agentic design style emphasizes conversational interactions, clear outcomes, and minimal controls, allowing users to delegate tasks to AI instead of manually managing complex workflows.\n\n## Style Foundations\n- Visual style: modern, bol",
-      "status": "pending",
-      "discoveredAt": "2027-01-01T07:53:12.066Z"
+      "status": "rejected",
+      "discoveredAt": "2027-01-01T07:53:12.066Z",
+      "reviewedAt": "2027-01-02T01:28:31.716Z"
     },
     {
       "id": "awesome-copilot-plugin-review-myb9bve8",

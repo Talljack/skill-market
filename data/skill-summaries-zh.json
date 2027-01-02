@@ -169,6 +169,7 @@
   "python-performance-optimization": "使用 cProfile、内存分析器与算法/I/O 优化技巧定位并消除 Python 程序性能瓶颈。",
   "python-testing-patterns": "基于 pytest 的 Python 测试工程实践：夹具（Fixtures）复用、参数化测试、精准 Mock 与覆盖率闭环。",
   "python-type-safety": "运用现代 Python 类型注解、泛型、Protocol 结构化子类型与严格静态检查构建高可靠代码。",
+  "ray": "调用 ray.tinte.dev API 生成代码截图，支持多语言识别、Tinte 主题与透明 PNG 导出，适合文档与分享配图。",
   "react-native-skills": "Vercel 整理的 React Native 与 Expo 高性能移动应用开发、列表渲染与原生交互最佳实践。",
   "react-view-transitions": "使用 React View Transitions API 实现页面切换、共享元素过渡与丝滑原生级视图动画。",
   "receiving-code-review": "理性对待代码评审反馈：先对照代码库核实技术合理性再动手修改，拒绝盲从和表演式附和。",
