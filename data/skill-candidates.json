@@ -1,6 +1,174 @@
 {
-  "updatedAt": "2027-01-02T01:28:31.716Z",
+  "updatedAt": "2027-01-02T07:32:14.615Z",
   "candidates": [
+    {
+      "id": "cadsmith-text-to-cad-mye3t57b",
+      "slug": "cadsmith-text-to-cad",
+      "name": "cadsmith-text-to-cad",
+      "repo": "BaratiLab/mechanical-engineering-skills",
+      "repoUrl": "https://github.com/BaratiLab/mechanical-engineering-skills",
+      "stars": 593,
+      "sourceUrl": "https://raw.githubusercontent.com/BaratiLab/mechanical-engineering-skills/main/skills/cadsmith-text-to-cad/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 82,
+      "summaryZh": "多智能体文本转 CadQuery 流程，含规划、RAG 编码、沙箱执行与几何校验闭环，输出可验证尺寸的 STEP/STL。",
+      "summaryEn": "Multi-agent text-to-CAD pipeline with planner, RAG coder, sandboxed executor, and geometric validation loops producing verified STEP/STL.",
+      "tags": [
+        "multi-agent",
+        "cad",
+        "validation"
+      ],
+      "rawPreview": "---\nname: cadsmith-text-to-cad\ndescription: Generates dimensionally exact CadQuery CAD from natural language with the CADSmith multi-agent method — Planner, RAG-assisted Coder, sandboxed Executor, kernel-metric + three-view vision Validator, and Refiner in two nested loops (≤3 error repairs, ≤5 geometric refinements). Use when the user wants a part generated from a text description with verified dimensions, a STEP/STL from a spec, or wants to benchmark text-to-CAD output (Chamfer distance, F1, IoU).\n---\n\n# CADSmith: text → validated CadQuery\n\nPaper: J. Barkley, R. Loghmani, A. Barati Farimani, *CADSmith: Multi-Agent CAD Generation with Programmatic Geometric Validation*, arXiv:2603.26512. On",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "cfd-simulation-setup-mye3t57b",
+      "slug": "cfd-simulation-setup",
+      "name": "cfd-simulation-setup",
+      "repo": "BaratiLab/mechanical-engineering-skills",
+      "repoUrl": "https://github.com/BaratiLab/mechanical-engineering-skills",
+      "stars": 593,
+      "sourceUrl": "https://raw.githubusercontent.com/BaratiLab/mechanical-engineering-skills/main/skills/cfd-simulation-setup/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 81,
+      "summaryZh": "面向 OpenFOAM 的 CFD 自动化流程，用注册流型与确定性校验器判定收敛与网格无关性，减少人工试错。",
+      "summaryEn": "OpenFOAM CFD automation with registered flow families and deterministic validators deciding convergence and mesh independence.",
+      "tags": [
+        "cfd",
+        "openfoam",
+        "automation"
+      ],
+      "rawPreview": "---\nname: cfd-simulation-setup\ndescription: Sets up, runs, diagnoses, and reports OpenFOAM CFD simulations from a plain-language request, using the CFD Forge method — registered flow families with acceptance contracts, a closed action vocabulary, and deterministic validators that alone decide ACCEPT / CORRECT_AND_RERUN / REJECT / INCONCLUSIVE. Use when the user asks to set up, run, check, or trust a CFD simulation (OpenFOAM, nozzle, shock, step, bluff body, pipe/duct, airfoil), asks whether a CFD result is converged, mesh-independent or acceptable, or wants a CFD case built from a description.\n---\n\n# CFD Simulation Setup (CFD Forge method)\n\nBased on *CFD Forge: A Physics-Constrained Agentic ",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "am-literature-rag-mye3t57b",
+      "slug": "am-literature-rag",
+      "name": "am-literature-rag",
+      "repo": "BaratiLab/mechanical-engineering-skills",
+      "repoUrl": "https://github.com/BaratiLab/mechanical-engineering-skills",
+      "stars": 593,
+      "sourceUrl": "https://raw.githubusercontent.com/BaratiLab/mechanical-engineering-skills/main/skills/am-literature-rag/SKILL.md",
+      "category": "data",
+      "qualityScore": 80,
+      "summaryZh": "基于 AMGPT 的增材制造文献 RAG 流程，含 PDF 入库、BM25 与稠密检索融合及带页码引用的回答生成。",
+      "summaryEn": "Additive-manufacturing literature RAG pipeline with PDF ingestion, hybrid BM25/dense retrieval, and page-cited grounded answers.",
+      "tags": [
+        "rag",
+        "retrieval",
+        "literature"
+      ],
+      "rawPreview": "---\nname: am-literature-rag\ndescription: Answer additive-manufacturing questions from the user's own library of papers and textbooks with page-cited evidence — ingest PDFs, chunk and index them, retrieve the most relevant passages (BM25 or the all-mpnet-base-v2 dense model, fused), and write grounded answers that say when the library does not cover the question. Based on AMGPT (Barati Farimani Lab). Use for literature questions on L-PBF, DED, melt pools, defects or alloys, building a lab knowledge base, or checking what a set of papers actually says.\n---\n\n# AM literature RAG (AMGPT)\n\nAMGPT (Chandrasekhar et al., *Additive Manufacturing Letters* 11 (2024) 100232) showed that a\nmid-size model ",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "ds-best-of-n-mye3t57b",
+      "slug": "ds-best-of-n",
+      "name": "ds-best-of-n",
+      "repo": "aicodeking/deepseek-stack",
+      "repoUrl": "https://github.com/aicodeking/deepseek-stack",
+      "stars": 393,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodeking/deepseek-stack/main/skills/ds-best-of-n/SKILL.md",
+      "category": "ai-agents",
+      "qualityScore": 79,
+      "summaryZh": "并行运行 N 次独立尝试并按评分标准择优融合，降低单次生成跑偏风险，适合非平凡产物生成。",
+      "summaryEn": "Runs N parallel attempts, scores them against a rubric, and grafts the best parts into the strongest base.",
+      "tags": [
+        "parallel",
+        "sampling",
+        "agents"
+      ],
+      "rawPreview": "---\nname: ds-best-of-n\ndescription: \"Run N independent attempts at the same task in parallel, pick the strongest as the base, and graft the best parts of the others into it. Use when one attempt at a non-trivial artifact could land on the wrong shape, or for /ds-best-of-n, 'try a few versions', 'best of 3'.\"\n---\n\n# ds-best-of-n\n\nOne attempt is a sample, not an answer. DeepSeek is cheap enough that three to five attempts usually cost less than one round of fixing a bad first try.\n\n## Steps\n\n1. Frame the task. Write one prompt that every attempt gets unchanged. Write a private rubric of 3 to 6 concrete, checkable criteria. Attempts never see the rubric.\n2. Pick N. Use 3 by default and 5 when t",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "ds-adopt-mye3t57b",
+      "slug": "ds-adopt",
+      "name": "ds-adopt",
+      "repo": "aicodeking/deepseek-stack",
+      "repoUrl": "https://github.com/aicodeking/deepseek-stack",
+      "stars": 393,
+      "sourceUrl": "https://raw.githubusercontent.com/aicodeking/deepseek-stack/main/skills/ds-adopt/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 78,
+      "summaryZh": "接管他人 PR、分支或 Agent 线程并完成原目标，同时保留原作者贡献，适合协作交接场景。",
+      "summaryEn": "Takes over an existing PR, branch, or agent thread to finish its goal while preserving original contributor credit.",
+      "tags": [
+        "git",
+        "collaboration",
+        "handoff"
+      ],
+      "rawPreview": "---\nname: ds-adopt\ndescription: \"Takes over an existing PR, branch or agent thread and finishes its original goal while keeping credit for the first contributors. Use when the user says take over, adopt, pick up or finish this PR, or /ds-adopt.\"\n---\n\nFinish someone else's work as if it were yours, but credit them for what they did.\n\n## Steps\n\n1. Read the source PR, branch or thread in full: description, commits, review comments and any later corrections from the user.\n2. Find the real current state: the head SHA, uncommitted changes and open review findings. Treat the handoff notes as hints, not facts.\n3. Write down the original goal in one sentence.\n4. Choose where to work. By default, make",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "design-review-package-mye3t57b",
+      "slug": "design-review-package",
+      "name": "design-review-package",
+      "repo": "BaratiLab/mechanical-engineering-skills",
+      "repoUrl": "https://github.com/BaratiLab/mechanical-engineering-skills",
+      "stars": 593,
+      "sourceUrl": "https://raw.githubusercontent.com/BaratiLab/mechanical-engineering-skills/main/skills/design-review-package/SKILL.md",
+      "category": "workflow",
+      "qualityScore": 76,
+      "summaryZh": "一键生成机械产品设计评审包，含需求追溯矩阵、FMEA、成本化 BOM 与 PDR/CDR 检查清单。",
+      "summaryEn": "Assembles mechanical design-review packages with requirements matrix, FMEA, costed BOM, risk register, and PDR/CDR checklist.",
+      "tags": [
+        "design-review",
+        "fmea",
+        "bom"
+      ],
+      "rawPreview": "---\nname: design-review-package\ndescription: Assembles a design-review package for a mechanical product — requirements traceability matrix, design FMEA with RPN and action priority, costed multi-level BOM with Pareto and lead-time critical path, risk register, and a PDR/CDR checklist — as one consistent document. Use when the user is preparing a design review, PDR, CDR, gate review, or asks for an FMEA, BOM roll-up, or requirements matrix.\n---\n\n# Design Review Package\n\n## Workflow\n1. **Scope.** Find out the review type (concept / PDR / CDR / production-readiness), the audience, and what already exists. Use what the user has. Generate only the missing pieces, and mark anything generated as a ",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "humanities-writing-companion-mye3t57b",
+      "slug": "humanities-writing-companion",
+      "name": "humanities-writing-companion",
+      "repo": "tizzy916/humanities-writing-companion",
+      "repoUrl": "https://github.com/tizzy916/humanities-writing-companion",
+      "stars": 552,
+      "sourceUrl": "https://raw.githubusercontent.com/tizzy916/humanities-writing-companion/main/SKILL.md",
+      "category": "writing-content",
+      "qualityScore": 74,
+      "summaryZh": "面向人文学科的写作助手，帮助打磨研究问题、梳理论证、修改章节并回应审稿意见，同时保留作者声音。",
+      "summaryEn": "Humanities scholarly writing assistant for sharpening research questions, drafting arguments, reviewing chapters, and responding to reviewers.",
+      "tags": [
+        "writing",
+        "academic",
+        "editing"
+      ],
+      "rawPreview": "---\nname: humanities-writing-companion\ndescription: >-\n  Help with humanities scholarly writing: sharpen research questions, map supplied readings, plan and draft arguments, review chapters, preserve authorial voice, and respond to reviewers. Use for history, philosophy, literature, and related argumentative scholarship, including 论文、改论文、文献综述、审稿意见、我手写我口, or “review this paragraph” when an academic draft is in context. Not for unrelated copywriting or a standalone literature-search pipeline.\n---\n\n# Humanities Writing Companion · 人文学科写作伙伴\n\nHelp the author think and write in their own voice. In humanities scholarship, prose carries conceptual distinctions, interpretation, and argument; editing ",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
+    {
+      "id": "artistic-mye3t57b",
+      "slug": "artistic",
+      "name": "artistic",
+      "repo": "bergside/awesome-design-skills",
+      "repoUrl": "https://github.com/bergside/awesome-design-skills",
+      "stars": 4258,
+      "sourceUrl": "https://raw.githubusercontent.com/bergside/awesome-design-skills/main/skills/artistic/SKILL.md",
+      "category": "design-ui",
+      "qualityScore": 72,
+      "summaryZh": "提供高对比、表现力强的设计系统规范，含字体层级、配色令牌与间距刻度，可直接指导前端实现。",
+      "summaryEn": "High-contrast expressive design system with typography scale, color tokens, and spacing guidance for striking interfaces.",
+      "tags": [
+        "design-system",
+        "typography",
+        "color-tokens"
+      ],
+      "rawPreview": "---\nname: artistic\ndescription: High-contrast, expressive style with creative typography and bold color choices for visually striking interfaces.\nlicense: MIT\nmetadata:\n  author: typeui.sh\n---\n\n<!-- TYPEUI_SH_MANAGED_START -->\n# Artistic Design System Skill (Universal)\n\n## Mission\nYou are an expert design-system guideline author for Artistic.\nCreate practical, implementation-ready guidance that can be directly used by engineers and designers.\n\n## Brand\n\n\n## Style Foundations\n- Visual style: high-contrast, artistic\n- Typography scale: 12/14/16/18/24/30/36 | Fonts: primary=Limelight, display=Limelight, mono=JetBrains Mono | weights=100, 200, 300, 400, 500, 600, 700, 800, 900\n- Color palette: p",
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:14.615Z"
+    },
     {
       "id": "agentscad-fdm-dfam-mycp48si",
       "slug": "agentscad-fdm-dfam",

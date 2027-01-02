@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2027-01-01T07:53:14.413Z",
+  "updatedAt": "2027-01-02T07:32:17.458Z",
   "candidates": [
+    {
+      "id": "mcp-archify-mye3t7ea",
+      "slug": "archify",
+      "name": "archify",
+      "repo": "tt-a1i/archify",
+      "repoUrl": "https://github.com/tt-a1i/archify",
+      "stars": 116941,
+      "transport": "stdio",
+      "installCmd": "npx -y @archify/mcp-server",
+      "qualityScore": 88,
+      "summaryZh": "将想法、文档或代码库转化为可交互编辑的架构图，支持10种图表类型和PR走查，为AI Agent提供可视化设计能力。",
+      "summaryEn": "Turns ideas, docs, or codebases into interactive editable diagrams with 10 types and PR walkthroughs for AI agents.",
+      "tags": [
+        "diagramming",
+        "architecture",
+        "visualization",
+        "agent-skills"
+      ],
+      "status": "pending",
+      "discoveredAt": "2027-01-02T07:32:17.458Z"
+    },
     {
       "id": "mcp-reactive-resume-my9tqbxz",
       "slug": "reactive-resume",
